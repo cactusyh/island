@@ -118,18 +118,24 @@ def test_packing_retries_conformers_at_fixed_density_and_retains_failures(
     case = benchmark["cases"]()[0]["recipe"]
     recipe = PolymerRecipe.from_dict(case)
     seen = []
+    packing_calls = 0
 
     def build(recipe, out, *, random_coordinates, conformer_seed):
         seen.append((random_coordinates, conformer_seed))
         (out / "chain.json").write_text("{}")
-        return Chem.AddHs(Chem.MolFromSmiles("CC"))
+        mol = Chem.AddHs(Chem.MolFromSmiles("CC"))
+        mol.AddConformer(Chem.Conformer(mol.GetNumAtoms()))
+        return mol
 
     def pack(monomers, counts, density, seed, executable, out):
+        nonlocal packing_calls
+        packing_calls += 1
         assert density == recipe.density_g_cm3
-        assert seed == recipe.seed and counts == [recipe.chains]
+        assert seed == recipe.seed and counts == [1] * recipe.chains
+        assert len(monomers) == recipe.chains
         for name in ("monomer0.xyz", "pack.in", "packed.xyz"):
             (out / name).write_text("retained input")
-        if len(seen) <= failure_count:
+        if packing_calls <= failure_count:
             (out / "pack.log").write_text(
                 "ERROR: Packmol was unable to put the molecules"
                 if geometric
@@ -150,8 +156,10 @@ def test_packing_retries_conformers_at_fixed_density_and_retains_failures(
     attempts = json.loads((tmp_path / "packing-attempts.json").read_text())
     assert len(attempts) == (min(failure_count + 1, 4) if geometric else 1)
     assert seen[0] == (False, recipe.seed)
+    assert len(seen) == recipe.chains * len(attempts)
+    assert len({seed for _, seed in seen}) == len(seen)
     if geometric:
-        assert seen[1] == (True, recipe.seed)
+        assert seen[recipe.chains][0] is True
     assert all((tmp_path / a["directory"] / "pack.log").is_file() for a in attempts)
     assert sum(a["status"] == "failed" for a in attempts) == failure_count
 
