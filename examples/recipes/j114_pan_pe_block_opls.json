@@ -1,0 +1,43 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "pan-pe-block",
+      "count": 2,
+      "architecture": "block",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC(C#N)*",
+          "B": "*CC*"
+        },
+        "blocks": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ]
+        ],
+        "end_groups": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "forcefield": {
+    "name": "opls",
+    "profile": "opls-polymer-v5"
+  },
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}

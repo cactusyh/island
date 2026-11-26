@@ -233,8 +233,11 @@ def polymer_opls_v3(template):
 
 
 def install(profile, directory, *, emc_root=None):
-    if profile == "opls-polymer-v4":
-        from .opls_polymer_v4 import parameters, typing
+    if profile in ("opls-polymer-v4", "opls-polymer-v5"):
+        if profile == "opls-polymer-v5":
+            from .opls_polymer_v5 import parameters, typing
+        else:
+            from .opls_polymer_v4 import parameters, typing
 
         field, pins, edits = (
             "opls/2024/opls-aa",
@@ -282,8 +285,11 @@ def install(profile, directory, *, emc_root=None):
     if hashes != pins:
         raise ValueError("Installed field differs from the validated source")
     extra_source = None
-    if profile == "opls-polymer-v4":
-        from .opls_polymer_v4 import source_evidence
+    if profile in ("opls-polymer-v4", "opls-polymer-v5"):
+        if profile == "opls-polymer-v5":
+            from .opls_polymer_v5 import source_evidence
+        else:
+            from .opls_polymer_v4 import source_evidence
 
         extra_source = source_evidence(source)
     out = Path(directory)
@@ -323,6 +329,15 @@ def install(profile, directory, *, emc_root=None):
                     "Missing bonded terms remain errors",
                     "Typing transfer and successful MD are not bulk-property validation",
                 ],
+            )
+        if profile == "opls-polymer-v5":
+            manifest["source_basis"].append("BOSS aliphatic nitrile atom rows 753-759")
+            manifest["limitations"].extend(
+                [
+                    "Nitrile extension requires saturated C/H substituents on alpha carbon",
+                    "No new aromatic, conjugated, benzyl or geminal-dinitrile model",
+                    "Neighboring functional groups still require all junction terms",
+                ]
             )
         if profile in ("pcff-polymer-v2", "opls-polymer-v3"):
             manifest["numerical_parameters_changed"] = False
