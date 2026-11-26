@@ -233,7 +233,18 @@ def polymer_opls_v3(template):
 
 
 def install(profile, directory, *, emc_root=None):
-    if profile == "pcff-polymer-v2":
+    if profile == "opls-polymer-v4":
+        from .opls_polymer_v4 import parameters, typing
+
+        field, pins, edits = (
+            "opls/2024/opls-aa",
+            OPLS,
+            {
+                "opls/2024/opls-aa.top": lambda text: typing(polymer_opls_v3(text)),
+                "opls/2024/opls-aa.prm": parameters,
+            },
+        )
+    elif profile == "pcff-polymer-v2":
         field, pins, edits = (
             "pcff",
             PCFF,
@@ -270,6 +281,11 @@ def install(profile, directory, *, emc_root=None):
     _, _, source, hashes = _field_sources(field, emc_root, None)
     if hashes != pins:
         raise ValueError("Installed field differs from the validated source")
+    extra_source = None
+    if profile == "opls-polymer-v4":
+        from .opls_polymer_v4 import source_evidence
+
+        extra_source = source_evidence(source)
     out = Path(directory)
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
@@ -289,6 +305,25 @@ def install(profile, directory, *, emc_root=None):
             path.write_bytes(raw)
             result[name] = sha256(raw).hexdigest()
         manifest = {"profile": profile, "base": hashes, "installed": result}
+        if extra_source is not None:
+            manifest.update(
+                numerical_parameters_changed=True,
+                additional_source=extra_source,
+                source_basis=[
+                    "BOSS atom rows 760-768,987-988",
+                    "DMET",
+                    "EMET",
+                    "THAN",
+                    "DPSO",
+                    "DPHS",
+                    "PROE",
+                ],
+                limitations=[
+                    "No general tertiary-imide model",
+                    "Missing bonded terms remain errors",
+                    "Typing transfer and successful MD are not bulk-property validation",
+                ],
+            )
         if profile in ("pcff-polymer-v2", "opls-polymer-v3"):
             manifest["numerical_parameters_changed"] = False
             manifest["source_basis"] = (
