@@ -1,0 +1,264 @@
+FFF                                                                                                                                               [100%]
+======================================================================= FAILURES ========================================================================
+_____________________________________ test_packing_retries_conformers_at_fixed_density_and_retains_failures[1-True] _____________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f073c61b490>, failure_count = 1, geometric = True
+
+    @pytest.mark.parametrize("failure_count, geometric", [(1, True), (4, True), (1, False)])
+    def test_packing_retries_conformers_at_fixed_density_and_retains_failures(
+        tmp_path, monkeypatch, failure_count, geometric
+    ):
+        import json
+    
+        import numpy as np
+        from rdkit import Chem
+    
+        from island.epoxy import dynamics
+        from island.workflows import recipe as workflow
+    
+        case = benchmark["cases"]()[0]["recipe"]
+        recipe = PolymerRecipe.from_dict(case)
+        seen = []
+    
+        def build(recipe, out, *, random_coordinates, conformer_seed):
+            seen.append((random_coordinates, conformer_seed))
+            (out / "chain.json").write_text("{}")
+            return Chem.AddHs(Chem.MolFromSmiles("CC"))
+    
+        def pack(monomers, counts, density, seed, executable, out):
+            assert density == recipe.density_g_cm3
+            assert seed == recipe.seed and counts == [recipe.chains]
+            for name in ("monomer0.xyz", "pack.in", "packed.xyz"):
+                (out / name).write_text("retained input")
+            if len(seen) <= failure_count:
+                (out / "pack.log").write_text(
+                    "ERROR: Packmol was unable to put the molecules"
+                    if geometric
+                    else "Invalid input keyword"
+                )
+                raise RuntimeError("geometry did not fit")
+            (out / "pack.log").write_text("Success!")
+            return np.zeros((8 * recipe.chains, 3)), np.ones(3) * 20
+    
+        monkeypatch.setattr(workflow, "_build_chain", build)
+        monkeypatch.setattr(dynamics, "pack", pack)
+        if failure_count == 4 or not geometric:
+            with pytest.raises(RuntimeError, match="geometry did not fit"):
+                workflow._pack_chains(recipe, tmp_path, "packmol")
+        else:
+>           workflow._pack_chains(recipe, tmp_path, "packmol")
+
+tests/test_phase_4j105.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:98: in _pack_chains
+    return pack_chains(recipe, out, packmol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipe = PolymerRecipe(architecture='homopolymer', forcefield=RecipeForceField(name='gaff2', charge='gasteiger', profile=None, ... production_steps=4000, production_ensemble='npt', sample_every=200, segment_steps=2000), equilibration=None, schema=1)
+out = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer0'), packmol = 'packmol'
+
+    def pack_chains(recipe, out, packmol):
+        from rdkit import Chem
+    
+        from island.epoxy.dynamics import pack
+    
+        from .recipe import _build_chain, write_json
+    
+        recipes = expand(recipe)
+        attempts = []
+        started = time.monotonic()
+        for attempt in range(4):
+            trial = out / f"attempt-{attempt:03d}"
+            trial.mkdir()
+            chains, chain_records = [], []
+            for i, (component, cfg) in enumerate(recipes):
+                work = trial / f"chain-{i + 1:05d}"
+                work.mkdir()
+                seed = (cfg.seed + 15485863 * attempt - 1) % 900_000_000 + 1
+                before = time.monotonic()
+                mol = _build_chain(
+                    cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
+                )
+                chains.append(mol)
+>               xyz = mol.GetConformer().GetPositions()
+                      ^^^^^^^^^^^^^^^^^^
+E               ValueError: Bad Conformer Id
+
+src/island/workflows/recipe_chains.py:149: ValueError
+_____________________________________ test_packing_retries_conformers_at_fixed_density_and_retains_failures[4-True] _____________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f07339d62d0>, failure_count = 4, geometric = True
+
+    @pytest.mark.parametrize("failure_count, geometric", [(1, True), (4, True), (1, False)])
+    def test_packing_retries_conformers_at_fixed_density_and_retains_failures(
+        tmp_path, monkeypatch, failure_count, geometric
+    ):
+        import json
+    
+        import numpy as np
+        from rdkit import Chem
+    
+        from island.epoxy import dynamics
+        from island.workflows import recipe as workflow
+    
+        case = benchmark["cases"]()[0]["recipe"]
+        recipe = PolymerRecipe.from_dict(case)
+        seen = []
+    
+        def build(recipe, out, *, random_coordinates, conformer_seed):
+            seen.append((random_coordinates, conformer_seed))
+            (out / "chain.json").write_text("{}")
+            return Chem.AddHs(Chem.MolFromSmiles("CC"))
+    
+        def pack(monomers, counts, density, seed, executable, out):
+            assert density == recipe.density_g_cm3
+            assert seed == recipe.seed and counts == [recipe.chains]
+            for name in ("monomer0.xyz", "pack.in", "packed.xyz"):
+                (out / name).write_text("retained input")
+            if len(seen) <= failure_count:
+                (out / "pack.log").write_text(
+                    "ERROR: Packmol was unable to put the molecules"
+                    if geometric
+                    else "Invalid input keyword"
+                )
+                raise RuntimeError("geometry did not fit")
+            (out / "pack.log").write_text("Success!")
+            return np.zeros((8 * recipe.chains, 3)), np.ones(3) * 20
+    
+        monkeypatch.setattr(workflow, "_build_chain", build)
+        monkeypatch.setattr(dynamics, "pack", pack)
+        if failure_count == 4 or not geometric:
+            with pytest.raises(RuntimeError, match="geometry did not fit"):
+>               workflow._pack_chains(recipe, tmp_path, "packmol")
+
+tests/test_phase_4j105.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:98: in _pack_chains
+    return pack_chains(recipe, out, packmol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipe = PolymerRecipe(architecture='homopolymer', forcefield=RecipeForceField(name='gaff2', charge='gasteiger', profile=None, ... production_steps=4000, production_ensemble='npt', sample_every=200, segment_steps=2000), equilibration=None, schema=1)
+out = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer1'), packmol = 'packmol'
+
+    def pack_chains(recipe, out, packmol):
+        from rdkit import Chem
+    
+        from island.epoxy.dynamics import pack
+    
+        from .recipe import _build_chain, write_json
+    
+        recipes = expand(recipe)
+        attempts = []
+        started = time.monotonic()
+        for attempt in range(4):
+            trial = out / f"attempt-{attempt:03d}"
+            trial.mkdir()
+            chains, chain_records = [], []
+            for i, (component, cfg) in enumerate(recipes):
+                work = trial / f"chain-{i + 1:05d}"
+                work.mkdir()
+                seed = (cfg.seed + 15485863 * attempt - 1) % 900_000_000 + 1
+                before = time.monotonic()
+                mol = _build_chain(
+                    cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
+                )
+                chains.append(mol)
+>               xyz = mol.GetConformer().GetPositions()
+                      ^^^^^^^^^^^^^^^^^^
+E               ValueError: Bad Conformer Id
+
+src/island/workflows/recipe_chains.py:149: ValueError
+____________________________________ test_packing_retries_conformers_at_fixed_density_and_retains_failures[1-False] _____________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f072c6b5310>, failure_count = 1, geometric = False
+
+    @pytest.mark.parametrize("failure_count, geometric", [(1, True), (4, True), (1, False)])
+    def test_packing_retries_conformers_at_fixed_density_and_retains_failures(
+        tmp_path, monkeypatch, failure_count, geometric
+    ):
+        import json
+    
+        import numpy as np
+        from rdkit import Chem
+    
+        from island.epoxy import dynamics
+        from island.workflows import recipe as workflow
+    
+        case = benchmark["cases"]()[0]["recipe"]
+        recipe = PolymerRecipe.from_dict(case)
+        seen = []
+    
+        def build(recipe, out, *, random_coordinates, conformer_seed):
+            seen.append((random_coordinates, conformer_seed))
+            (out / "chain.json").write_text("{}")
+            return Chem.AddHs(Chem.MolFromSmiles("CC"))
+    
+        def pack(monomers, counts, density, seed, executable, out):
+            assert density == recipe.density_g_cm3
+            assert seed == recipe.seed and counts == [recipe.chains]
+            for name in ("monomer0.xyz", "pack.in", "packed.xyz"):
+                (out / name).write_text("retained input")
+            if len(seen) <= failure_count:
+                (out / "pack.log").write_text(
+                    "ERROR: Packmol was unable to put the molecules"
+                    if geometric
+                    else "Invalid input keyword"
+                )
+                raise RuntimeError("geometry did not fit")
+            (out / "pack.log").write_text("Success!")
+            return np.zeros((8 * recipe.chains, 3)), np.ones(3) * 20
+    
+        monkeypatch.setattr(workflow, "_build_chain", build)
+        monkeypatch.setattr(dynamics, "pack", pack)
+        if failure_count == 4 or not geometric:
+            with pytest.raises(RuntimeError, match="geometry did not fit"):
+>               workflow._pack_chains(recipe, tmp_path, "packmol")
+
+tests/test_phase_4j105.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:98: in _pack_chains
+    return pack_chains(recipe, out, packmol)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipe = PolymerRecipe(architecture='homopolymer', forcefield=RecipeForceField(name='gaff2', charge='gasteiger', profile=None, ... production_steps=4000, production_ensemble='npt', sample_every=200, segment_steps=2000), equilibration=None, schema=1)
+out = PosixPath('/tmp/pytest-of-root/pytest-145/test_packing_retries_conformer2'), packmol = 'packmol'
+
+    def pack_chains(recipe, out, packmol):
+        from rdkit import Chem
+    
+        from island.epoxy.dynamics import pack
+    
+        from .recipe import _build_chain, write_json
+    
+        recipes = expand(recipe)
+        attempts = []
+        started = time.monotonic()
+        for attempt in range(4):
+            trial = out / f"attempt-{attempt:03d}"
+            trial.mkdir()
+            chains, chain_records = [], []
+            for i, (component, cfg) in enumerate(recipes):
+                work = trial / f"chain-{i + 1:05d}"
+                work.mkdir()
+                seed = (cfg.seed + 15485863 * attempt - 1) % 900_000_000 + 1
+                before = time.monotonic()
+                mol = _build_chain(
+                    cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
+                )
+                chains.append(mol)
+>               xyz = mol.GetConformer().GetPositions()
+                      ^^^^^^^^^^^^^^^^^^
+E               ValueError: Bad Conformer Id
+
+src/island/workflows/recipe_chains.py:149: ValueError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j105.py::test_packing_retries_conformers_at_fixed_density_and_retains_failures[1-True] - ValueError: Bad Conformer Id
+FAILED tests/test_phase_4j105.py::test_packing_retries_conformers_at_fixed_density_and_retains_failures[4-True] - ValueError: Bad Conformer Id
+FAILED tests/test_phase_4j105.py::test_packing_retries_conformers_at_fixed_density_and_retains_failures[1-False] - ValueError: Bad Conformer Id
+3 failed, 4 deselected in 2.50s
