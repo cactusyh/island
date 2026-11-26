@@ -11,19 +11,19 @@ from island.workflows.recipe import run_recipe
 from scripts.validate_j107 import numerical_check
 
 NUMERICAL = [
-    ("nitroalkane", "CCC(C)[N+](=O)[O-]"),
+    ("nitroalkane", "CC(C)[N+](=O)[O-]"),
     ("nitroaryl", "CCc1ccc([N+](=O)[O-])cc1"),
     ("n-aryl-amide", "CCC(=O)N(C)c1ccc(C)cc1"),
     ("cyclic-ether", "CCC1CCOCC1"),
     ("aryl-sulfone", "Cc1ccccc1S(=O)(=O)c1ccccc1CC"),
-    ("branched-alkene", "CCC(C)=CCCO"),
+    ("branched-alkene", "CCC(C)=CCCC"),
 ]
 POLYMERS = [
-    ("nitroalkyl", "*CC([N+](=O)[O-])*"),
+    ("branched-alkene", "*CC(C)=CC*"),
     ("nitrostyrene", "*CC(c1ccc([N+](=O)[O-])cc1)*"),
     ("n-aryl-amide", "*CC(c1ccc(N(C)C(C)=O)cc1)*"),
     ("cyclic-ether", "*CC(C1CCOCC1)*"),
-    ("aryl-sulfone", "*c1ccc(S(=O)(=O)c2ccc(*)cc2C)cc1C"),
+    ("aryl-sulfone", "*CC(c1cc(C)ccc1S(=O)(=O)c1ccccc1C)*"),
 ]
 
 

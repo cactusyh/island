@@ -147,6 +147,8 @@ def test_new_coverage_against_same_environment_old_profile(fields, smiles):
         "CS(=O)C",
         "CCC#N",
         "CNC(=O)c1ccccc1",  # missing CA-C-N-CT torsion remains an error
+        "CCC(C)[N+](=O)[O-]",  # missing CT-CT-CT-NO torsion
+        "CCC(C)=CCCO",  # an alkene/terminal-alcohol junction remains missing
     ],
 )
 def test_unsupported_contexts_remain_errors(fields, smiles):

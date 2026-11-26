@@ -72,9 +72,13 @@ def numerical_check(
     )
     de = float(np.max(np.abs(energy - other_energy)))
     assert df < 1e-5 and de < 1e-6, (df, de)
-    atom_id = assignment.site_to_atom_id[
-        next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in (1, 6))
-    ]
+    # Hydrocarbon models also need force-gradient checks. Prefer a heteroatom
+    # where available, otherwise displace the first heavy atom.
+    gradient_site = next(
+        (a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in (1, 6)),
+        next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() != 1),
+    )
+    atom_id = assignment.site_to_atom_id[gradient_site]
     errors = []
     for axis in range(3):
         energies = []
