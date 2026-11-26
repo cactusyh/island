@@ -1,0 +1,1550 @@
+[
+  {
+    "kind": "numerical",
+    "name": "propionitrile",
+    "smiles": "CCC#N",
+    "permutation_force_max_error": 1.0658141036401503e-14,
+    "permutation_energy_component_max_error": 0.0,
+    "force_gradient_max_error": 1.2866790093823965e-05,
+    "gradient_atom_id": 4,
+    "gradient_step_A": 0.0001,
+    "ewald_accuracy": 1e-10,
+    "coulomb_table": false,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+      "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+    },
+    "energy_kcal_mol": 1.0911648948122235,
+    "passed": true
+  },
+  {
+    "kind": "numerical",
+    "name": "isobutyronitrile",
+    "smiles": "CC(C)C#N",
+    "permutation_force_max_error": 1.0658141036401503e-14,
+    "permutation_energy_component_max_error": 0.0,
+    "force_gradient_max_error": 1.0990328213722478e-05,
+    "gradient_atom_id": 8,
+    "gradient_step_A": 0.0001,
+    "ewald_accuracy": 1e-10,
+    "coulomb_table": false,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+      "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+    },
+    "energy_kcal_mol": 4.873345336963496,
+    "passed": true
+  },
+  {
+    "kind": "numerical",
+    "name": "pivalonitrile",
+    "smiles": "CC(C)(C)C#N",
+    "permutation_force_max_error": 1.0658141036401503e-14,
+    "permutation_energy_component_max_error": 0.0,
+    "force_gradient_max_error": 8.093566435718458e-06,
+    "gradient_atom_id": 12,
+    "gradient_step_A": 0.0001,
+    "ewald_accuracy": 1e-10,
+    "coulomb_table": false,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+      "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+    },
+    "energy_kcal_mol": 6.875404862084665,
+    "passed": true
+  },
+  {
+    "kind": "numerical",
+    "name": "pan-fragment",
+    "smiles": "CCC(C#N)CC(C#N)CCC#N",
+    "permutation_force_max_error": 1.0658141036401503e-14,
+    "permutation_energy_component_max_error": 0.0,
+    "force_gradient_max_error": 7.83848348895333e-06,
+    "gradient_atom_id": 5,
+    "gradient_step_A": 0.0001,
+    "ewald_accuracy": 1e-10,
+    "coulomb_table": false,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+      "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+    },
+    "energy_kcal_mol": 12.858802906436068,
+    "passed": true
+  },
+  {
+    "kind": "periodic_md",
+    "name": "pan",
+    "recipe": {
+      "schema": 2,
+      "components": [
+        {
+          "name": "pan",
+          "count": 2,
+          "architecture": "homopolymer",
+          "polymer": {
+            "repeat_units": {
+              "A": "*CC(C#N)*"
+            },
+            "dp": 3,
+            "end_groups": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "forcefield": {
+        "name": "opls",
+        "profile": "opls-polymer-v5"
+      },
+      "density_g_cm3": 0.3,
+      "seed": 173,
+      "md": {
+        "nvt_steps": 100,
+        "npt_steps": 100,
+        "production_steps": 100,
+        "sample_every": 10,
+        "segment_steps": 100
+      }
+    },
+    "passed": true,
+    "resume_identical": true,
+    "result": {
+      "status": "completed",
+      "architecture": "mixture",
+      "recipe_sha256": "b821f2a8a062febef0e251701e82ecc93489e3c83209b99ab9bfb1518ffc9b5f",
+      "assignment": {
+        "field": "opls/2024/opls-aa",
+        "field_sha256": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+          "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+        },
+        "emc_version": "EMC v9.4.4, build Oct  7 2026 14:22:56",
+        "site_groups": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            22
+          ],
+          "14": [
+            23
+          ],
+          "15": [
+            20
+          ],
+          "16": [
+            21
+          ],
+          "17": [
+            19
+          ],
+          "18": [
+            17
+          ],
+          "19": [
+            18
+          ],
+          "20": [
+            16
+          ],
+          "21": [
+            13
+          ],
+          "22": [
+            14
+          ],
+          "23": [
+            15
+          ],
+          "24": [
+            24
+          ],
+          "25": [
+            25
+          ],
+          "26": [
+            26
+          ],
+          "27": [
+            27
+          ],
+          "28": [
+            28
+          ],
+          "29": [
+            29
+          ],
+          "30": [
+            30
+          ],
+          "31": [
+            31
+          ],
+          "32": [
+            32
+          ],
+          "33": [
+            33
+          ],
+          "34": [
+            34
+          ],
+          "35": [
+            35
+          ],
+          "36": [
+            45
+          ],
+          "37": [
+            46
+          ],
+          "38": [
+            43
+          ],
+          "39": [
+            44
+          ],
+          "40": [
+            42
+          ],
+          "41": [
+            40
+          ],
+          "42": [
+            41
+          ],
+          "43": [
+            39
+          ],
+          "44": [
+            36
+          ],
+          "45": [
+            37
+          ],
+          "46": [
+            38
+          ]
+        },
+        "added_hydrogen_ids": [],
+        "coordinate_source": "input_3d",
+        "emc_groups": {
+          "g0": "C(C(C#N)(C(C(C#N)(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]",
+          "g1": "C(C(C#N)(C(C(C#N)(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]"
+        },
+        "input_smiles": "C(C(C#N)(C(C(C#N)(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H].C(C(C#N)(C(C(C#N)(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]",
+        "input_smiles_site_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          22,
+          23,
+          20,
+          21,
+          19,
+          17,
+          18,
+          16,
+          13,
+          14,
+          15,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          45,
+          46,
+          43,
+          44,
+          42,
+          40,
+          41,
+          39,
+          36,
+          37,
+          38
+        ],
+        "automatic_ring_depth": false,
+        "ring_scan_depth": 8,
+        "serialization": "input",
+        "assignment_attempts": [
+          {
+            "traversal": "input",
+            "passed": true,
+            "seconds": 0.6431912407279015
+          }
+        ],
+        "timings_seconds": {
+          "input_geometry": 0.003132730722427368,
+          "backend": 0.6474225856363773
+        },
+        "charge_method": "native field increments"
+      },
+      "stages": [
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "nvt",
+          "temperature_k": 184.6809674947957,
+          "potential_kcal_mol": -2.098778148055137,
+          "pressure_atm": 1711.492877226412,
+          "density_g_cm3": 0.2999962516981015,
+          "box_A": [
+            12.12964646240967,
+            12.12964646240967,
+            12.12964646240967
+          ],
+          "particles": 46,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 157.2410925703443,
+          "potential_kcal_mol": 4.098732581819901,
+          "pressure_atm": -2931.635259311963,
+          "density_g_cm3": 0.300795020636261,
+          "box_A": [
+            12.11890008131138,
+            12.11890008131138,
+            12.11890008131138
+          ],
+          "particles": 46,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 213.0084453430243,
+          "potential_kcal_mol": 1.884695999351182,
+          "pressure_atm": -895.8882130867103,
+          "density_g_cm3": 0.3023763635434685,
+          "box_A": [
+            12.09773700544942,
+            12.09773700544942,
+            12.09773700544942
+          ],
+          "particles": 46,
+          "frames": 11
+        }
+      ],
+      "total_md_time_fs": 150.0,
+      "equilibrated": "unmeasured",
+      "checkpoint": "production/final.restart"
+    }
+  },
+  {
+    "kind": "periodic_md",
+    "name": "methyl-pan",
+    "recipe": {
+      "schema": 2,
+      "components": [
+        {
+          "name": "methyl-pan",
+          "count": 2,
+          "architecture": "homopolymer",
+          "polymer": {
+            "repeat_units": {
+              "A": "*CC(C)(C#N)*"
+            },
+            "dp": 3,
+            "end_groups": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "forcefield": {
+        "name": "opls",
+        "profile": "opls-polymer-v5"
+      },
+      "density_g_cm3": 0.3,
+      "seed": 173,
+      "md": {
+        "nvt_steps": 100,
+        "npt_steps": 100,
+        "production_steps": 100,
+        "sample_every": 10,
+        "segment_steps": 100
+      }
+    },
+    "passed": true,
+    "resume_identical": true,
+    "result": {
+      "status": "completed",
+      "architecture": "mixture",
+      "recipe_sha256": "95b288e5e8788c9ca10f1071e34707ae893bdf7e3ed308d228d470157c377df6",
+      "assignment": {
+        "field": "opls/2024/opls-aa",
+        "field_sha256": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+          "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+        },
+        "emc_version": "EMC v9.4.4, build Oct  7 2026 14:22:56",
+        "site_groups": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            19
+          ],
+          "5": [
+            20
+          ],
+          "6": [
+            21
+          ],
+          "7": [
+            4
+          ],
+          "8": [
+            5
+          ],
+          "9": [
+            6
+          ],
+          "10": [
+            7
+          ],
+          "11": [
+            8
+          ],
+          "12": [
+            24
+          ],
+          "13": [
+            25
+          ],
+          "14": [
+            26
+          ],
+          "15": [
+            9
+          ],
+          "16": [
+            10
+          ],
+          "17": [
+            11
+          ],
+          "18": [
+            12
+          ],
+          "19": [
+            13
+          ],
+          "20": [
+            30
+          ],
+          "21": [
+            31
+          ],
+          "22": [
+            32
+          ],
+          "23": [
+            14
+          ],
+          "24": [
+            15
+          ],
+          "25": [
+            29
+          ],
+          "26": [
+            27
+          ],
+          "27": [
+            28
+          ],
+          "28": [
+            22
+          ],
+          "29": [
+            23
+          ],
+          "30": [
+            16
+          ],
+          "31": [
+            17
+          ],
+          "32": [
+            18
+          ],
+          "33": [
+            33
+          ],
+          "34": [
+            34
+          ],
+          "35": [
+            35
+          ],
+          "36": [
+            51
+          ],
+          "37": [
+            52
+          ],
+          "38": [
+            53
+          ],
+          "39": [
+            36
+          ],
+          "40": [
+            37
+          ],
+          "41": [
+            38
+          ],
+          "42": [
+            39
+          ],
+          "43": [
+            40
+          ],
+          "44": [
+            56
+          ],
+          "45": [
+            57
+          ],
+          "46": [
+            58
+          ],
+          "47": [
+            41
+          ],
+          "48": [
+            42
+          ],
+          "49": [
+            43
+          ],
+          "50": [
+            44
+          ],
+          "51": [
+            45
+          ],
+          "52": [
+            62
+          ],
+          "53": [
+            63
+          ],
+          "54": [
+            64
+          ],
+          "55": [
+            46
+          ],
+          "56": [
+            47
+          ],
+          "57": [
+            61
+          ],
+          "58": [
+            59
+          ],
+          "59": [
+            60
+          ],
+          "60": [
+            54
+          ],
+          "61": [
+            55
+          ],
+          "62": [
+            48
+          ],
+          "63": [
+            49
+          ],
+          "64": [
+            50
+          ]
+        },
+        "added_hydrogen_ids": [],
+        "coordinate_source": "input_3d",
+        "emc_groups": {
+          "g0": "C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)[H])([H])[H])([H])[H])([H])([H])[H]",
+          "g1": "C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)[H])([H])[H])([H])[H])([H])([H])[H]"
+        },
+        "input_smiles": "C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)[H])([H])[H])([H])[H])([H])([H])[H].C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)C(C(C([H])([H])[H])(C#N)[H])([H])[H])([H])[H])([H])([H])[H]",
+        "input_smiles_site_ids": [
+          1,
+          2,
+          3,
+          19,
+          20,
+          21,
+          4,
+          5,
+          6,
+          7,
+          8,
+          24,
+          25,
+          26,
+          9,
+          10,
+          11,
+          12,
+          13,
+          30,
+          31,
+          32,
+          14,
+          15,
+          29,
+          27,
+          28,
+          22,
+          23,
+          16,
+          17,
+          18,
+          33,
+          34,
+          35,
+          51,
+          52,
+          53,
+          36,
+          37,
+          38,
+          39,
+          40,
+          56,
+          57,
+          58,
+          41,
+          42,
+          43,
+          44,
+          45,
+          62,
+          63,
+          64,
+          46,
+          47,
+          61,
+          59,
+          60,
+          54,
+          55,
+          48,
+          49,
+          50
+        ],
+        "automatic_ring_depth": false,
+        "ring_scan_depth": 8,
+        "serialization": "input",
+        "assignment_attempts": [
+          {
+            "traversal": "input",
+            "passed": true,
+            "seconds": 0.8789264559745789
+          }
+        ],
+        "timings_seconds": {
+          "input_geometry": 0.0040117837488651276,
+          "backend": 0.8846274204552174
+        },
+        "charge_method": "native field increments"
+      },
+      "stages": [
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "nvt",
+          "temperature_k": 183.011584424467,
+          "potential_kcal_mol": 38.76029769665582,
+          "pressure_atm": -733.7316883936917,
+          "density_g_cm3": 0.2999961366956245,
+          "box_A": [
+            13.10460412757492,
+            13.10460412757492,
+            13.10460412757492
+          ],
+          "particles": 64,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 165.3649284334216,
+          "potential_kcal_mol": 45.4771822643599,
+          "pressure_atm": -623.6444187248965,
+          "density_g_cm3": 0.3014447146710004,
+          "box_A": [
+            13.083579233356682,
+            13.083579233356682,
+            13.083579233356682
+          ],
+          "particles": 64,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 221.1035648189375,
+          "potential_kcal_mol": 41.304056505689,
+          "pressure_atm": 1101.694596577571,
+          "density_g_cm3": 0.3033254623845248,
+          "box_A": [
+            13.056481886889419,
+            13.056481886889419,
+            13.056481886889419
+          ],
+          "particles": 64,
+          "frames": 11
+        }
+      ],
+      "total_md_time_fs": 150.0,
+      "equilibrated": "unmeasured",
+      "checkpoint": "production/final.restart"
+    }
+  },
+  {
+    "kind": "periodic_md",
+    "name": "pan-pe-block",
+    "recipe": {
+      "schema": 2,
+      "components": [
+        {
+          "name": "pan-pe-block",
+          "count": 2,
+          "architecture": "block",
+          "polymer": {
+            "repeat_units": {
+              "A": "*CC(C#N)*",
+              "B": "*CC*"
+            },
+            "blocks": [
+              [
+                "A",
+                2
+              ],
+              [
+                "B",
+                2
+              ]
+            ],
+            "end_groups": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "forcefield": {
+        "name": "opls",
+        "profile": "opls-polymer-v5"
+      },
+      "density_g_cm3": 0.3,
+      "seed": 173,
+      "md": {
+        "nvt_steps": 100,
+        "npt_steps": 100,
+        "production_steps": 100,
+        "sample_every": 10,
+        "segment_steps": 100
+      }
+    },
+    "passed": true,
+    "resume_identical": true,
+    "result": {
+      "status": "completed",
+      "architecture": "mixture",
+      "recipe_sha256": "1a5300999c4c859da645509e584163275849572d0c7be7c52279be16c74021f2",
+      "assignment": {
+        "field": "opls/2024/opls-aa",
+        "field_sha256": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+          "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+        },
+        "emc_version": "EMC v9.4.4, build Oct  7 2026 14:22:56",
+        "site_groups": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            9
+          ],
+          "10": [
+            10
+          ],
+          "11": [
+            11
+          ],
+          "12": [
+            12
+          ],
+          "13": [
+            26
+          ],
+          "14": [
+            27
+          ],
+          "15": [
+            28
+          ],
+          "16": [
+            24
+          ],
+          "17": [
+            25
+          ],
+          "18": [
+            22
+          ],
+          "19": [
+            23
+          ],
+          "20": [
+            20
+          ],
+          "21": [
+            21
+          ],
+          "22": [
+            19
+          ],
+          "23": [
+            17
+          ],
+          "24": [
+            18
+          ],
+          "25": [
+            16
+          ],
+          "26": [
+            13
+          ],
+          "27": [
+            14
+          ],
+          "28": [
+            15
+          ],
+          "29": [
+            29
+          ],
+          "30": [
+            30
+          ],
+          "31": [
+            31
+          ],
+          "32": [
+            32
+          ],
+          "33": [
+            33
+          ],
+          "34": [
+            34
+          ],
+          "35": [
+            35
+          ],
+          "36": [
+            36
+          ],
+          "37": [
+            37
+          ],
+          "38": [
+            38
+          ],
+          "39": [
+            39
+          ],
+          "40": [
+            40
+          ],
+          "41": [
+            54
+          ],
+          "42": [
+            55
+          ],
+          "43": [
+            56
+          ],
+          "44": [
+            52
+          ],
+          "45": [
+            53
+          ],
+          "46": [
+            50
+          ],
+          "47": [
+            51
+          ],
+          "48": [
+            48
+          ],
+          "49": [
+            49
+          ],
+          "50": [
+            47
+          ],
+          "51": [
+            45
+          ],
+          "52": [
+            46
+          ],
+          "53": [
+            44
+          ],
+          "54": [
+            41
+          ],
+          "55": [
+            42
+          ],
+          "56": [
+            43
+          ]
+        },
+        "added_hydrogen_ids": [],
+        "coordinate_source": "input_3d",
+        "emc_groups": {
+          "g0": "C(C(C#N)(C(C(C#N)(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]",
+          "g1": "C(C(C#N)(C(C(C#N)(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]"
+        },
+        "input_smiles": "C(C(C#N)(C(C(C#N)(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H].C(C(C#N)(C(C(C#N)(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])[H])([H])[H])[H])([H])([H])[H]",
+        "input_smiles_site_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          26,
+          27,
+          28,
+          24,
+          25,
+          22,
+          23,
+          20,
+          21,
+          19,
+          17,
+          18,
+          16,
+          13,
+          14,
+          15,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          54,
+          55,
+          56,
+          52,
+          53,
+          50,
+          51,
+          48,
+          49,
+          47,
+          45,
+          46,
+          44,
+          41,
+          42,
+          43
+        ],
+        "automatic_ring_depth": false,
+        "ring_scan_depth": 8,
+        "serialization": "input",
+        "assignment_attempts": [
+          {
+            "traversal": "input",
+            "passed": true,
+            "seconds": 0.6907319501042366
+          }
+        ],
+        "timings_seconds": {
+          "input_geometry": 0.0033277571201324463,
+          "backend": 0.6954939812421799
+        },
+        "charge_method": "native field increments"
+      },
+      "stages": [
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "nvt",
+          "temperature_k": 158.3797471103279,
+          "potential_kcal_mol": 27.06725146407097,
+          "pressure_atm": -1352.781728701475,
+          "density_g_cm3": 0.2999959553818728,
+          "box_A": [
+            12.20551667346469,
+            12.20551667346469,
+            12.20551667346469
+          ],
+          "particles": 56,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 194.6618915593054,
+          "potential_kcal_mol": 24.24669855658199,
+          "pressure_atm": -1339.603869405098,
+          "density_g_cm3": 0.300267380110708,
+          "box_A": [
+            12.20183786584974,
+            12.20183786584974,
+            12.20183786584974
+          ],
+          "particles": 56,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 217.3418088341098,
+          "potential_kcal_mol": 26.73985263273705,
+          "pressure_atm": 3285.046128910385,
+          "density_g_cm3": 0.3002127912240787,
+          "box_A": [
+            12.202577390608173,
+            12.202577390608173,
+            12.202577390608173
+          ],
+          "particles": 56,
+          "frames": 11
+        }
+      ],
+      "total_md_time_fs": 150.0,
+      "equilibrated": "unmeasured",
+      "checkpoint": "production/final.restart"
+    }
+  },
+  {
+    "kind": "periodic_md",
+    "name": "nitrile-branch",
+    "recipe": {
+      "schema": 2,
+      "components": [
+        {
+          "name": "nitrile-branch",
+          "count": 2,
+          "architecture": "branched",
+          "polymer": {
+            "repeat_units": {
+              "A": "*CC*"
+            },
+            "dp": 4,
+            "branches": [
+              {
+                "anchor_site": 4,
+                "psmiles": "*CCC#N"
+              }
+            ],
+            "end_groups": [
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "forcefield": {
+        "name": "opls",
+        "profile": "opls-polymer-v5"
+      },
+      "density_g_cm3": 0.3,
+      "seed": 173,
+      "md": {
+        "nvt_steps": 100,
+        "npt_steps": 100,
+        "production_steps": 100,
+        "sample_every": 10,
+        "segment_steps": 100
+      }
+    },
+    "passed": true,
+    "resume_identical": true,
+    "result": {
+      "status": "completed",
+      "architecture": "mixture",
+      "recipe_sha256": "a78dc37478776ced86e51379ba129dbfb1e5178a92490179ba7e3464b523f427",
+      "assignment": {
+        "field": "opls/2024/opls-aa",
+        "field_sha256": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "199537fe0de2ecff0909c540970962613c289d3235f7b6e111cf19b91976b06f",
+          "opls/2024/opls-aa.top": "b360a4366a24bee25f50e15acdecf39c5f2af0efae730b466748c4fec4135530"
+        },
+        "emc_version": "EMC v9.4.4, build Oct  7 2026 14:22:56",
+        "site_groups": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "5": [
+            5
+          ],
+          "6": [
+            6
+          ],
+          "7": [
+            7
+          ],
+          "8": [
+            8
+          ],
+          "9": [
+            27
+          ],
+          "10": [
+            28
+          ],
+          "11": [
+            29
+          ],
+          "12": [
+            25
+          ],
+          "13": [
+            26
+          ],
+          "14": [
+            23
+          ],
+          "15": [
+            24
+          ],
+          "16": [
+            21
+          ],
+          "17": [
+            22
+          ],
+          "18": [
+            9
+          ],
+          "19": [
+            10
+          ],
+          "20": [
+            11
+          ],
+          "21": [
+            12
+          ],
+          "22": [
+            32
+          ],
+          "23": [
+            33
+          ],
+          "24": [
+            30
+          ],
+          "25": [
+            31
+          ],
+          "26": [
+            20
+          ],
+          "27": [
+            18
+          ],
+          "28": [
+            19
+          ],
+          "29": [
+            16
+          ],
+          "30": [
+            17
+          ],
+          "31": [
+            13
+          ],
+          "32": [
+            14
+          ],
+          "33": [
+            15
+          ],
+          "34": [
+            34
+          ],
+          "35": [
+            35
+          ],
+          "36": [
+            36
+          ],
+          "37": [
+            37
+          ],
+          "38": [
+            38
+          ],
+          "39": [
+            39
+          ],
+          "40": [
+            40
+          ],
+          "41": [
+            41
+          ],
+          "42": [
+            60
+          ],
+          "43": [
+            61
+          ],
+          "44": [
+            62
+          ],
+          "45": [
+            58
+          ],
+          "46": [
+            59
+          ],
+          "47": [
+            56
+          ],
+          "48": [
+            57
+          ],
+          "49": [
+            54
+          ],
+          "50": [
+            55
+          ],
+          "51": [
+            42
+          ],
+          "52": [
+            43
+          ],
+          "53": [
+            44
+          ],
+          "54": [
+            45
+          ],
+          "55": [
+            65
+          ],
+          "56": [
+            66
+          ],
+          "57": [
+            63
+          ],
+          "58": [
+            64
+          ],
+          "59": [
+            53
+          ],
+          "60": [
+            51
+          ],
+          "61": [
+            52
+          ],
+          "62": [
+            49
+          ],
+          "63": [
+            50
+          ],
+          "64": [
+            46
+          ],
+          "65": [
+            47
+          ],
+          "66": [
+            48
+          ]
+        },
+        "added_hydrogen_ids": [],
+        "coordinate_source": "input_3d",
+        "emc_groups": {
+          "g0": "C(C(C(C(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])([H])[H])([H])([H])[H]",
+          "g1": "C(C(C(C(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])([H])[H])([H])([H])[H]"
+        },
+        "input_smiles": "C(C(C(C(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])([H])[H])([H])([H])[H].C(C(C(C(C(C(C(C([H])([H])[H])([H])[H])([H])[H])([H])[H])(C(C(C#N)([H])[H])([H])[H])[H])([H])[H])([H])[H])([H])([H])[H]",
+        "input_smiles_site_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          27,
+          28,
+          29,
+          25,
+          26,
+          23,
+          24,
+          21,
+          22,
+          9,
+          10,
+          11,
+          12,
+          32,
+          33,
+          30,
+          31,
+          20,
+          18,
+          19,
+          16,
+          17,
+          13,
+          14,
+          15,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          60,
+          61,
+          62,
+          58,
+          59,
+          56,
+          57,
+          54,
+          55,
+          42,
+          43,
+          44,
+          45,
+          65,
+          66,
+          63,
+          64,
+          53,
+          51,
+          52,
+          49,
+          50,
+          46,
+          47,
+          48
+        ],
+        "automatic_ring_depth": false,
+        "ring_scan_depth": 8,
+        "serialization": "input",
+        "assignment_attempts": [
+          {
+            "traversal": "input",
+            "passed": true,
+            "seconds": 1.2461967803537846
+          }
+        ],
+        "timings_seconds": {
+          "input_geometry": 0.0049803778529167175,
+          "backend": 1.2485574707388878
+        },
+        "charge_method": "native field increments"
+      },
+      "stages": [
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "nvt",
+          "temperature_k": 178.6474846621481,
+          "potential_kcal_mol": 40.0795845704507,
+          "pressure_atm": -5655.442511512218,
+          "density_g_cm3": 0.299995669848766,
+          "box_A": [
+            12.28045520431184,
+            12.28045520431184,
+            12.28045520431184
+          ],
+          "particles": 66,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 182.6686617137793,
+          "potential_kcal_mol": 42.95093881109174,
+          "pressure_atm": 4193.608990631968,
+          "density_g_cm3": 0.2999206387358071,
+          "box_A": [
+            12.281479185632719,
+            12.281479185632719,
+            12.281479185632719
+          ],
+          "particles": 66,
+          "frames": 11
+        },
+        {
+          "steps": 100,
+          "time_fs": 50.0,
+          "ensemble": "npt",
+          "temperature_k": 183.825327251636,
+          "potential_kcal_mol": 49.5929486633062,
+          "pressure_atm": -2595.420966614126,
+          "density_g_cm3": 0.30017322580573,
+          "box_A": [
+            12.278033382672795,
+            12.278033382672795,
+            12.278033382672795
+          ],
+          "particles": 66,
+          "frames": 11
+        }
+      ],
+      "total_md_time_fs": 150.0,
+      "equilibrated": "unmeasured",
+      "checkpoint": "production/final.restart"
+    }
+  }
+]
