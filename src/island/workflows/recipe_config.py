@@ -94,6 +94,7 @@ class PolymerRecipe:
     forcefield: RecipeForceField
     polymer: dict | None = None
     components: list[dict] | None = field(default=None, kw_only=True)
+    material: dict | None = field(default=None, kw_only=True)
     cure: dict | None = None
     chains: int = 1
     density_g_cm3: float = 0.5
@@ -117,6 +118,7 @@ class PolymerRecipe:
             "copolymer",
             "mixture",
             "crosslinked",
+            "molecule",
         ):
             raise ValueError("Unknown polymer architecture")
         positive(self.chains, "chains", integer=True)
@@ -175,16 +177,51 @@ class PolymerRecipe:
 
     @classmethod
     def from_dict(cls, value):
-        value = dict(value)
+        from copy import deepcopy
+
+        value = deepcopy(value)
+        if value.get("schema") == 2:
+            from .material_input import normalize_material
+
+            value = normalize_material(value)
         value["forcefield"] = RecipeForceField(**value["forcefield"])
         value["md"] = RecipeMD(**value.get("md", {}))
         if value.get("equilibration") is not None:
             value["equilibration"] = RecipeEquilibration(**value["equilibration"])
-        return cls(**value)
+        result = cls(**value)
+        if result.material is not None:
+            from .material_input import normalize_material
+
+            source = result.payload()
+            material = source.pop("material")
+            for key in ("architecture", "polymer", "cure", "chains"):
+                source.pop(key)
+            source.update(
+                schema=2,
+                components=material["input_components"],
+                reaction=material["reaction"],
+            )
+            expected = normalize_material(source)
+            if expected.pop("material") != material:
+                raise ValueError(
+                    "Material realization differs from its input components"
+                )
+            actual = result.payload()
+            actual.pop("material")
+            if cls.from_dict(expected).payload() != actual:
+                raise ValueError("Material input differs from the execution recipe")
+        return result
 
     def polymer_spec(self):
         from island.forcefields.assignment_core.schema import Branch, PolymerSpec
 
+        if self.architecture == "molecule":
+            from .material_input import capped_molecule
+
+            if set(self.polymer) != {"smiles"}:
+                raise ValueError("Molecule architecture requires only smiles")
+            capped_molecule(self.polymer["smiles"])
+            return None
         data = dict(self.polymer)
         repeats = data.pop("repeat_units")
         dp = data.pop("dp", None)
@@ -232,4 +269,7 @@ class PolymerRecipe:
         )
 
     def payload(self):
-        return asdict(self)
+        payload = asdict(self)
+        if self.material is None:
+            payload.pop("material")
+        return payload

@@ -64,8 +64,13 @@ def _build_chain(recipe, out, *, random_coordinates=False, conformer_seed=None):
     from island.forcefields._emc_graph_input import graph_input
     from island.forcefields.assignment_core.topology import normalize
 
-    graph = normalize(recipe.polymer_spec())
-    if graph.blockers:
+    if recipe.architecture == "molecule":
+        from .material_input import capped_molecule
+
+        graph = capped_molecule(recipe.polymer["smiles"])
+    else:
+        graph = normalize(recipe.polymer_spec())
+    if getattr(graph, "blockers", ()):
         raise ForceFieldError(f"Unresolved input graph: {graph.blockers}")
     seed = recipe.seed if conformer_seed is None else conformer_seed
     if random_coordinates:
@@ -73,7 +78,7 @@ def _build_chain(recipe, out, *, random_coordinates=False, conformer_seed=None):
 
         from island.forcefields.assignment_core.topology import molecule
 
-        candidate = molecule(graph)
+        candidate = Chem.Mol(graph) if isinstance(graph, Chem.Mol) else molecule(graph)
         options = AllChem.ETKDGv3()
         options.randomSeed = seed
         options.useRandomCoords = True
@@ -88,7 +93,12 @@ def _build_chain(recipe, out, *, random_coordinates=False, conformer_seed=None):
         conf.SetAtomPosition(i, position)
     source.mol.RemoveAllConformers()
     source.mol.AddConformer(conf)
-    write_json(out / "chain.json", asdict(graph))
+    write_json(
+        out / "chain.json",
+        {"smiles": recipe.polymer["smiles"]}
+        if isinstance(graph, Chem.Mol)
+        else asdict(graph),
+    )
     return source.mol
 
 
@@ -198,6 +208,15 @@ def _cure_input(root, recipe, field_dir, lammps, packmol):
                 data = _snapshot(final, state["xyz"], state["box"], state["vel"])
             (work / "system.data").write_text(data)
             shutil.copyfile(final / "system.params", work / "system.params")
+            if cfg.components is not None:
+                shutil.copyfile(root / "cure/site-map.json", work / "site-map.json")
+            elif recipe.material is not None:
+                from island.epoxy.precursors import reference_site_map
+
+                write_json(
+                    work / "site-map.json",
+                    reference_site_map(cfg, recipe.material["realized"]),
+                )
             lib = json.loads(library.read_text())
             write_json(
                 work / "assignment.json",
@@ -221,7 +240,9 @@ def run_recipe(recipe, directory, *, lammps="lmp", packmol="packmol", stop_after
         recipe.payload() if isinstance(recipe, PolymerRecipe) else recipe
     )
     if stop_after not in (None, "packing", "assignment", "nvt", "npt", "equilibration"):
-        raise ValueError("stop_after must be packing, assignment, nvt, npt or equilibration")
+        raise ValueError(
+            "stop_after must be packing, assignment, nvt, npt or equilibration"
+        )
     if stop_after == "equilibration" and recipe.equilibration is None:
         raise ValueError("Equilibration stop requires an equilibration policy")
     if recipe.architecture == "crosslinked" and stop_after == "packing":
@@ -273,6 +294,15 @@ def _run(recipe, out, lammps, packmol, stop_after):
         else:
             write_json(runtime, executables)
         lammps, packmol = (executables[k]["path"] for k in ("lammps", "packmol"))
+        if recipe.material is not None:
+            with checkpoint(out, "material") as (work, exists):
+                if not exists:
+                    write_json(work / "composition.json", recipe.material)
+                elif (
+                    json.loads((work / "composition.json").read_text())
+                    != recipe.material
+                ):
+                    raise ValueError("Material composition differs from the recipe")
         phase = "field"
         write_json(out / "status.json", {"status": "running", "stage": phase})
         with checkpoint(out, "field") as (work, exists):

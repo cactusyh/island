@@ -1,0 +1,73 @@
+{
+  "schema": 2,
+  "density_g_cm3": 0.25,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 20,
+    "npt_steps": 20,
+    "production_steps": 20,
+    "sample_every": 10,
+    "segment_steps": 20
+  },
+  "forcefield": {
+    "name": "gaff2",
+    "charge": "gasteiger"
+  },
+  "components": [
+    {
+      "name": "epoxy-block",
+      "role": "epoxy",
+      "count": 2,
+      "architecture": "block",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC(OCC1CO1)*",
+          "B": "*CC*"
+        },
+        "blocks": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ]
+        ],
+        "end_groups": [
+          "*C",
+          "*C"
+        ]
+      }
+    },
+    {
+      "name": "thiol-chain",
+      "role": "hardener",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC(S)*"
+        },
+        "dp": 3,
+        "end_groups": [
+          "*C",
+          "*C"
+        ]
+      }
+    },
+    {
+      "name": "solvent",
+      "role": "inert",
+      "smiles": "CCO"
+    }
+  ],
+  "reaction": {
+    "template": "epoxy_thiol",
+    "pre_steps": 40,
+    "batch_steps": 40,
+    "post_steps": 40,
+    "max_idle": 2,
+    "cutoff": 5,
+    "target": 0.25,
+    "batch_size": 1
+  }
+}

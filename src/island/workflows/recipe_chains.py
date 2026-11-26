@@ -51,12 +51,24 @@ def expand(recipe):
             raise ValueError("Component names must be unique nonempty strings")
         names.add(name)
         architecture = data.pop("architecture", "homopolymer")
-        if architecture not in ("homopolymer", "block", "branched", "copolymer"):
+        if architecture not in (
+            "homopolymer",
+            "block",
+            "branched",
+            "copolymer",
+            "molecule",
+        ):
             raise ValueError("Mixture components must be finite-chain architectures")
         polymer = data.pop("polymer")
         lengths = data.pop("lengths", None)
         distribution = data.pop("length_distribution", None)
         sequence_probabilities = data.pop("sequence_probabilities", None)
+        if architecture == "molecule" and any(
+            v is not None for v in (lengths, distribution, sequence_probabilities)
+        ):
+            raise ValueError(
+                "Molecules cannot have chain length or sequence distributions"
+            )
         count = data.pop("chains", len(lengths) if lengths is not None else 1)
         positive(count, "component chains", integer=True)
         if data:
@@ -156,8 +168,8 @@ def pack_chains(recipe, out, packmol):
                     "component": component,
                     "architecture": cfg.architecture,
                     "polymer": cfg.polymer,
-                    "dp": spec.degree_of_polymerization,
-                    "sequence": list(spec.sequence),
+                    "dp": spec.degree_of_polymerization if spec else None,
+                    "sequence": list(spec.sequence) if spec else [],
                     "conformer_seed": seed,
                     "atoms": mol.GetNumAtoms(),
                     "build_seconds": time.monotonic() - before,

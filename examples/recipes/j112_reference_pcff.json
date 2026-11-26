@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "density_g_cm3": 0.25,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 20,
+    "npt_steps": 20,
+    "production_steps": 20,
+    "sample_every": 10,
+    "segment_steps": 20
+  },
+  "forcefield": {
+    "name": "pcff",
+    "profile": "pcff-polymer-v2"
+  },
+  "components": [
+    {
+      "name": "resin",
+      "role": "epoxy",
+      "smiles": "CC(C)(c1ccc(OCC2CO2)cc1)c1ccc(OCC2CO2)cc1",
+      "count": 2
+    },
+    {
+      "name": "hardener",
+      "role": "hardener",
+      "smiles": "NC1CCC(CC1)CC1CCC(N)CC1"
+    }
+  ],
+  "reaction": {
+    "template": "epoxy_amine",
+    "pre_steps": 40,
+    "batch_steps": 40,
+    "post_steps": 40,
+    "max_idle": 2,
+    "cutoff": 5,
+    "target": 0.25,
+    "batch_size": 1
+  }
+}

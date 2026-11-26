@@ -5,7 +5,7 @@ import json
 import os
 import shutil
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -40,6 +40,7 @@ class CureConfig:
     reaction_template: str | None = None
     epoxy_smiles: str = DGEBA
     hardener_smiles: str | None = None
+    components: list[dict] | None = field(default=None, kw_only=True)
 
     @property
     def template(self):
@@ -50,6 +51,21 @@ class CureConfig:
         return self.petmp or self.pacm
 
     def __post_init__(self):
+        if self.components is not None:
+            from .precursors import graphs
+
+            if self.reaction_template not in ("epoxy_amine", "epoxy_thiol"):
+                raise ValueError("Component reactions require an explicit template")
+            template = THIOL if self.reaction_template == "epoxy_thiol" else AMINE
+            graphs(self.components, template)
+            object.__setattr__(
+                self,
+                "dgeba",
+                sum(r["role"] in ("epoxy", "reactive") for r in self.components),
+            )
+            count = sum(r["role"] in ("hardener", "reactive") for r in self.components)
+            object.__setattr__(self, "pacm", count if template == AMINE else 0)
+            object.__setattr__(self, "petmp", count if template == THIOL else 0)
         selected = "epoxy_thiol" if self.petmp else "epoxy_amine"
         if self.reaction_template is not None and self.reaction_template != selected:
             raise ValueError(
@@ -122,6 +138,10 @@ class CureConfig:
 
 
 def mixture(cfg):
+    if cfg.components is not None:
+        from .precursors import mixture as component_mixture
+
+        return component_mixture(cfg.components, cfg.template)
     monomers = [
         monomer(cfg.epoxy_smiles, cfg.seed),
         monomer(cfg.hardener_smiles, cfg.seed),
@@ -207,7 +227,9 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
     if lib.get("chemistry", "pacm") != cfg.template.name:
         raise ValueError("Parameter library chemistry disagrees with hardener")
     if lib.get("backend") != "radonpy-graph" and (
-        cfg.epoxy_smiles != DGEBA or cfg.hardener_smiles != cfg.template.hardener
+        cfg.components is not None
+        or cfg.epoxy_smiles != DGEBA
+        or cfg.hardener_smiles != cfg.template.hardener
     ):
         raise ValueError("Custom monomers require the full-graph GAFF backend")
     if lib.get("backend") == "radonpy-graph":
@@ -218,7 +240,11 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
             raise ValueError("GAFF source/version differs from the network library")
         if any(lib[k] != getattr(cfg, k) for k in ("epoxy_smiles", "hardener_smiles")):
             raise ValueError("Reaction monomers differ from the network library")
+        if lib.get("components") != cfg.components:
+            raise ValueError("Reaction components differ from the network library")
     settings = asdict(cfg)
+    if cfg.components is None:
+        settings.pop("components")
     if cfg.reaction_template is None:
         settings.pop("reaction_template")
     if cfg.epoxy_smiles == DGEBA and cfg.hardener_smiles == cfg.template.hardener:
@@ -241,6 +267,20 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
         temp.write_text(json.dumps(manifest, indent=2))
         os.replace(temp, path)
     monomers, mol = mixture(cfg)
+    counts = (
+        [1] * len(monomers)
+        if cfg.components is not None
+        else [cfg.dgeba, cfg.hardener_count]
+    )
+    if cfg.components is not None:
+        from .precursors import site_map
+
+        expected_map = site_map(cfg.components)
+        map_path = out / "site-map.json"
+        if map_path.exists() and json.loads(map_path.read_text()) != expected_map:
+            raise ValueError("Precursor site map differs from checkpoint")
+        if not map_path.exists():
+            map_path.write_text(json.dumps(expected_map, indent=2) + "\n")
     rng = np.random.default_rng(cfg.seed)
     stages = sorted(out.glob("stage-*"))
     records = []
@@ -270,9 +310,12 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
         with np.load(stages[-1] / "state.npz") as saved:
             xyz, box, vel = (saved[k] for k in ("xyz", "box", "vel"))
         rng.bit_generator.state = records[-1]["rng"]
-    initial_epoxides = len(epoxides(monomers[0])) * cfg.dgeba
-    initial_donor_h = (
-        sum(map(len, cfg.template.donors(monomers[1]).values())) * cfg.hardener_count
+    initial_epoxides = sum(
+        len(epoxides(m)) * n for m, n in zip(monomers, counts, strict=True)
+    )
+    initial_donor_h = sum(
+        sum(map(len, cfg.template.donors(m).values())) * n
+        for m, n in zip(monomers, counts, strict=True)
     )
     target = int(np.ceil(cfg.target * initial_epoxides))
     while not records or records[-1]["phase"] != "post":
@@ -289,7 +332,7 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                     raise FileNotFoundError("PACKMOL executable missing")
                 xyz, box = pack(
                     monomers,
-                    [cfg.dgeba, cfg.hardener_count],
+                    counts,
                     cfg.packing_density,
                     cfg.seed,
                     exe,
@@ -299,7 +342,7 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                 phase, steps = "pre", cfg.pre_steps
             else:
                 old = records[-1]
-                formed = old["statistics"]["crosslinks"]
+                formed = initial_epoxides - old["statistics"]["remaining_epoxides"]
                 if not epoxides(mol):
                     reason = "epoxide_exhausted"
                 elif not any(cfg.template.donors(mol).values()):
@@ -365,8 +408,12 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                 initial_epoxides=initial_epoxides,
                 initial_donor_h=initial_donor_h,
             )
-            if stat["crosslinks"] != initial_epoxides - stat["remaining_epoxides"]:
+            reacted = sum(len(r["events"]) for r in records) + len(info["events"])
+            if reacted != initial_epoxides - stat["remaining_epoxides"]:
                 raise ValueError("Reaction and functional group counts disagree")
+            if cfg.components is not None:
+                stat["reacted_epoxides"] = reacted
+                stat["intramolecular_reactions"] = reacted - stat["crosslinks"]
             rec = dict(
                 phase=phase,
                 index=index,

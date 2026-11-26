@@ -35,6 +35,8 @@ def compile_library(directory, family, cfg, charge="gasteiger"):
         "epoxy_smiles": cfg.epoxy_smiles,
         "hardener_smiles": cfg.hardener_smiles,
     }
+    if cfg.components is not None:
+        lib["components"] = cfg.components
     out = Path(directory)
     out.mkdir(parents=True, exist_ok=False)
     (out / "library.json").write_text(json.dumps(lib, indent=2) + "\n")

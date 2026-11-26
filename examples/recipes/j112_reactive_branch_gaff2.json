@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "density_g_cm3": 0.4,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 20,
+    "npt_steps": 20,
+    "production_steps": 20,
+    "sample_every": 10,
+    "segment_steps": 20
+  },
+  "forcefield": {
+    "name": "gaff2",
+    "charge": "gasteiger"
+  },
+  "components": [
+    {
+      "name": "precursor",
+      "role": "epoxy",
+      "count": 2,
+      "architecture": "branched",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC*"
+        },
+        "dp": 4,
+        "end_groups": [
+          "*C",
+          "*C"
+        ],
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*OCC1CO1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hardener",
+      "role": "hardener",
+      "smiles": "NCCN"
+    }
+  ],
+  "reaction": {
+    "template": "epoxy_amine",
+    "pre_steps": 400,
+    "batch_steps": 200,
+    "post_steps": 40,
+    "max_idle": 3,
+    "cutoff": 5,
+    "target": 0.25,
+    "batch_size": 1
+  }
+}
