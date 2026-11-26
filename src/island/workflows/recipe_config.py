@@ -160,7 +160,8 @@ class PolymerRecipe:
                 if self.forcefield.charge != "gasteiger":
                     raise ValueError("Periodic GAFF cure requires Gasteiger charges")
             elif (
-                cfg.epoxy_smiles != DGEBA
+                cfg.components is not None
+                or cfg.epoxy_smiles != DGEBA
                 or cfg.hardener_smiles != cfg.template.hardener
             ):
                 raise ValueError("Custom reaction monomers require GAFF/GAFF2")

@@ -265,3 +265,11 @@ def test_reference_atom_mapping_with_reordered_components():
         assert sorted(
             r["precursor_site_id"] for r in rows if r["precursor"] == index
         ) == list(range(1, component["atoms"] + 1))
+
+
+def test_normalized_components_cannot_bypass_pcff_reaction_library_gate():
+    payload = PolymerRecipe.from_dict(reactive()).payload()
+    payload.pop("material")
+    payload["forcefield"] = {"name": "pcff", "profile": "pcff-polymer-v2"}
+    with pytest.raises(ValueError, match="Custom reaction monomers"):
+        PolymerRecipe.from_dict(payload)
