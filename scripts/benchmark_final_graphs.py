@@ -340,6 +340,9 @@ def main():
     parser.add_argument("--challenge-only", action="store_true")
     parser.add_argument("--fields", nargs="+", choices=("pcff", "opls"), default=["pcff", "opls"])
     parser.add_argument(
+        "--fields", nargs="+", choices=("pcff", "opls"), default=["pcff", "opls"]
+    )
+    parser.add_argument(
         "--graph-only",
         action="store_true",
         help="Evaluate the complete-graph entry only",
