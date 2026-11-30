@@ -239,8 +239,11 @@ def install(profile, directory, *, emc_root=None):
         "opls-polymer-v6",
         "opls-polymer-v7",
         "opls-polymer-v8",
+        "opls-polymer-v9",
     ):
-        if profile == "opls-polymer-v8":
+        if profile == "opls-polymer-v9":
+            from .opls_polymer_v9 import parameters, typing
+        elif profile == "opls-polymer-v8":
             from .opls_polymer_v8 import parameters, typing
         elif profile == "opls-polymer-v7":
             from .opls_polymer_v7 import parameters, typing
@@ -303,8 +306,11 @@ def install(profile, directory, *, emc_root=None):
         "opls-polymer-v6",
         "opls-polymer-v7",
         "opls-polymer-v8",
+        "opls-polymer-v9",
     ):
-        if profile == "opls-polymer-v8":
+        if profile == "opls-polymer-v9":
+            from .opls_polymer_v9 import source_evidence
+        elif profile == "opls-polymer-v8":
             from .opls_polymer_v8 import source_evidence
         elif profile == "opls-polymer-v7":
             from .opls_polymer_v7 import source_evidence
@@ -359,6 +365,7 @@ def install(profile, directory, *, emc_root=None):
             "opls-polymer-v6",
             "opls-polymer-v7",
             "opls-polymer-v8",
+            "opls-polymer-v9",
         ):
             manifest["source_basis"].append("BOSS aliphatic nitrile atom rows 753-759")
             manifest["limitations"].extend(
@@ -368,7 +375,12 @@ def install(profile, directory, *, emc_root=None):
                     "Neighboring functional groups still require all junction terms",
                 ]
             )
-        if profile in ("opls-polymer-v6", "opls-polymer-v7", "opls-polymer-v8"):
+        if profile in (
+            "opls-polymer-v6",
+            "opls-polymer-v7",
+            "opls-polymer-v8",
+            "opls-polymer-v9",
+        ):
             manifest["source_basis"].extend(
                 [
                     "BOSS aromatic fluoride atom rows 718-721,727-728",
@@ -382,19 +394,24 @@ def install(profile, directory, *, emc_root=None):
                     "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
                 ]
             )
-        if profile in ("opls-polymer-v7", "opls-polymer-v8"):
+        if profile in ("opls-polymer-v7", "opls-polymer-v8", "opls-polymer-v9"):
             manifest["source_basis"].append(
                 "BOSS bromobenzene atom rows 729/730 and ring torsion 165"
             )
             manifest["limitations"].append(
                 "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only"
             )
-        if profile == "opls-polymer-v8":
+        if profile in ("opls-polymer-v8", "opls-polymer-v9"):
             manifest["source_basis"].append(
                 "BOSS imide atom rows 251-259 and native IMID residue"
             )
             manifest["limitations"].append(
                 "v8 only transfers N-H saturated five-membered imides; no N-substituted or phthalimide model"
+            )
+        if profile == "opls-polymer-v9":
+            manifest["source_basis"].append("BOSS neutral pyridine atom rows 520-526")
+            manifest["limitations"].append(
+                "v9 adds only unsubstituted neutral pyridine; no alkyl/aryl substituted, fused, charged or pyridyl-polymer model"
             )
         if profile in ("pcff-polymer-v2", "opls-polymer-v3"):
             manifest["numerical_parameters_changed"] = False
