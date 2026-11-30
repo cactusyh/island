@@ -382,6 +382,17 @@ def assign_fragmented_opls(
         box,
         membership,
     ).replace("ISLAND periodic epoxy network", "ISLAND OPLS fragment transfer")
+    # Structural diagnostics read masses from data; LAMMPS also accepts the
+    # identical mass commands retained in the native parameter include.
+    mass_rows = []
+    for key, typ in coefficient_tables["atom"].items():
+        mass, _pair = json.loads(key)
+        if len(mass) != 1 or len(mass[0][0]) != 1:
+            raise ValueError("Ambiguous native mass declaration")
+        mass_rows.append(f"{typ} {mass[0][0][0]} # {mass[0][1]}")
+    data = data.replace(
+        "\nAtoms\n\n", "\nMasses\n\n" + "\n".join(mass_rows) + "\n\nAtoms\n\n"
+    )
     result = FragmentAssignment(
         "opls/2024/opls-aa",
         manifest["installed"],

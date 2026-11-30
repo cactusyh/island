@@ -24,3 +24,5 @@ python docs/evidence/phase_4j119/verify.py
 ```
 
 证据位于 `docs/evidence/phase_4j119/`，包括成功及失败原生输出、整图/片段参数、LAMMPS 输入、能量、力、recipe、重启和逐文件校验。数值等价验证的是组装过程，不是势能面的物理准确性。
+
+补充接口验收：后续跨阶段审查发现片段 data 文件需要显式 `Masses` 段供结构平衡诊断读取，现已补齐，原生参数中的质量值不变。专项 10 项重跑通过；真实 LAMMPS 片段 recipe 生成平衡观测并可一致续跑，因只有 4 个样本而正确返回 `budget_exhausted`、不启动生产阶段。该补充证据位于 `docs/evidence/phase_4j119_equilibration/`，不把样本不足包装为平衡通过。

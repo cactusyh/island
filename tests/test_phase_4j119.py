@@ -7,6 +7,7 @@ import pytest
 from rdkit import Chem
 
 from island.forcefields.assignment import assign_polymer_parameters
+from island.forcefields.emc_graph import _section
 from island.forcefields.emc_profiles import install
 from island.forcefields.opls_fragments import FragmentPlan, _records, fragment_plan
 from island.workflows.recipe_config import RecipeForceField
@@ -66,6 +67,7 @@ def test_native_full_graph_parameter_parity(field, tmp_path, smiles):
         directory=tmp_path / "fragments",
     )
     assert records(whole, mol.GetNumAtoms()) == records(fragment, mol.GetNumAtoms())
+    assert _section(fragment.data, "Masses").strip()
     assert fragment.provenance["charge_correction"] is False
     assert fragment.provenance["physical_validation"] is False
 
