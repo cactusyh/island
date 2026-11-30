@@ -105,7 +105,11 @@ def run_case(job, progress_path=None):
     graph = None
     try:
         try:
-            if "smiles" in job:
+            if "polymer" in job:
+                from island.forcefields.chemical_gaps import input_graph
+
+                graph = input_graph(job)
+            elif "smiles" in job:
                 graph = Chem.MolFromSmiles(job["smiles"])
                 if graph is None:
                     raise ValueError("Invalid input SMILES")

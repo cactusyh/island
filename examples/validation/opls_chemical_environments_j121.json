@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "description": "Predeclared assignment probes, not a property validation set. Holdout roles reserve these targets from future fitting; these are not guaranteed scaffold-disjoint from development cases.",
+  "cases": [
+    {
+      "id": "hexane",
+      "smiles": "CCCCCC",
+      "family": "hydrocarbon",
+      "role": "control"
+    },
+    {
+      "id": "anisole",
+      "smiles": "COc1ccccc1",
+      "family": "aryl_ether",
+      "role": "control"
+    },
+    {
+      "id": "propionitrile",
+      "smiles": "CCC#N",
+      "family": "nitrile",
+      "role": "control"
+    },
+    {
+      "id": "bromobenzene",
+      "smiles": "Brc1ccccc1",
+      "family": "aryl_bromide",
+      "role": "control"
+    },
+    {
+      "id": "acyclic_NH_imide",
+      "smiles": "CC(=O)NC(C)=O",
+      "family": "imide_acyclic",
+      "role": "development"
+    },
+    {
+      "id": "acyclic_NMe_imide",
+      "smiles": "CC(=O)N(C)C(C)=O",
+      "family": "imide_acyclic",
+      "role": "development"
+    },
+    {
+      "id": "NH_succinimide",
+      "smiles": "O=C1CCC(=O)N1",
+      "family": "imide_saturated_ring",
+      "role": "development"
+    },
+    {
+      "id": "NMe_succinimide",
+      "smiles": "CN1C(=O)CCC1=O",
+      "family": "imide_saturated_ring",
+      "role": "development"
+    },
+    {
+      "id": "NPh_succinimide",
+      "smiles": "O=C1CCC(=O)N1c1ccccc1",
+      "family": "imide_saturated_ring",
+      "role": "development"
+    },
+    {
+      "id": "NH_phthalimide",
+      "smiles": "O=C1NC(=O)c2ccccc12",
+      "family": "imide_fused_ring",
+      "role": "development"
+    },
+    {
+      "id": "NMe_phthalimide",
+      "smiles": "CN1C(=O)c2ccccc2C1=O",
+      "family": "imide_fused_ring",
+      "role": "development"
+    },
+    {
+      "id": "NPh_phthalimide",
+      "smiles": "O=C1N(c2ccccc2)C(=O)c2ccccc21",
+      "family": "imide_fused_ring",
+      "role": "development"
+    },
+    {
+      "id": "NEt_succinimide",
+      "smiles": "CCN1C(=O)CCC1=O",
+      "family": "imide_saturated_ring",
+      "role": "holdout"
+    },
+    {
+      "id": "N_cyclohexyl_phthalimide",
+      "smiles": "O=C1N(C2CCCCC2)C(=O)c2ccccc21",
+      "family": "imide_fused_ring",
+      "role": "holdout"
+    },
+    {
+      "id": "N_ortho_tolyl_phthalimide",
+      "smiles": "Cc1ccccc1N1C(=O)c2ccccc2C1=O",
+      "family": "imide_fused_ring",
+      "role": "holdout"
+    },
+    {
+      "id": "NMe_maleimide",
+      "smiles": "CN1C(=O)C=CC1=O",
+      "family": "imide_unsaturated_ring",
+      "role": "boundary"
+    },
+    {
+      "id": "NH_glutarimide",
+      "smiles": "O=C1CCCC(=O)N1",
+      "family": "imide_six_member_ring",
+      "role": "boundary"
+    },
+    {
+      "id": "alphaF_succinimide",
+      "smiles": "O=C1C(F)CC(=O)N1",
+      "family": "imide_alpha_fluorine",
+      "role": "boundary"
+    },
+    {
+      "id": "urea",
+      "smiles": "NC(=O)N",
+      "family": "urea",
+      "role": "control"
+    },
+    {
+      "id": "dimethylurea",
+      "smiles": "CNC(=O)NC",
+      "family": "urea",
+      "role": "development"
+    },
+    {
+      "id": "tetramethylurea",
+      "smiles": "CN(C)C(=O)N(C)C",
+      "family": "urea",
+      "role": "development"
+    },
+    {
+      "id": "diethylurea",
+      "smiles": "CCNC(=O)NCC",
+      "family": "urea",
+      "role": "holdout"
+    },
+    {
+      "id": "methyl_NMe_carbamate",
+      "smiles": "COC(=O)NC",
+      "family": "carbamate",
+      "role": "development"
+    },
+    {
+      "id": "ethyl_NEthyl_carbamate",
+      "smiles": "CCOC(=O)NCC",
+      "family": "carbamate",
+      "role": "holdout"
+    },
+    {
+      "id": "NMe_benzamide",
+      "smiles": "CNC(=O)c1ccccc1",
+      "family": "aryl_amide",
+      "role": "development"
+    },
+    {
+      "id": "NEt_benzamide",
+      "smiles": "CCNC(=O)c1ccccc1",
+      "family": "aryl_amide",
+      "role": "holdout"
+    },
+    {
+      "id": "trifluoroanisole",
+      "smiles": "FC(F)(F)Oc1ccccc1",
+      "family": "aryl_ocf3",
+      "role": "development"
+    },
+    {
+      "id": "para_ethyl_trifluoroanisole",
+      "smiles": "CCc1ccc(OC(F)(F)F)cc1",
+      "family": "aryl_ocf3",
+      "role": "holdout"
+    },
+    {
+      "id": "bis_trifluoromethoxybenzene",
+      "smiles": "FC(F)(F)Oc1ccc(OC(F)(F)F)cc1",
+      "family": "aryl_ocf3",
+      "role": "boundary"
+    },
+    {
+      "id": "pyridine",
+      "smiles": "c1ccncc1",
+      "family": "pyridine",
+      "role": "development"
+    },
+    {
+      "id": "2_ethylpyridine",
+      "smiles": "CCc1ccccn1",
+      "family": "pyridine",
+      "role": "holdout"
+    },
+    {
+      "id": "quinoline",
+      "smiles": "c1ccc2ncccc2c1",
+      "family": "fused_heteroaryl",
+      "role": "boundary"
+    },
+    {
+      "id": "thiophene",
+      "smiles": "c1ccsc1",
+      "family": "thiophene",
+      "role": "development"
+    },
+    {
+      "id": "benzonitrile",
+      "smiles": "N#Cc1ccccc1",
+      "family": "aryl_nitrile",
+      "role": "development"
+    },
+    {
+      "id": "epoxy_primary_product",
+      "smiles": "CC(O)CNCC",
+      "family": "epoxy_amine_product",
+      "role": "holdout"
+    },
+    {
+      "id": "epoxy_tertiary_product",
+      "smiles": "CC(O)CN(CC)CC(O)C",
+      "family": "epoxy_amine_product",
+      "role": "holdout"
+    },
+    {
+      "id": "carbamate_H_ends",
+      "psmiles": "*OC(=O)NCCCCC*",
+      "dp": 3,
+      "end_groups": [
+        null,
+        null
+      ],
+      "family": "carbamate_termini",
+      "role": "development"
+    },
+    {
+      "id": "carbamate_methyl_ends",
+      "psmiles": "*OC(=O)NCCCCC*",
+      "dp": 3,
+      "end_groups": [
+        "*C",
+        "*C"
+      ],
+      "family": "carbamate_termini",
+      "role": "holdout"
+    },
+    {
+      "id": "PI_oligomer_H_ends",
+      "psmiles": "*c1ccc(N2C(=O)c3ccc(*)cc3C2=O)cc1",
+      "dp": 3,
+      "end_groups": [
+        null,
+        null
+      ],
+      "family": "imide_oligomer",
+      "role": "holdout"
+    },
+    {
+      "id": "ocf3_styrene_oligomer",
+      "psmiles": "*CC(c1ccc(OC(F)(F)F)cc1)*",
+      "dp": 3,
+      "end_groups": [
+        null,
+        null
+      ],
+      "family": "aryl_ocf3_oligomer",
+      "role": "holdout"
+    },
+    {
+      "id": "ether_alkane_block",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ],
+          [
+            "B",
+            "*CO*"
+          ]
+        ],
+        "degree_of_polymerization": 4,
+        "sequence": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ]
+      },
+      "family": "sequence_junction",
+      "role": "holdout"
+    },
+    {
+      "id": "ether_branch",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 4,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*COCC"
+          }
+        ]
+      },
+      "family": "branch_junction",
+      "role": "holdout"
+    },
+    {
+      "id": "finite_crosslink",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 5,
+        "crosslinks": [
+          {
+            "site1": 1,
+            "site2": 6
+          }
+        ]
+      },
+      "family": "finite_crosslink",
+      "role": "holdout"
+    }
+  ]
+}

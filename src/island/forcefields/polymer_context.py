@@ -12,7 +12,55 @@ MOTIFS = {
     "urea": "[#7][#6](=[#8])[#7]",
     "nitrile": "[#6]#[#7]",
     "aryl_bromide": "[c][Br]",
+    "amide_connection": "[#7][#6](=[#8])",
+    "aryl_trifluoromethyl_ether": "[c][OX2][CX4]([F])([F])[F]",
+    "pyridine_ring": "[n;r6]1[c;r6][c;r6][c;r6][c;r6][c;r6]1",
+    "thiophene_ring": "[s;r5]1[c;r5][c;r5][c;r5][c;r5]1",
+    "sulfone": "[#16X4](=[#8])(=[#8])",
 }
+
+
+def _imide_environment(mol, match):
+    """Distinguish imide families without assigning a force-field type."""
+    nitrogen, carbonyls = match[0], {match[1], match[3]}
+    atom = mol.GetAtomWithIdx(nitrogen)
+    substituents = [
+        n
+        for n in atom.GetNeighbors()
+        if n.GetIdx() not in carbonyls and n.GetAtomicNum() != 1
+    ]
+    if atom.GetTotalNumHs(includeNeighbors=True):
+        substitution = "NH"
+    elif len(substituents) == 1 and substituents[0].GetAtomicNum() == 6:
+        other = substituents[0]
+        substitution = (
+            "N_aryl"
+            if other.GetIsAromatic()
+            else "N_alkyl"
+            if other.GetHybridization() == Chem.HybridizationType.SP3
+            else "N_other"
+        )
+    else:
+        substitution = "N_other"
+    rings = [set(r) for r in mol.GetRingInfo().AtomRings()]
+    common = [r for r in rings if {nitrogen, *carbonyls} <= r]
+    return {
+        "imide_substitution": substitution,
+        "imide_ring_sizes": sorted({len(r) for r in common}),
+        "imide_fused": any(
+            len(r & other) >= 2 for r in common for other in rings if r != other
+        ),
+        "imide_ring_unsaturated": any(
+            b.GetBeginAtomIdx() in r
+            and b.GetEndAtomIdx() in r
+            and (b.GetIsAromatic() or b.GetBondType() == Chem.BondType.DOUBLE)
+            # Amide C-N aromaticity alone is not alpha-carbon unsaturation.
+            and b.GetBeginAtomIdx() not in {nitrogen, *carbonyls}
+            and b.GetEndAtomIdx() not in {nitrogen, *carbonyls}
+            for r in common
+            for b in mol.GetBonds()
+        ),
+    }
 
 
 def polymer_context(graph):
@@ -107,6 +155,7 @@ def polymer_context(graph):
                 row["nitrogen_substitution"] = (
                     "NH" if n.GetTotalNumHs(includeNeighbors=True) else "N_substituted"
                 )
+                row.update(_imide_environment(mol, match))
             motifs.append(row)
     return {
         "provenance": provenance,
