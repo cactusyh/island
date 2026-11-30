@@ -1,0 +1,42 @@
+...................F............................................................................................................................. [ 72%]
+.......................................................                                                                                           [100%]
+======================================================================= FAILURES ========================================================================
+_____________________________________________ test_junctions_branches_and_crosslinks_are_construction_facts _____________________________________________
+
+    def test_junctions_branches_and_crosslinks_are_construction_facts():
+>       graph = normalize(
+            PolymerSpec(
+                (("A", "*CC*"), ("B", "*CO*")),
+                4,
+                sequence=("A", "A", "B", "B"),
+                branches=(Branch(3, "*CC"),),
+                crosslinks=(Crosslink(1, 6),),
+            )
+        )
+
+tests/test_phase_4j116.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/forcefields/assignment_core/topology.py:173: in normalize
+    _consume_h(mol, b)
+src/island/forcefields/assignment_core/topology.py:77: in _consume_h
+    require(a.GetTotalNumHs() >= count, "attachment_requires_replaceable_hydrogen")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+condition = False, reason = 'attachment_requires_replaceable_hydrogen'
+
+    def require(condition, reason):
+        if not condition:
+>           raise ValueError(reason)
+E           ValueError: attachment_requires_replaceable_hydrogen
+
+src/island/forcefields/assignment_core/schema.py:71: ValueError
+=================================================================== warnings summary ====================================================================
+tests/test_phase_4j112.py::test_real_reactive_polymer_recipe_and_resume
+tests/test_phase_4j112.py::test_real_reactive_polymer_recipe_and_resume
+  /tmp/island-radonpy-latest/radonpy/sim/psi4_wrapper.py:26: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(psi4.__version__) >= LooseVersion('1.4'):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j116.py::test_junctions_branches_and_crosslinks_are_construction_facts - ValueError: attachment_requires_replaceable_hydrogen
+1 failed, 199 passed, 2 warnings in 309.94s (0:05:09)

@@ -1,0 +1,116 @@
+{
+  "profile": "opls-polymer-v7",
+  "base": {
+    "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+    "opls/2024/opls-aa.prm": "a0becae1a8f4d9faf9a419d8cc626ce44c2fb6b364838607dc1aa11c8aeba469",
+    "opls/2024/opls-aa.top": "f46d83cc2da20d803a9f24f0aa5ac2ca1393d027d20e845c352d7516c42acbc1"
+  },
+  "installed": {
+    "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+    "opls/2024/opls-aa.prm": "d84ed2f9719a83ce37621aefb5a4c74c5b557e94afea4686a6a795f1e0267ab4",
+    "opls/2024/opls-aa.top": "c8c39fd18ebd328f1307a73d73d13e85b9bd6cf23783d8352c52ea25b070fba3"
+  },
+  "numerical_parameters_changed": true,
+  "additional_source": {
+    "asset": "opls/2024/src/oplsaa.par",
+    "sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+    "atom_rows": {
+      "135": "135 06 CT   -0.18      3.500     0.066     CH3    all-atom C: alkanes  ALL-ATOM",
+      "140": "140 01 HC    0.06      2.500     0.030     H      all-atom H: alkanes",
+      "141": "141 06 CM    0.000     3.550     0.076     alkene C (R2-C=) all atom",
+      "142": "142 06 CM   -0.115     3.550     0.076     alkene C (RH-C=) all atom",
+      "143": "143 06 CM   -0.230     3.550     0.076     alkene C (H2-C=) all atom",
+      "144": "144 01 HC    0.115     2.420     0.030     alkene H (H-C=)  all atom",
+      "145": "145 06 CA   -0.115     3.550     0.070     Benzene C - 12 site JACS,112,4768-90",
+      "146": "146 01 HA    0.115     2.420     0.030     Benzene H - 12 site        \"",
+      "235": "235 06 C     0.500     3.750     0.105     C: C=O in amide.   Acyl R in amides",
+      "236": "236 08 O    -0.500     2.960     0.210     O: C=O in amide.   is neutral - use",
+      "239": "239 07 N    -0.140     3.250     0.170     N: tertiary amide   NEW TERT AMIDE PARAMETERS:",
+      "243": "243 06 CT   -0.110     3.500     0.066     C on N: tertiary  N-Me amide",
+      "760": "760 07 NO    0.54     3.25      0.12       N in nitro R-NO2",
+      "761": "761 08 ON   -0.37     2.96      0.17       O in nitro R-NO2",
+      "762": "762 06 CT    0.02     3.500     0.066      CT-NO2 nitromethane",
+      "763": "763 01 HC    0.06     2.500     0.015      HC-CT-NO2 alpha-H in nitroalkanes",
+      "764": "764 06 CT    0.08     3.500     0.066      CT-NO2 nitroethane",
+      "765": "765 06 CT    0.14     3.500     0.066      CT-NO2 2-nitropropane",
+      "766": "766 06 CT    0.20     3.500     0.066      CT-NO2 2-methyl-2-nitropropane",
+      "767": "767 07 NO    0.65     3.25      0.12       N in nitro Ar-NO2",
+      "768": "768 06 CA    0.09     3.550     0.070      C(NO2) nitrobenzene",
+      "987": "987 07 N    -0.025     3.250     0.170     N: N-methyl,N-phenylacetamide",
+      "988": "988 06 CA   -0.045     3.550     0.070     ipso C in N-methyl,N-phenylacetamide",
+      "753": "753 07 NZ   -0.560    3.200     0.170      N IN RCN  all-atom nitriles",
+      "754": "754 06 CZ    0.460    3.300     0.066      C IN RCN     \"",
+      "755": "755 06 CT   -0.080    3.300     0.066      C of CH3 in  CH3CN",
+      "756": "756 06 CT   -0.020    3.300     0.066      C of CH2 in RCH2CN",
+      "757": "757 06 CT    0.040    3.300     0.066      C of CH  in R2CHCN",
+      "758": "758 06 CT    0.100    3.300     0.066      C of C   in R3CCN",
+      "759": "759 01 HC    0.06     2.500     0.015      HC-CT-CN alpha-H in nitriles",
+      "718": "718 06 CA    0.220    3.550     0.070      C(F)  fluorobenzene",
+      "719": "719 09 F    -0.220    2.850     0.061      F     fluorobenzene",
+      "720": "720 06 CA    0.130    3.550     0.070      C(F)  hexafluorobenzene",
+      "721": "721 09 F    -0.130    2.850     0.061      F     hexafluorobenzene",
+      "727": "727 06 CA    0.200    3.550     0.070      C(F)  difluorobenzenes",
+      "728": "728 09 F    -0.200    2.850     0.061      F     difluorobenzenes",
+      "729": "729 06 CA    0.200    3.550     0.070      C(Br) bromobenzene",
+      "730": "730 35 Br   -0.200    3.470     0.470      Br    bromobenzene"
+    },
+    "derivation": {
+      "aryl_tertiary_amide_N": "-0.07 + 0.045 = -0.025 (987)",
+      "aryl_tertiary_amide_ipso_C": "-0.045 (988)",
+      "nitro_aryl_N": "2 * 0.37 - 0.09 = 0.65 (767)",
+      "nitro_alkyl_N": "2 * 0.37 - 0.20 = 0.54 (760)",
+      "nitro_O": "-0.37 (761), both resonance-equivalent O atoms",
+      "nitro_alpha_C": "0.20 - 0.06 * hydrogen_count (762,764-766)",
+      "nitro_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (763)",
+      "nitrile_N": "-0.56 (753)",
+      "nitrile_C": "0.56 - 0.10 = 0.46 (754)",
+      "nitrile_alpha_C": "0.10 - 0.06 * hydrogen_count (755-758); sigma=3.3, epsilon=0.066",
+      "nitrile_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (759)",
+      "aromatic_F": "-0.22 (719), -0.20 (728), -0.13 (721) for 1,2,6 F per ring",
+      "aromatic_C_F": "equal and opposite increment; rows 718,727,720",
+      "aromatic_F_LJ": "sigma=2.85, epsilon=0.061 (719,728,721)",
+      "aromatic_ring_torsion": "165: V2=7.25; F-CA-CA-F and F-CA-CA-CT are explicit instances",
+      "bromobenzene": "C/Br: +0.2/-0.2; source 729/730; Br sigma=3.47 epsilon=0.47",
+      "bromobenzene_transfer": "one Br per isolated benzene; other substituents H or saturated C",
+      "bromobenzene_junction": "165: V2=7.25; explicit Br-CA-CA-CT instance"
+    },
+    "bonded_terms_changed": true,
+    "torsion_rows": [
+      "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring"
+    ],
+    "added_bonded_terms": [
+      "F-CA-CA-F",
+      "F-CA-CA-CT",
+      "Br-CA-CA-CT"
+    ],
+    "rule_depth": {
+      "old": 5,
+      "new": 6
+    }
+  },
+  "source_basis": [
+    "BOSS atom rows 760-768,987-988",
+    "DMET",
+    "EMET",
+    "THAN",
+    "DPSO",
+    "DPHS",
+    "PROE",
+    "BOSS aliphatic nitrile atom rows 753-759",
+    "BOSS aromatic fluoride atom rows 718-721,727-728",
+    "BOSS aromatic-ring torsion 165",
+    "BOSS bromobenzene atom rows 729/730 and ring torsion 165"
+  ],
+  "limitations": [
+    "No general tertiary-imide model",
+    "Missing bonded terms remain errors",
+    "Typing transfer and successful MD are not bulk-property validation",
+    "Nitrile extension requires saturated C/H substituents on alpha carbon",
+    "No new aromatic, conjugated, benzyl or geminal-dinitrile model",
+    "Neighboring functional groups still require all junction terms",
+    "Aromatic fluoride models require isolated six-carbon rings with 1,2,6 F atoms",
+    "Other substituents on these rings must be H or saturated carbon",
+    "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
+    "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only"
+  ]
+}
