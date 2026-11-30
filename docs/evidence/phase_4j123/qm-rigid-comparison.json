@@ -1,0 +1,799 @@
+{
+  "profile": {
+    "profile": "opls-junction-research-v1",
+    "base": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "a0becae1a8f4d9faf9a419d8cc626ce44c2fb6b364838607dc1aa11c8aeba469",
+      "opls/2024/opls-aa.top": "f46d83cc2da20d803a9f24f0aa5ac2ca1393d027d20e845c352d7516c42acbc1"
+    },
+    "installed": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+      "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+    },
+    "numerical_parameters_changed": true,
+    "additional_source": {
+      "asset": "opls/2024/src/oplsaa.par",
+      "sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+      "atom_rows": {
+        "135": "135 06 CT   -0.18      3.500     0.066     CH3    all-atom C: alkanes  ALL-ATOM",
+        "140": "140 01 HC    0.06      2.500     0.030     H      all-atom H: alkanes",
+        "141": "141 06 CM    0.000     3.550     0.076     alkene C (R2-C=) all atom",
+        "142": "142 06 CM   -0.115     3.550     0.076     alkene C (RH-C=) all atom",
+        "143": "143 06 CM   -0.230     3.550     0.076     alkene C (H2-C=) all atom",
+        "144": "144 01 HC    0.115     2.420     0.030     alkene H (H-C=)  all atom",
+        "145": "145 06 CA   -0.115     3.550     0.070     Benzene C - 12 site JACS,112,4768-90",
+        "146": "146 01 HA    0.115     2.420     0.030     Benzene H - 12 site        \"",
+        "235": "235 06 C     0.500     3.750     0.105     C: C=O in amide.   Acyl R in amides",
+        "236": "236 08 O    -0.500     2.960     0.210     O: C=O in amide.   is neutral - use",
+        "239": "239 07 N    -0.140     3.250     0.170     N: tertiary amide   NEW TERT AMIDE PARAMETERS:",
+        "243": "243 06 CT   -0.110     3.500     0.066     C on N: tertiary  N-Me amide",
+        "760": "760 07 NO    0.54     3.25      0.12       N in nitro R-NO2",
+        "761": "761 08 ON   -0.37     2.96      0.17       O in nitro R-NO2",
+        "762": "762 06 CT    0.02     3.500     0.066      CT-NO2 nitromethane",
+        "763": "763 01 HC    0.06     2.500     0.015      HC-CT-NO2 alpha-H in nitroalkanes",
+        "764": "764 06 CT    0.08     3.500     0.066      CT-NO2 nitroethane",
+        "765": "765 06 CT    0.14     3.500     0.066      CT-NO2 2-nitropropane",
+        "766": "766 06 CT    0.20     3.500     0.066      CT-NO2 2-methyl-2-nitropropane",
+        "767": "767 07 NO    0.65     3.25      0.12       N in nitro Ar-NO2",
+        "768": "768 06 CA    0.09     3.550     0.070      C(NO2) nitrobenzene",
+        "987": "987 07 N    -0.025     3.250     0.170     N: N-methyl,N-phenylacetamide",
+        "988": "988 06 CA   -0.045     3.550     0.070     ipso C in N-methyl,N-phenylacetamide",
+        "753": "753 07 NZ   -0.560    3.200     0.170      N IN RCN  all-atom nitriles",
+        "754": "754 06 CZ    0.460    3.300     0.066      C IN RCN     \"",
+        "755": "755 06 CT   -0.080    3.300     0.066      C of CH3 in  CH3CN",
+        "756": "756 06 CT   -0.020    3.300     0.066      C of CH2 in RCH2CN",
+        "757": "757 06 CT    0.040    3.300     0.066      C of CH  in R2CHCN",
+        "758": "758 06 CT    0.100    3.300     0.066      C of C   in R3CCN",
+        "759": "759 01 HC    0.06     2.500     0.015      HC-CT-CN alpha-H in nitriles",
+        "718": "718 06 CA    0.220    3.550     0.070      C(F)  fluorobenzene",
+        "719": "719 09 F    -0.220    2.850     0.061      F     fluorobenzene",
+        "720": "720 06 CA    0.130    3.550     0.070      C(F)  hexafluorobenzene",
+        "721": "721 09 F    -0.130    2.850     0.061      F     hexafluorobenzene",
+        "727": "727 06 CA    0.200    3.550     0.070      C(F)  difluorobenzenes",
+        "728": "728 09 F    -0.200    2.850     0.061      F     difluorobenzenes",
+        "729": "729 06 CA    0.200    3.550     0.070      C(Br) bromobenzene",
+        "730": "730 35 Br   -0.200    3.470     0.470      Br    bromobenzene",
+        "251": "251 07 N    -0.490     3.250     0.170     N   in imide",
+        "252": "252 06 C     0.420     3.750     0.105     C(=O) in imide",
+        "253": "253 08 O    -0.420     2.960     0.210     O   in imide",
+        "254": "254 01 H     0.370     0.000     0.000     H(N) in imide",
+        "255": "255 01 HC    0.060     2.500     0.020     H(C) in formimide",
+        "256": "256 06 CT   -0.120     3.500     0.066     C in CH3  imide",
+        "257": "257 06 CT   -0.060     3.500     0.066     C in RCH2 imide",
+        "258": "258 06 CT    0.000     3.500     0.066     C in R2CH imide",
+        "259": "259 06 CT    0.060     3.500     0.066     C in R3C  imide",
+        "520": "520 07 NC   -0.678    3.250     0.170      N   in pyridine 6-31G*",
+        "521": "521 06 CA    0.473    3.550     0.070      C1  in pyridine CHELPG",
+        "522": "522 06 CA   -0.447    3.550     0.070      C2  in pyridine charges",
+        "523": "523 06 CA    0.227    3.550     0.070      C3  in pyridine for",
+        "524": "524 01 HA    0.012    2.420     0.030      H1  in pyridine 520-656",
+        "525": "525 01 HA    0.155    2.420     0.030      H2  in pyridine",
+        "526": "526 01 HA    0.065    2.420     0.030      H3  in pyridine",
+        "186": "186 08 OS   -0.400     2.900     0.140     O: acetal ether O",
+        "189": "189 06 CO    0.200     3.500     0.066     C(H2O2): acetal OCH2O",
+        "190": "190 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCH2O",
+        "193": "193 06 CO    0.300     3.500     0.066     C(HCO2): acetal OCHRO",
+        "194": "194 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCHRO",
+        "197": "197 06 CO    0.400     3.500     0.066     C(C2O2): acetal OCRRO"
+      },
+      "derivation": {
+        "aryl_tertiary_amide_N": "-0.07 + 0.045 = -0.025 (987)",
+        "aryl_tertiary_amide_ipso_C": "-0.045 (988)",
+        "nitro_aryl_N": "2 * 0.37 - 0.09 = 0.65 (767)",
+        "nitro_alkyl_N": "2 * 0.37 - 0.20 = 0.54 (760)",
+        "nitro_O": "-0.37 (761), both resonance-equivalent O atoms",
+        "nitro_alpha_C": "0.20 - 0.06 * hydrogen_count (762,764-766)",
+        "nitro_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (763)",
+        "nitrile_N": "-0.56 (753)",
+        "nitrile_C": "0.56 - 0.10 = 0.46 (754)",
+        "nitrile_alpha_C": "0.10 - 0.06 * hydrogen_count (755-758); sigma=3.3, epsilon=0.066",
+        "nitrile_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (759)",
+        "aromatic_F": "-0.22 (719), -0.20 (728), -0.13 (721) for 1,2,6 F per ring",
+        "aromatic_C_F": "equal and opposite increment; rows 718,727,720",
+        "aromatic_F_LJ": "sigma=2.85, epsilon=0.061 (719,728,721)",
+        "aromatic_ring_torsion": "165: V2=7.25; F-CA-CA-F and F-CA-CA-CT are explicit instances",
+        "bromobenzene": "C/Br: +0.2/-0.2; source 729/730; Br sigma=3.47 epsilon=0.47",
+        "bromobenzene_transfer": "one Br per isolated benzene; other substituents H or saturated C",
+        "bromobenzene_junction": "165: V2=7.25; explicit Br-CA-CA-CT instance",
+        "NH_succinimide": "Native IMID increments/types transferred to a saturated five-membered N-H imide. N=-0.49; H(N)=0.37; C(O)=0.42; O=-0.42; alpha C=0.06-0.06*nH. No new coefficients; N-substituted, aromatic-fused and unsaturated imides excluded.",
+        "pyridine": {
+          "charge_source": "Tabulated pyridine CHELPG/6-31G* rows 520-526; not CM1A or a new QM calculation",
+          "nitrogen": "2*(-0.339)=-0.678",
+          "ortho_C": "0.339+0.146-0.012=0.473",
+          "meta_C": "-0.146-0.146-0.155=-0.447",
+          "para_C": "2*0.146-0.065=0.227",
+          "hydrogens": "ortho=0.012, meta=0.155, para=0.065",
+          "bonded_aliases": "native CA/NC/HA represented by c3a/n2a6/h1a; no new bonded coefficients",
+          "domain": "Unsubstituted neutral isolated pyridine only; no pyridyl polymer or ion model"
+        },
+        "saturated_ring_acetals": {
+          "charge": "C(O2)=0.4-0.1*nH; H(CO2)=0.1; ether O=-0.4",
+          "domain": "Saturated 5-8 member cyclic acetals, H/saturated-C substituents; no new hemiacetal, sugar, aromatic acetal or carbonate model",
+          "transfer": "Native c4o2/o2e increments and bonded terms; remaining missing junctions are errors"
+        }
+      },
+      "bonded_terms_changed": true,
+      "torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring"
+      ],
+      "added_bonded_terms": [
+        "F-CA-CA-F",
+        "F-CA-CA-CT",
+        "Br-CA-CA-CT"
+      ],
+      "rule_depth": {
+        "old": 5,
+        "new": 6
+      },
+      "v8_changes": {
+        "typing_only": true,
+        "scientific_validation": "not_established"
+      },
+      "pyridine_torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring",
+        "165   0.0       7.250     0.0       0.0        ??-NC-CA-??"
+      ],
+      "v9_changes": {
+        "new_bonded_coefficients": false,
+        "physical_validation": "not_established"
+      },
+      "v10_changes": {
+        "numerical_changes_relative_to_v9": false,
+        "typing": "Cyclic acetals/quaternary ether C; restrict unreachable v4 aryl-amine alpha C/H rules",
+        "physical_validation": "not_established"
+      },
+      "research_extension": {
+        "identity": "opls-junction-research-v1",
+        "status": "experimental_analogy_not_standard_opls",
+        "transfers": [
+          {
+            "id": "diaryl_ketone",
+            "target": [
+              "c3a",
+              "c3a",
+              "c3o",
+              "c3a"
+            ],
+            "donor": "206   0.0       0.2       0.0       0.0        CA-CA-C -CT     aryl ketone",
+            "coefficients": [
+              0.0,
+              0.2,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain aryl-carbonyl V2 when the other carbonyl substituent changes CT to CA; coupled conjugation is not refitted"
+          },
+          {
+            "id": "aryl_benzoate",
+            "target": [
+              "c3a",
+              "c3o",
+              "o2",
+              "c3a"
+            ],
+            "donor": "211   4.000     5.000     0.00      0.0        CA-C -OS-CT     benzoic esters",
+            "coefficients": [
+              4.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain benzoate C-O coefficients on replacing the O-alkyl substituent with aryl; phenyl acetate has a different V1, so this is an explicit hypothesis"
+          }
+        ],
+        "charge_LJ_and_14_model": "unchanged_native_EMC_OPLS",
+        "fitted": false,
+        "physical_validation": "not_established",
+        "limitations": "No N-substituted imide, aryl-amide, ionic, heteroaromatic or fluorinated-junction extension"
+      }
+    },
+    "source_basis": [
+      "BOSS atom rows 760-768,987-988",
+      "DMET",
+      "EMET",
+      "THAN",
+      "DPSO",
+      "DPHS",
+      "PROE",
+      "BOSS aliphatic nitrile atom rows 753-759",
+      "BOSS aromatic fluoride atom rows 718-721,727-728",
+      "BOSS aromatic-ring torsion 165",
+      "BOSS bromobenzene atom rows 729/730 and ring torsion 165",
+      "BOSS imide atom rows 251-259 and native IMID residue",
+      "BOSS neutral pyridine atom rows 520-526",
+      "BOSS acetal atom rows 186,189,190,193,194,197"
+    ],
+    "limitations": [
+      "No general tertiary-imide model",
+      "Missing bonded terms remain errors",
+      "Typing transfer and successful MD are not bulk-property validation",
+      "Nitrile extension requires saturated C/H substituents on alpha carbon",
+      "No new aromatic, conjugated, benzyl or geminal-dinitrile model",
+      "Neighboring functional groups still require all junction terms",
+      "Aromatic fluoride models require isolated six-carbon rings with 1,2,6 F atoms",
+      "Other substituents on these rings must be H or saturated carbon",
+      "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
+      "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only",
+      "v8 only transfers N-H saturated five-membered imides; no N-substituted or phthalimide model",
+      "v9 adds only unsubstituted neutral pyridine; no alkyl/aryl substituted, fused, charged or pyridyl-polymer model",
+      "Cyclic acetal typing transfer is not a validated carbohydrate model",
+      "Two explicitly enumerated aryl junction torsion analogies; no fitted or physically validated extension"
+    ],
+    "model_status": "experimental_analogy_not_standard_opls"
+  },
+  "points": [
+    {
+      "point": 0,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2546999942844,
+      "qm_result_sha256": "4eff8cd55adbea492443faf6f8e4c9e5da69c837b3fbcc7ba2643c1e2ab50248",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 67.7584864278464,
+      "component_energies": [
+        0.3024431929251888,
+        0.4553461579310313,
+        1.620820778161198,
+        0.0,
+        50.01459363072854,
+        15.36528266810044
+      ],
+      "qm_relative_kcal_mol": 6.992217941849958,
+      "mm_relative_kcal_mol": 36.440823409991665
+    },
+    {
+      "point": 1,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 45,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2471330876662,
+      "qm_result_sha256": "f78e5265de9c5a42fcdd82c706f4708ef6cad1526d47ef6d1d3e271d7f146bf9",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 133.0983467715894,
+      "component_energies": [
+        0.3024431929248735,
+        0.4553461579307317,
+        4.006182516103065,
+        0.0,
+        111.8329927084777,
+        16.50138219615307
+      ],
+      "qm_relative_kcal_mol": 11.740523534128442,
+      "mm_relative_kcal_mol": 101.78068375373466
+    },
+    {
+      "point": 2,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 90,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2579933072863,
+      "qm_result_sha256": "a0e32a06e5d3aa8e72ee92b67a09ee30259e69982047151d5e9d3dc02e4e4f00",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 33.57544727976337,
+      "component_energies": [
+        0.3024431929317024,
+        0.4553461579273982,
+        6.213954526034501,
+        0.0,
+        10.50926609960578,
+        16.09443730326399
+      ],
+      "qm_relative_kcal_mol": 4.925632832106203,
+      "mm_relative_kcal_mol": 2.2577842619086255
+    },
+    {
+      "point": 3,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 135,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2658428028487,
+      "qm_result_sha256": "238f9cfd0515a45005f63c4f6fb1af6663e690afcbb54c99bafec45e377c8d0d",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 31.31766301785474,
+      "component_energies": [
+        0.3024431929305557,
+        0.4553461579271803,
+        3.82859278808593,
+        0.0,
+        11.33522646528053,
+        15.39605441363054
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 4,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2613970385326,
+      "qm_result_sha256": "126a1684365a29ac01b99fdf5b7823508c2a34d86c9882f88e0626964776b86d",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 44.4663935734366,
+      "component_energies": [
+        0.3024431929392742,
+        0.4553461579305907,
+        1.620820778158767,
+        0.0,
+        26.90117173499661,
+        15.18661170941137
+      ],
+      "qm_relative_kcal_mol": 2.78975922788959,
+      "mm_relative_kcal_mol": 13.148730555581857
+    },
+    {
+      "point": 5,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 225,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2506300575616,
+      "qm_result_sha256": "631276c6254d8df30722c5b5418a102999b6190be6db74e8bca693513539b95c",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 94.70186124560736,
+      "component_energies": [
+        0.302443192934281,
+        0.4553461579308719,
+        4.006182516105828,
+        0.0,
+        73.51159493688364,
+        16.42629444175275
+      ],
+      "qm_relative_kcal_mol": 9.54614179424243,
+      "mm_relative_kcal_mol": 63.38419822775262
+    },
+    {
+      "point": 6,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 270,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2580309699686,
+      "qm_result_sha256": "f311e4e4a808b1fbf42f7a72e961e2deed2dda3bf174bba02eb99713e110409f",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 33.60631124850104,
+      "component_energies": [
+        0.3024431929179708,
+        0.4553461579301238,
+        6.213954526033036,
+        0.0,
+        10.48430498094122,
+        16.15026239067869
+      ],
+      "qm_relative_kcal_mol": 4.901999142137356,
+      "mm_relative_kcal_mol": 2.288648230646295
+    },
+    {
+      "point": 7,
+      "request": {
+        "id": "benzophenone",
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 315,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -576.2652445533487,
+      "qm_result_sha256": "cc2a5007970880253f079c4ff46d44dae04a52df65ba691c414a289d1d2fdcbf",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 31.49740384485603,
+      "component_energies": [
+        0.3024431929229427,
+        0.4553461579270055,
+        3.828592788084594,
+        0.0,
+        11.42899374226365,
+        15.48202796365783
+      ],
+      "qm_relative_kcal_mol": 0.3754072291776538,
+      "mm_relative_kcal_mol": 0.17974082700128946
+    },
+    {
+      "point": 8,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.1975415896741,
+      "qm_result_sha256": "b5658bde7b2fba294029a2503bae4c14d976671541361e5da608bb1ec4f90611",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 8064.789203020053,
+      "component_energies": [
+        1.429109829923808,
+        1.451066392809519,
+        9.078756946310325,
+        0.0,
+        8046.868734217299,
+        5.96153563371085
+      ],
+      "qm_relative_kcal_mol": 154.6044102780288,
+      "mm_relative_kcal_mol": 8035.757504902171
+    },
+    {
+      "point": 9,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 45,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.114938045323,
+      "qm_result_sha256": "1042fea8505679054b21d0d19115395400d717a8dda2a3f4eabe7757de6a7491",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 195211.2893458906,
+      "component_energies": [
+        1.429109829929732,
+        1.451066392803083,
+        13.49322875804413,
+        0.0,
+        195187.5392446145,
+        7.376696295316248
+      ],
+      "qm_relative_kcal_mol": 206.43891694949707,
+      "mm_relative_kcal_mol": 195182.25764777273
+    },
+    {
+      "point": 10,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 90,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.4164113637547,
+      "qm_result_sha256": "1d70e5d8c512e3446e51a6ad42c87eaf799f9c5cf2298b638d18eda809a27fad",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 75.67418453137054,
+      "component_energies": [
+        1.429109829935499,
+        1.451066392802732,
+        17.07875691963227,
+        0.0,
+        48.84666840010989,
+        6.868582988890155
+      ],
+      "qm_relative_kcal_mol": 17.261553456366528,
+      "mm_relative_kcal_mol": 46.64248641348849
+    },
+    {
+      "point": 11,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 135,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.4370555648602,
+      "qm_result_sha256": "55317b295cf47f544e943dee244268b94ff42065f7a2285338e6294e809aff87",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 33.39451869441751,
+      "component_energies": [
+        1.429109829949564,
+        1.451066392810242,
+        10.66428510789654,
+        0.0,
+        13.12516330824631,
+        6.724894055514864
+      ],
+      "qm_relative_kcal_mol": 4.307121678197291,
+      "mm_relative_kcal_mol": 4.362820576535462
+    },
+    {
+      "point": 12,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.4439194001587,
+      "qm_result_sha256": "52ec360de53c52875c10fb8294359143cb795aa1194abeb6a87550136478133b",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 29.03169811788205,
+      "component_energies": [
+        1.429109829949015,
+        1.451066392809758,
+        5.078756946314557,
+        0.0,
+        14.07300501330577,
+        6.999759935502953
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 13,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 225,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.4370484589241,
+      "qm_result_sha256": "c49fb5849bcc38c97fff839ccfccacdc0758562f094999838046e944b6f41110",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 33.39375448756914,
+      "component_energies": [
+        1.429109829947148,
+        1.451066392798361,
+        10.66480163329506,
+        0.0,
+        13.12071145801004,
+        6.728065173518529
+      ],
+      "qm_relative_kcal_mol": 4.311580720474012,
+      "mm_relative_kcal_mol": 4.362056369687089
+    },
+    {
+      "point": 14,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 270,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.4162901810392,
+      "qm_result_sha256": "cec86e3b5c6db230a668f4988802b38dc719b5260f323ac7047999c8b304cf56",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 76.06529322838249,
+      "component_energies": [
+        1.429109829931692,
+        1.451066392799531,
+        17.07875691963189,
+        0.0,
+        49.24127222686521,
+        6.86508785915417
+      ],
+      "qm_relative_kcal_mol": 17.337596758443397,
+      "mm_relative_kcal_mol": 47.033595110500436
+    },
+    {
+      "point": 15,
+      "request": {
+        "id": "phenyl-benzoate",
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "torsion": [
+          9,
+          1,
+          2,
+          3
+        ],
+        "angle_deg": 315,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "rigid_single_point"
+      },
+      "status": "compared",
+      "qm_energy_hartree": -651.1066933124501,
+      "qm_result_sha256": "11805b4e0c997a5d0f6b8cf4607314fb731e83fc0293a6a884ee43e14fc0659e",
+      "relaxed_mm": {
+        "status": "not_applicable_to_rigid_QM_scan"
+      },
+      "mm_energy_kcal_mol": 217706.5784593027,
+      "component_energies": [
+        1.429109829922215,
+        1.451066392801599,
+        13.49271223264967,
+        0.0,
+        217682.8013696068,
+        7.40420124053025
+      ],
+      "qm_relative_kcal_mol": 211.61256493837573,
+      "mm_relative_kcal_mol": 217677.5467611848
+    }
+  ],
+  "groups": [
+    {
+      "name": "benzophenone",
+      "calculation": "rigid_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "smiles": "O=C(c1ccccc1)c1ccccc1",
+      "torsion": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "expected_points": 8,
+      "compared_points": 8,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 38.720602926958406,
+      "qm_sampled_range_kcal_mol": 11.740523534128442,
+      "mm_sampled_range_kcal_mol": 101.78068375373466,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    },
+    {
+      "name": "phenyl-benzoate",
+      "calculation": "rigid_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+      "torsion": [
+        9,
+        1,
+        2,
+        3
+      ],
+      "expected_points": 8,
+      "compared_points": 8,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 103301.20809119268,
+      "qm_sampled_range_kcal_mol": 211.61256493837573,
+      "mm_sampled_range_kcal_mol": 217677.5467611848,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    }
+  ],
+  "physical_validation": false,
+  "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open."
+}

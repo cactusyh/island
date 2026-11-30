@@ -1,0 +1,1128 @@
+{
+  "schema": 1,
+  "rdkit_version": "2024.09.6",
+  "interpretation": "Overlapping structural co-occurrences; no additive coverage gains or causal attribution",
+  "diagnostic_scope": "Only backend-reported errors; later missing terms may be masked",
+  "groups": {
+    "chemical_environments_j121": {
+      "attempted": 15,
+      "assigned": 11,
+      "reconstruction_failures": 0,
+      "motifs": {
+        "amide_connection": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "N_phenyl_imide"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "heteroaromatic": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "heteroaryl_ketone"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "heteroaromatic_without_imide": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "heteroaryl_ketone"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "imide": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "N_phenyl_imide"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "imide:N_aryl": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "N_phenyl_imide"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "imide:fused": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "N_phenyl_imide"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "imide:ring5": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "N_phenyl_imide"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        },
+        "pyridine_ring": {
+          "inputs": 1,
+          "assigned": 0,
+          "failed_ids": [
+            "heteroaryl_ketone"
+          ],
+          "cooccurring_failure_categories": {
+            "atom_typing": 1
+          }
+        }
+      }
+    }
+  },
+  "reported_term_groups": [
+    {
+      "panel": "chemical_environments_j121",
+      "kind": "angle",
+      "types": [
+        "c4",
+        "c4o2",
+        "c4"
+      ],
+      "input_ids": [
+        "ketal_missing_bonded"
+      ]
+    },
+    {
+      "panel": "chemical_environments_j121",
+      "kind": "charge_increment",
+      "types": [
+        "o2e",
+        "c4"
+      ],
+      "input_ids": [
+        "fluoro_ether"
+      ]
+    },
+    {
+      "panel": "chemical_environments_j121",
+      "kind": "torsion",
+      "types": [
+        "c4",
+        "c4o2",
+        "c4",
+        "h1"
+      ],
+      "input_ids": [
+        "ketal_missing_bonded"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "N_phenyl_imide",
+      "panel": "chemical_environments_j121",
+      "assigned": false,
+      "input": {
+        "smiles": "O=C1N(c2ccccc2)C(=O)c2ccccc21",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "5d53bb75fca6f684ee1341c26829465afa843035723a1f398fc955a0069d9437",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "boundary",
+      "categories": [
+        "atom_typing"
+      ],
+      "reported_terms": [],
+      "diagnostic_sha256": "a2250fe8e530cfe8ba75694402ab504e6a475a9140433593c993a865c543ab7d",
+      "source_sites": [
+        1,
+        2,
+        3,
+        9
+      ],
+      "missing_inventory_complete": false,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C1c2ccccc2C(=O)N1c1ccccc1",
+      "chemical_graph_sha256": "6eb0bf72636de5906f6d1d7fdbb78c0f6c7987686e33fadfc9ba4e515141b215",
+      "labels": [
+        "amide_connection",
+        "imide",
+        "imide:N_aryl",
+        "imide:fused",
+        "imide:ring5"
+      ],
+      "motifs": [
+        {
+          "motif": "imide",
+          "sites": [
+            2,
+            1,
+            0,
+            9,
+            10
+          ],
+          "roles": [],
+          "nitrogen_substitution": "N_substituted",
+          "imide_substitution": "N_aryl",
+          "imide_ring_sizes": [
+            5
+          ],
+          "imide_fused": true,
+          "imide_ring_unsaturated": true
+        },
+        {
+          "motif": "amide_connection",
+          "sites": [
+            2,
+            1,
+            0
+          ],
+          "roles": []
+        },
+        {
+          "motif": "amide_connection",
+          "sites": [
+            2,
+            9,
+            10
+          ],
+          "roles": []
+        }
+      ],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "N",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [
+        {
+          "motif": "imide",
+          "sites": [
+            2,
+            1,
+            0,
+            9,
+            10
+          ],
+          "roles": [],
+          "nitrogen_substitution": "N_substituted",
+          "imide_substitution": "N_aryl",
+          "imide_ring_sizes": [
+            5
+          ],
+          "imide_fused": true,
+          "imide_ring_unsaturated": true
+        },
+        {
+          "motif": "amide_connection",
+          "sites": [
+            2,
+            1,
+            0
+          ],
+          "roles": []
+        },
+        {
+          "motif": "amide_connection",
+          "sites": [
+            2,
+            9,
+            10
+          ],
+          "roles": []
+        }
+      ],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "PEEK_dp2",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "psmiles": "*Oc1ccc(C(=O)c2ccc(*)cc2)cc1",
+        "dp": 2,
+        "end_groups": [
+          null,
+          null
+        ],
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "80dbe4d0b350421e9e96f31975e8730625760375d2343b22bdac109af726320f",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "holdout",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C(c1ccccc1)c1ccc(Oc2ccc(C(=O)c3ccc(O)cc3)cc2)cc1",
+      "chemical_graph_sha256": "245211e358eade1c8d53e2f54d4cff4b74219de8881a0f8eec46f7a8547fafac",
+      "labels": [],
+      "motifs": [],
+      "provenance": "polymer_spec_and_builder_site_mapping",
+      "junctions": [
+        {
+          "sites": [
+            11,
+            16
+          ],
+          "kind": "repeat_junction"
+        }
+      ],
+      "role_counts": {
+        "head_attachment": 2,
+        "hydrogen": 18,
+        "repeat": 48,
+        "repeat_junction": 2,
+        "tail_attachment": 2
+      },
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "PEEK_dp6",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "psmiles": "*Oc1ccc(C(=O)c2ccc(*)cc2)cc1",
+        "dp": 6,
+        "end_groups": [
+          null,
+          null
+        ],
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "8806f72966c43c27cb17b5ce4abe7d9d4d3bb7e5330e0ed0cfcd5ad621048903",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "holdout",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C(c1ccccc1)c1ccc(Oc2ccc(C(=O)c3ccc(Oc4ccc(C(=O)c5ccc(Oc6ccc(C(=O)c7ccc(Oc8ccc(C(=O)c9ccc(Oc%10ccc(C(=O)c%11ccc(O)cc%11)cc%10)cc9)cc8)cc7)cc6)cc5)cc4)cc3)cc2)cc1",
+      "chemical_graph_sha256": "cb0db400cf29ddf802b1a06c3d0f02bce417d419de17f21cfc4440196d7a3f10",
+      "labels": [],
+      "motifs": [],
+      "provenance": "polymer_spec_and_builder_site_mapping",
+      "junctions": [
+        {
+          "sites": [
+            11,
+            16
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            26,
+            31
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            41,
+            46
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            56,
+            61
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            71,
+            76
+          ],
+          "kind": "repeat_junction"
+        }
+      ],
+      "role_counts": {
+        "head_attachment": 2,
+        "hydrogen": 50,
+        "repeat": 140,
+        "repeat_junction": 10,
+        "tail_attachment": 2
+      },
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "acetophenone",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "CC(=O)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "2e680a0d7d96822ea47a924eaf5e077ae9f6c97db153dcba55fe6429a25e5658",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "control",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CC(=O)c1ccccc1",
+      "chemical_graph_sha256": "7bb88fd4efad3456749968ae06f19573f8d5ec44641d7b234cc018490c9ab4c7",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "aryl_amine",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "CN(C)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "1daa3af3542faa988c14d6c5e9c6d6c97a8639cc81936606efcf50ad5291389d",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "control",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CN(C)c1ccccc1",
+      "chemical_graph_sha256": "c03d62e51a0b306e4d7dbb803d152750fc1432d362f121ac5318f5fca578a9e7",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "N"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "benzophenone",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "O=C(c1ccccc1)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "9adfbec2099ed771c462e91a2f068ed8ba42271cfd5fccd575c81b9d448fb9e7",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "development",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C(c1ccccc1)c1ccccc1",
+      "chemical_graph_sha256": "376c289627733ebae2555e25682e7607a0bae9f4b253677db5116f4a25a343a3",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "cyclic_acetal",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "COC1CCCCO1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "0305b5b0b92f63eec4aa41348a44e49db5df9ecb40d8ad1bc1bee02d496b819f",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "development",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "COC1CCCCO1",
+      "chemical_graph_sha256": "18eb5e7a0c5a98aeaaa4b34d0f17e4a58af35f791d2e7b2ffd32869e9b10c06a",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "fluoro_ether",
+      "panel": "chemical_environments_j121",
+      "assigned": false,
+      "input": {
+        "smiles": "COC(F)(F)F",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "7e36bf24cdc143a30c339ff4dc2ffc90aad155eb0d1dd2887586b892d9fd7c30",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "boundary",
+      "categories": [
+        "charge_increment"
+      ],
+      "reported_terms": [
+        {
+          "kind": "charge_increment",
+          "types": [
+            "o2e",
+            "c4"
+          ],
+          "localization": "not_reported"
+        }
+      ],
+      "diagnostic_sha256": "c4e65d1092e4c8eb55e4cf5f587c06e3fd8b06b143b4205c79b036c001be77f2",
+      "source_sites": [],
+      "missing_inventory_complete": false,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "COC(F)(F)F",
+      "chemical_graph_sha256": "1a124320ba1cb904001d5024607a305dfbaeb15f5ffd9f7ecee8b4f3f57268c0",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "F",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "heteroaryl_ketone",
+      "panel": "chemical_environments_j121",
+      "assigned": false,
+      "input": {
+        "smiles": "O=C(c1ccncc1)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "0deef5d930796406fd5d6c777c3e5e47df7c55d5edd6dc478cf344e2d0ad3d00",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "boundary",
+      "categories": [
+        "atom_typing"
+      ],
+      "reported_terms": [],
+      "diagnostic_sha256": "8429c5f1c41ff5ddfa20f297299be1075255c71729a83cc50b18a9ab1245be2e",
+      "source_sites": [
+        4,
+        5,
+        6
+      ],
+      "missing_inventory_complete": false,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C(c1ccccc1)c1ccncc1",
+      "chemical_graph_sha256": "9281a995306956e19e1012eb46ee74f2ff3244f5233e73b2de6ffd11cb6db156",
+      "labels": [
+        "heteroaromatic",
+        "heteroaromatic_without_imide",
+        "pyridine_ring"
+      ],
+      "motifs": [
+        {
+          "motif": "pyridine_ring",
+          "sites": [
+            5,
+            4,
+            3,
+            2,
+            7,
+            6
+          ],
+          "roles": []
+        }
+      ],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "N",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [
+        {
+          "motif": "pyridine_ring",
+          "sites": [
+            5,
+            4,
+            3,
+            2,
+            7,
+            6
+          ],
+          "roles": []
+        }
+      ],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "ketal_missing_bonded",
+      "panel": "chemical_environments_j121",
+      "assigned": false,
+      "input": {
+        "smiles": "CC1(C)OCCO1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "4262d04110eeace44e39d1f1590f251f5e188d3b68622c2a77a2f16269aa4d66",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "boundary",
+      "categories": [
+        "angle",
+        "torsion"
+      ],
+      "reported_terms": [
+        {
+          "kind": "angle",
+          "types": [
+            "c4",
+            "c4o2",
+            "c4"
+          ],
+          "localization": "not_reported"
+        },
+        {
+          "kind": "torsion",
+          "types": [
+            "c4",
+            "c4o2",
+            "c4",
+            "h1"
+          ],
+          "localization": "not_reported"
+        }
+      ],
+      "diagnostic_sha256": "27dab8ff921fa0ca22e3f1316d5848bd4887a8d5052160dd58ffe8ec16204053",
+      "source_sites": [],
+      "missing_inventory_complete": false,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CC1(C)OCCO1",
+      "chemical_graph_sha256": "cc0c25cd588bc04ce8dc851239125f7194efc600da1583f955c634916ee0793a",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "ketone_block",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "polymer": {
+          "repeat_units": [
+            [
+              "A",
+              "*CC*"
+            ],
+            [
+              "B",
+              "*CC(c1ccc(C(=O)c2ccccc2)cc1)*"
+            ]
+          ],
+          "degree_of_polymerization": 4,
+          "sequence": [
+            "A",
+            "A",
+            "B",
+            "B"
+          ]
+        },
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "89b954f61ccdf08b2762cbd7de43a39d79b915046a29af4c970b3a9843fa300a",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "holdout",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CCCCCC(CCc1ccc(C(=O)c2ccccc2)cc1)c1ccc(C(=O)c2ccccc2)cc1",
+      "chemical_graph_sha256": "767bbb0ed3319784353c3fd5b27f09d267374aa345d112b89e9d3d3404ca8f41",
+      "labels": [],
+      "motifs": [],
+      "provenance": "polymer_spec_and_builder_site_mapping",
+      "junctions": [
+        {
+          "sites": [
+            2,
+            3
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            4,
+            5
+          ],
+          "kind": "sequence_junction"
+        },
+        {
+          "sites": [
+            6,
+            21
+          ],
+          "kind": "repeat_junction"
+        }
+      ],
+      "role_counts": {
+        "head_attachment": 4,
+        "hydrogen": 34,
+        "repeat": 70,
+        "repeat_junction": 11,
+        "sequence_junction": 6,
+        "tail_attachment": 3
+      },
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "ketone_branch",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "polymer": {
+          "repeat_units": [
+            [
+              "A",
+              "*CC*"
+            ]
+          ],
+          "degree_of_polymerization": 5,
+          "branches": [
+            {
+              "anchor_site": 4,
+              "psmiles": "*c1ccc(C(=O)c2ccccc2)cc1"
+            }
+          ]
+        },
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "952504e32885d456627496e980d88ed8f4619692540710024d2cf51e49359967",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "holdout",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CCCCCCC(CCC)c1ccc(C(=O)c2ccccc2)cc1",
+      "chemical_graph_sha256": "4f7227b268bf1af0e356ba586064b2ad519b94adfb354cdf4db308ad0f83bc07",
+      "labels": [],
+      "motifs": [],
+      "provenance": "polymer_spec_and_builder_site_mapping",
+      "junctions": [
+        {
+          "sites": [
+            2,
+            3
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            4,
+            5
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            6,
+            7
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            8,
+            9
+          ],
+          "kind": "repeat_junction"
+        }
+      ],
+      "role_counts": {
+        "branch": 23,
+        "branch_anchor": 2,
+        "head_attachment": 4,
+        "hydrogen": 30,
+        "repeat": 31,
+        "repeat_junction": 23,
+        "tail_attachment": 4
+      },
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "ketone_finite_crosslink",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "polymer": {
+          "repeat_units": [
+            [
+              "A",
+              "*CC*"
+            ]
+          ],
+          "degree_of_polymerization": 5,
+          "branches": [
+            {
+              "anchor_site": 4,
+              "psmiles": "*c1ccc(C(=O)c2ccccc2)cc1"
+            }
+          ],
+          "crosslinks": [
+            {
+              "site1": 1,
+              "site2": 6
+            }
+          ]
+        },
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "054aca0cb0d77147beec86e23ecb1875ba303f6792d29e34f3e4d413ede51e71",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "holdout",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "CCCCC1CCCC(c2ccc(C(=O)c3ccccc3)cc2)C1",
+      "chemical_graph_sha256": "9558378dd9b0f7e22246669bfa58b0007d114d6ef8e3b9adab4c450004e9ead7",
+      "labels": [],
+      "motifs": [],
+      "provenance": "polymer_spec_and_builder_site_mapping",
+      "junctions": [
+        {
+          "sites": [
+            2,
+            3
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            4,
+            5
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            6,
+            7
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            8,
+            9
+          ],
+          "kind": "repeat_junction"
+        },
+        {
+          "sites": [
+            1,
+            6
+          ],
+          "kind": "crosslink"
+        }
+      ],
+      "role_counts": {
+        "branch": 23,
+        "branch_anchor": 2,
+        "crosslink_anchor": 5,
+        "head_attachment": 3,
+        "hydrogen": 28,
+        "repeat": 29,
+        "repeat_junction": 22,
+        "tail_attachment": 4
+      },
+      "elements": [
+        "C",
+        "H",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "methyl_benzoate",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "COC(=O)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "0ee985b067a2cf039b1ced83b622187b4fc30c88822b9a15d92af22054a09f0a",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "control",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "COC(=O)c1ccccc1",
+      "chemical_graph_sha256": "7dd281ea7b3fde77366e0ac30223d8b238a8586b762814bc185fc773c8a2b6a8",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    },
+    {
+      "id": "phenyl_benzoate",
+      "panel": "chemical_environments_j121",
+      "assigned": true,
+      "input": {
+        "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+        "seed": 2026,
+        "field": "opls",
+        "mode": "graph"
+      },
+      "input_sha256": "bc274dcb771a38c6f96aec4aade3793ee88510cd3240931c92132aa194309324",
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+        "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+      },
+      "role": "development",
+      "categories": [],
+      "reported_terms": [],
+      "diagnostic_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "source_sites": [],
+      "missing_inventory_complete": null,
+      "md": "not_assessed_by_this_audit",
+      "physical_validation": "not_assessed",
+      "graph_rebuilt": true,
+      "canonical_smiles": "O=C(Oc1ccccc1)c1ccccc1",
+      "chemical_graph_sha256": "b6793f9e31af472706598460d9a614805f3f4db8f44dd04a5cf9c1da4d27d5ce",
+      "labels": [],
+      "motifs": [],
+      "provenance": "not_available",
+      "junctions": [],
+      "role_counts": {},
+      "elements": [
+        "C",
+        "O"
+      ],
+      "motifs_overlapping_reported_sites": [],
+      "localization_interpretation": "site overlap only; not proof that this motif caused a failure"
+    }
+  ],
+  "source": {
+    "path": "examples/validation/opls_junction_environments_j123.json",
+    "sha256": "39c7e4f8f54afa0bab860426c6aa8834b782e4354b71795697ba52769dd33fdc"
+  },
+  "backend": {
+    "path": "/tmp/island-emc-install/pyemc/emc/bin/emc_linux_x86_64",
+    "sha256": "c91e4b384c90694a388983a12cec42b659d2e639de69be25252dbd6eb7343a6c",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "44c9f6a022ba502e2b016f41d65a9ea9ff284eed02b0c03bad0eb7f51908729b",
+      "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+    }
+  },
+  "qualification": "Assignment probes only; holdouts have not validated fitted parameters or properties"
+}

@@ -1,0 +1,120 @@
+..F.................................                                                                                                              [100%]
+======================================================================= FAILURES ========================================================================
+___________________________________________ test_cyclic_acetal_source_charge_and_permutation[CC1(C)OCCO1-0.4] ___________________________________________
+
+fields = PosixPath('/tmp/pytest-of-root/pytest-173/j1230'), smiles = 'CC1(C)OCCO1', charge = 0.4
+
+    @pytest.mark.parametrize(
+        "smiles,charge",
+        [("C1COCO1", 0.2), ("CC1OCCO1", 0.3), ("CC1(C)OCCO1", 0.4), ("COC1CCCCO1", 0.3)],
+    )
+    def test_cyclic_acetal_source_charge_and_permutation(fields, smiles, charge):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+>       atoms = typed_atoms(assign(fields, mol))
+                            ^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase_4j123.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/test_phase_4j123.py:26: in assign
+    return assign_polymer_parameters(
+src/island/forcefields/assignment.py:163: in assign_polymer_parameters
+    return assign_emc_graph(
+src/island/forcefields/emc_graph.py:291: in assign_emc_graph
+    data, params, psf = _build_script(
+src/island/forcefields/emc.py:206: in _build_script
+    log = _run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = [PosixPath('/tmp/island-emc-install/pyemc/emc/bin/emc_linux_x86_64'), 'build.emc'], work = PosixPath('/tmp/island-emc-t9sglt8y')
+env = {'PYTHONPATH': '.:/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/src:/tmp/island-emc-in...latest', 'NPP_VERSION': '12.3.3.65', 'SHELL': '/bin/bash', 'INDEX_URL': 'https://mirrors.aliyun.com/pypi/simple/', ...}
+timeout = 30
+
+    def _run(command, work, env, *, timeout=None):
+        import signal
+    
+        process = subprocess.Popen(
+            command,
+            cwd=work,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            start_new_session=os.name == "posix",
+        )
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+            output, _ = process.communicate()
+            raise ForceFieldError(
+                f"EMC backend timed out after {timeout} seconds: {Path(command[0]).name}\n"
+                + output[-3500:]
+            ) from None
+        if process.returncode:
+>           raise ForceFieldError(
+                f"EMC {Path(command[0]).name} exited {process.returncode}:\n"
+                + output[-3500:]
+            )
+E           island.exceptions.ForceFieldError: EMC emc_linux_x86_64 exited 255:
+E           (* EMC: Enhanced Monte Carlo simulations *)
+E           
+E           version 9.4.4, build Oct  7 2026 14:22:56, date Mon Nov 30 10:11:14 2026
+E           
+E           valid until Jun 30, 2027
+E           
+E           Info: script v1.0 started at Mon Nov 30 10:11:14 2026
+E           Info: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->
+E                   "chain", field -> "opls/2024/opls-aa", location1 ->
+E                   "/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/", nav ->
+E                   0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, 
+E                   weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, 
+E                   cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, 
+E                   lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->
+E                   "C(C1(C([H])([H])[H])OC([H])([H])C([H])([H])O1)([H])([H])[H]"}
+E           Info: output = 
+E                 {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->
+E                   false, info -> true, strict -> true, warning -> true, message -> true,
+E                   debug -> false, exit -> true, ignore -> false}
+E           Info: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->
+E                   {"/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.prm",
+E                   
+E                     "/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.top"
+E                 }, compress -> false, error -> true, debug -> false, check -> {atomistic
+E                     -> true, charge -> true}}
+E           Info: importing '/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.prm'
+E           Info: groups = {ngroups -> 1, group -> 
+E                   {id -> g0, chemistry ->
+E                     "C(C1(C([H])([H])[H])OC([H])([H])C([H])([H])O1)([H])([H])[H]", depth
+E                     -> 8, charges -> field, charge -> 0, terminator -> false}, ndeletes
+E                   -> 0, npolymers -> 0}
+E           Info: field = {mode -> apply, style -> none, error -> true, debug -> false, 
+E                   check -> {atomistic -> true, charge -> false}}
+E           Info: applying '/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.prm'
+E           Info: variables = {lg_g0 -> 17, l_g0 -> 17, mg_g0 -> 102.1328, m_g0 ->
+E                   102.1328, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}
+E           Info: field = {mode -> apply, style -> none, error -> true, debug -> false, 
+E                   check -> {atomistic -> true, charge -> false}}
+E           Info: applying '/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.prm'
+E           Info: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {
+E                     coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}
+E           Info: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, 
+E                   cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->
+E                   0, npolymers -> 0}
+E                 delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 17}
+E           Info: field = {mode -> apply, style -> none, error -> true, debug -> false, 
+E                   check -> {atomistic -> true, charge -> false}}
+E           Info: applying '/tmp/pytest-of-root/pytest-173/j1230/opls-polymer-v10/opls/2024/opls-aa.prm'
+E           Warning: no angle coefficients found for [c4:c4o2:c4].
+E           Warning: no torsion coefficients found for [c4:c4o2:c4:h1].
+E           Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+E                  Missing force field parameters.
+E                  Program aborted.
+
+src/island/forcefields/emc.py:124: ForceFieldError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j123.py::test_cyclic_acetal_source_charge_and_permutation[CC1(C)OCCO1-0.4] - island.exceptions.ForceFieldError: EMC emc_linux...
+1 failed, 35 passed in 118.03s (0:01:58)
