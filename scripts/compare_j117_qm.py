@@ -20,6 +20,18 @@ from island.forcefields.assignment import assign_polymer_parameters
 from island.forcefields.emc_profiles import install
 
 
+def restraint_phase(candidates):
+    # LAMMPS can round an exactly zero harmonic restraint slightly negative.
+    if set(candidates) != {0, 180} or not all(
+        np.isfinite(v) for v in candidates.values()
+    ):
+        raise ValueError("Invalid native restraint phase probes")
+    offset = min(candidates, key=candidates.get)
+    if not -1e-8 <= candidates[offset] < 0.1:
+        raise ValueError("Unqualified native restraint phase convention")
+    return offset
+
+
 def relaxed_energy(out, mol, assignment, request):
     ids = [assignment.site_to_atom_id[i] for i in request["torsion"]]
     base = (out / "check.in").read_text()
@@ -39,9 +51,7 @@ def relaxed_energy(out, mol, assignment, request):
     candidates = {
         offset: float((out / f"probe-{offset}.txt").read_text()) for offset in (0, 180)
     }
-    offset = min(candidates, key=candidates.get)
-    if not 0 <= candidates[offset] < 0.1:
-        raise ValueError("Unqualified native restraint phase convention")
+    offset = restraint_phase(candidates)
     script = base
     script += (
         f"fix constraint all restrain dihedral {' '.join(map(str, ids))} 10000 10000 {request['angle_deg'] + offset}\n"
@@ -206,7 +216,7 @@ def main():
                 ):
                     row["relaxed_mm"] = relaxed_energy(out, mol, assignment, request)
                 else:
-                    row["relaxed_mm"] = {"status": "not_applicable_to_rigid_QM_scan"}
+                    row["relaxed_mm"] = {"status": "not_repeated_for_single_point_QM"}
                 row.update(
                     status="compared",
                     mm_energy_kcal_mol=float(energies[0]),

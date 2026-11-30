@@ -13,9 +13,43 @@ from itertools import pairwise
 from pathlib import Path
 
 
+def load_prepared_geometry(mol, reference):
+    """Read hash-bound coordinates only when atom identities/order match."""
+    from rdkit import Chem
+
+    path = Path(reference["path"])
+    if hashlib.sha256(path.read_bytes()).hexdigest() != reference["sha256"]:
+        raise ValueError("Prepared geometry hash mismatch")
+    loaded = Chem.MolFromMolFile(str(path), removeHs=False)
+
+    def graph_identity(molecule):
+        return (
+            [
+                (a.GetAtomicNum(), a.GetFormalCharge(), a.GetIsotope())
+                for a in molecule.GetAtoms()
+            ],
+            sorted(
+                (
+                    min(b.GetBeginAtomIdx(), b.GetEndAtomIdx()),
+                    max(b.GetBeginAtomIdx(), b.GetEndAtomIdx()),
+                    str(b.GetBondType()),
+                )
+                for b in molecule.GetBonds()
+            ),
+        )
+
+    if loaded is None or graph_identity(mol) != graph_identity(loaded):
+        raise ValueError("Prepared geometry atom order or chemistry changed")
+    return loaded
+
+
 def worker(request, out):
     calculation = request.get("calculation", "constrained_optimization")
-    if calculation not in ("constrained_optimization", "rigid_single_point"):
+    if calculation not in (
+        "constrained_optimization",
+        "rigid_single_point",
+        "prepared_single_point",
+    ):
         raise ValueError("Unknown QM scan calculation protocol")
     out.mkdir(parents=True, exist_ok=False)
     os.chdir(out)
@@ -38,17 +72,27 @@ def worker(request, out):
             "QM reference campaign requires a neutral closed-shell molecule"
         )
     mol = Chem.AddHs(parsed)
-    params = AllChem.ETKDGv3()
-    params.randomSeed = 2026
-    if AllChem.EmbedMolecule(mol, params) != 0:
-        raise ValueError("Embedding failed")
-    AllChem.MMFFOptimizeMolecule(mol)
+    if calculation == "prepared_single_point":
+        mol = load_prepared_geometry(mol, request["reference_geometry"])
+    else:
+        if "reference_geometry" in request:
+            raise ValueError(
+                "Prepared geometry requires prepared_single_point protocol"
+            )
+        params = AllChem.ETKDGv3()
+        params.randomSeed = 2026
+        if AllChem.EmbedMolecule(mol, params) != 0:
+            raise ValueError("Embedding failed")
+        AllChem.MMFFOptimizeMolecule(mol)
     torsion = request["torsion"]
     if len(torsion) != 4 or len(set(torsion)) != 4:
         raise ValueError("Four distinct torsion indices required")
     if any(mol.GetBondBetweenAtoms(a, b) is None for a, b in pairwise(torsion)):
         raise ValueError("Torsion is not a bonded path")
-    rdMolTransforms.SetDihedralDeg(mol.GetConformer(), *torsion, request["angle_deg"])
+    if calculation != "prepared_single_point":
+        rdMolTransforms.SetDihedralDeg(
+            mol.GetConformer(), *torsion, request["angle_deg"]
+        )
     initial = mol.GetConformer().GetPositions()
     geometry = (
         "0 1\n"
@@ -97,7 +141,11 @@ def worker(request, out):
         "interpretation": (
             "Gas-phase constrained QM reference; not force-field or condensed-phase validation"
             if calculation == "constrained_optimization"
-            else "Rigid torsion rotation of MMFF-started geometry; SCF converged, geometry NOT QM optimized; not a relaxed barrier or property validation"
+            else (
+                "Hash-bound prepared geometry; SCF converged, geometry NOT QM optimized; not a QM-relaxed barrier or property validation"
+                if calculation == "prepared_single_point"
+                else "Rigid torsion rotation of MMFF-started geometry; SCF converged, geometry NOT QM optimized; not a relaxed barrier or property validation"
+            )
         ),
     }
     (out / "result.json").write_text(

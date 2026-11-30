@@ -176,3 +176,42 @@ def test_panel_comparison_rejects_changed_caps():
     assert compare({key: record}, {key: {**record, "assigned": True}}) == [key]
     with pytest.raises(ValueError, match="Chemical input changed"):
         compare({key: record}, {key: {**record, "end_groups": ["*C", "*C"]}})
+
+
+def test_prepared_qm_geometry_binding_and_restraint_roundoff(tmp_path):
+    from hashlib import sha256
+
+    from rdkit.Chem import AllChem
+
+    from scripts.compare_j117_qm import restraint_phase
+    from scripts.qm_torsion_scan import load_prepared_geometry
+
+    mol = Chem.AddHs(Chem.MolFromSmiles("CCO"))
+    assert AllChem.EmbedMolecule(mol, randomSeed=173) == 0
+    path = tmp_path / "geometry.mol"
+    Chem.MolToMolFile(mol, str(path))
+    reference = {"path": str(path), "sha256": sha256(path.read_bytes()).hexdigest()}
+    assert load_prepared_geometry(mol, reference).GetNumAtoms() == mol.GetNumAtoms()
+    with pytest.raises(ValueError, match="hash"):
+        load_prepared_geometry(mol, {**reference, "sha256": "wrong"})
+    other = Chem.RenumberAtoms(mol, list(reversed(range(mol.GetNumAtoms()))))
+    with pytest.raises(ValueError, match="atom order"):
+        load_prepared_geometry(other, reference)
+    assert restraint_phase({0: 20000.0, 180: -4.45e-12}) == 180
+    with pytest.raises(ValueError, match="Unqualified"):
+        restraint_phase({0: 20000.0, 180: -0.01})
+    with pytest.raises(ValueError, match="Invalid"):
+        restraint_phase({0: float("nan"), 180: 0.0})
+
+
+def test_incomplete_preparation_cannot_be_a_complete_qm_scan(tmp_path):
+    from scripts.prepare_j123_qm import write_preparation
+
+    rows = [
+        {"status": "converged", "prepared_request": {"id": "first"}},
+        {"status": "failed", "point": 1},
+    ]
+    with pytest.raises(SystemExit, match="no runnable manifest"):
+        write_preparation(tmp_path, rows)
+    assert json.loads((tmp_path / "preparation.json").read_text()) == rows
+    assert not (tmp_path / "manifest.json").exists()
