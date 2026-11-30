@@ -1,0 +1,866 @@
+{
+  "profile": {
+    "profile": "opls-junction-research-v2",
+    "base": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "a0becae1a8f4d9faf9a419d8cc626ce44c2fb6b364838607dc1aa11c8aeba469",
+      "opls/2024/opls-aa.top": "f46d83cc2da20d803a9f24f0aa5ac2ca1393d027d20e845c352d7516c42acbc1"
+    },
+    "installed": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "7425e61c6dd3894f0f52a0c1c953d39b91308df67b90a4a422821f15da946ad4",
+      "opls/2024/opls-aa.top": "be2ae6c24b1b883f6b055a2c10d1f7b2b71d2975b77d23193ed7eb11b3ecee76"
+    },
+    "numerical_parameters_changed": true,
+    "additional_source": {
+      "asset": "opls/2024/src/oplsaa.par",
+      "sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+      "atom_rows": {
+        "135": "135 06 CT   -0.18      3.500     0.066     CH3    all-atom C: alkanes  ALL-ATOM",
+        "140": "140 01 HC    0.06      2.500     0.030     H      all-atom H: alkanes",
+        "141": "141 06 CM    0.000     3.550     0.076     alkene C (R2-C=) all atom",
+        "142": "142 06 CM   -0.115     3.550     0.076     alkene C (RH-C=) all atom",
+        "143": "143 06 CM   -0.230     3.550     0.076     alkene C (H2-C=) all atom",
+        "144": "144 01 HC    0.115     2.420     0.030     alkene H (H-C=)  all atom",
+        "145": "145 06 CA   -0.115     3.550     0.070     Benzene C - 12 site JACS,112,4768-90",
+        "146": "146 01 HA    0.115     2.420     0.030     Benzene H - 12 site        \"",
+        "235": "235 06 C     0.500     3.750     0.105     C: C=O in amide.   Acyl R in amides",
+        "236": "236 08 O    -0.500     2.960     0.210     O: C=O in amide.   is neutral - use",
+        "239": "239 07 N    -0.140     3.250     0.170     N: tertiary amide   NEW TERT AMIDE PARAMETERS:",
+        "243": "243 06 CT   -0.110     3.500     0.066     C on N: tertiary  N-Me amide",
+        "760": "760 07 NO    0.54     3.25      0.12       N in nitro R-NO2",
+        "761": "761 08 ON   -0.37     2.96      0.17       O in nitro R-NO2",
+        "762": "762 06 CT    0.02     3.500     0.066      CT-NO2 nitromethane",
+        "763": "763 01 HC    0.06     2.500     0.015      HC-CT-NO2 alpha-H in nitroalkanes",
+        "764": "764 06 CT    0.08     3.500     0.066      CT-NO2 nitroethane",
+        "765": "765 06 CT    0.14     3.500     0.066      CT-NO2 2-nitropropane",
+        "766": "766 06 CT    0.20     3.500     0.066      CT-NO2 2-methyl-2-nitropropane",
+        "767": "767 07 NO    0.65     3.25      0.12       N in nitro Ar-NO2",
+        "768": "768 06 CA    0.09     3.550     0.070      C(NO2) nitrobenzene",
+        "987": "987 07 N    -0.025     3.250     0.170     N: N-methyl,N-phenylacetamide",
+        "988": "988 06 CA   -0.045     3.550     0.070     ipso C in N-methyl,N-phenylacetamide",
+        "753": "753 07 NZ   -0.560    3.200     0.170      N IN RCN  all-atom nitriles",
+        "754": "754 06 CZ    0.460    3.300     0.066      C IN RCN     \"",
+        "755": "755 06 CT   -0.080    3.300     0.066      C of CH3 in  CH3CN",
+        "756": "756 06 CT   -0.020    3.300     0.066      C of CH2 in RCH2CN",
+        "757": "757 06 CT    0.040    3.300     0.066      C of CH  in R2CHCN",
+        "758": "758 06 CT    0.100    3.300     0.066      C of C   in R3CCN",
+        "759": "759 01 HC    0.06     2.500     0.015      HC-CT-CN alpha-H in nitriles",
+        "718": "718 06 CA    0.220    3.550     0.070      C(F)  fluorobenzene",
+        "719": "719 09 F    -0.220    2.850     0.061      F     fluorobenzene",
+        "720": "720 06 CA    0.130    3.550     0.070      C(F)  hexafluorobenzene",
+        "721": "721 09 F    -0.130    2.850     0.061      F     hexafluorobenzene",
+        "727": "727 06 CA    0.200    3.550     0.070      C(F)  difluorobenzenes",
+        "728": "728 09 F    -0.200    2.850     0.061      F     difluorobenzenes",
+        "729": "729 06 CA    0.200    3.550     0.070      C(Br) bromobenzene",
+        "730": "730 35 Br   -0.200    3.470     0.470      Br    bromobenzene",
+        "251": "251 07 N    -0.490     3.250     0.170     N   in imide",
+        "252": "252 06 C     0.420     3.750     0.105     C(=O) in imide",
+        "253": "253 08 O    -0.420     2.960     0.210     O   in imide",
+        "254": "254 01 H     0.370     0.000     0.000     H(N) in imide",
+        "255": "255 01 HC    0.060     2.500     0.020     H(C) in formimide",
+        "256": "256 06 CT   -0.120     3.500     0.066     C in CH3  imide",
+        "257": "257 06 CT   -0.060     3.500     0.066     C in RCH2 imide",
+        "258": "258 06 CT    0.000     3.500     0.066     C in R2CH imide",
+        "259": "259 06 CT    0.060     3.500     0.066     C in R3C  imide",
+        "520": "520 07 NC   -0.678    3.250     0.170      N   in pyridine 6-31G*",
+        "521": "521 06 CA    0.473    3.550     0.070      C1  in pyridine CHELPG",
+        "522": "522 06 CA   -0.447    3.550     0.070      C2  in pyridine charges",
+        "523": "523 06 CA    0.227    3.550     0.070      C3  in pyridine for",
+        "524": "524 01 HA    0.012    2.420     0.030      H1  in pyridine 520-656",
+        "525": "525 01 HA    0.155    2.420     0.030      H2  in pyridine",
+        "526": "526 01 HA    0.065    2.420     0.030      H3  in pyridine",
+        "186": "186 08 OS   -0.400     2.900     0.140     O: acetal ether O",
+        "189": "189 06 CO    0.200     3.500     0.066     C(H2O2): acetal OCH2O",
+        "190": "190 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCH2O",
+        "193": "193 06 CO    0.300     3.500     0.066     C(HCO2): acetal OCHRO",
+        "194": "194 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCHRO",
+        "197": "197 06 CO    0.400     3.500     0.066     C(C2O2): acetal OCRRO",
+        "260": "260 06 CA    0.035     3.550     0.070     C(CN)  benzonitrile",
+        "261": "261 06 CZ    0.395     3.650     0.150     C(N)   benzonitrile",
+        "262": "262 07 NZ   -0.430     3.200     0.170     N      benzonitrile"
+      },
+      "derivation": {
+        "aryl_tertiary_amide_N": "-0.07 + 0.045 = -0.025 (987)",
+        "aryl_tertiary_amide_ipso_C": "-0.045 (988)",
+        "nitro_aryl_N": "2 * 0.37 - 0.09 = 0.65 (767)",
+        "nitro_alkyl_N": "2 * 0.37 - 0.20 = 0.54 (760)",
+        "nitro_O": "-0.37 (761), both resonance-equivalent O atoms",
+        "nitro_alpha_C": "0.20 - 0.06 * hydrogen_count (762,764-766)",
+        "nitro_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (763)",
+        "nitrile_N": "-0.56 (753)",
+        "nitrile_C": "0.56 - 0.10 = 0.46 (754)",
+        "nitrile_alpha_C": "0.10 - 0.06 * hydrogen_count (755-758); sigma=3.3, epsilon=0.066",
+        "nitrile_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (759)",
+        "aromatic_F": "-0.22 (719), -0.20 (728), -0.13 (721) for 1,2,6 F per ring",
+        "aromatic_C_F": "equal and opposite increment; rows 718,727,720",
+        "aromatic_F_LJ": "sigma=2.85, epsilon=0.061 (719,728,721)",
+        "aromatic_ring_torsion": "165: V2=7.25; F-CA-CA-F and F-CA-CA-CT are explicit instances",
+        "bromobenzene": "C/Br: +0.2/-0.2; source 729/730; Br sigma=3.47 epsilon=0.47",
+        "bromobenzene_transfer": "one Br per isolated benzene; other substituents H or saturated C",
+        "bromobenzene_junction": "165: V2=7.25; explicit Br-CA-CA-CT instance",
+        "NH_succinimide": "Native IMID increments/types transferred to a saturated five-membered N-H imide. N=-0.49; H(N)=0.37; C(O)=0.42; O=-0.42; alpha C=0.06-0.06*nH. No new coefficients; N-substituted, aromatic-fused and unsaturated imides excluded.",
+        "pyridine": {
+          "charge_source": "Tabulated pyridine CHELPG/6-31G* rows 520-526; not CM1A or a new QM calculation",
+          "nitrogen": "2*(-0.339)=-0.678",
+          "ortho_C": "0.339+0.146-0.012=0.473",
+          "meta_C": "-0.146-0.146-0.155=-0.447",
+          "para_C": "2*0.146-0.065=0.227",
+          "hydrogens": "ortho=0.012, meta=0.155, para=0.065",
+          "bonded_aliases": "native CA/NC/HA represented by c3a/n2a6/h1a; no new bonded coefficients",
+          "domain": "Unsubstituted neutral isolated pyridine only; no pyridyl polymer or ion model"
+        },
+        "saturated_ring_acetals": {
+          "charge": "C(O2)=0.4-0.1*nH; H(CO2)=0.1; ether O=-0.4",
+          "domain": "Saturated 5-8 member cyclic acetals, H/saturated-C substituents; no new hemiacetal, sugar, aromatic acetal or carbonate model",
+          "transfer": "Native c4o2/o2e increments and bonded terms; remaining missing junctions are errors"
+        }
+      },
+      "bonded_terms_changed": true,
+      "torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring"
+      ],
+      "added_bonded_terms": [
+        "F-CA-CA-F",
+        "F-CA-CA-CT",
+        "Br-CA-CA-CT"
+      ],
+      "rule_depth": {
+        "old": 5,
+        "new": 6
+      },
+      "v8_changes": {
+        "typing_only": true,
+        "scientific_validation": "not_established"
+      },
+      "pyridine_torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring",
+        "165   0.0       7.250     0.0       0.0        ??-NC-CA-??"
+      ],
+      "v9_changes": {
+        "new_bonded_coefficients": false,
+        "physical_validation": "not_established"
+      },
+      "v10_changes": {
+        "numerical_changes_relative_to_v9": false,
+        "typing": "Cyclic acetals/quaternary ether C; restrict unreachable v4 aryl-amine alpha C/H rules",
+        "physical_validation": "not_established"
+      },
+      "research_extension": {
+        "identity": "opls-junction-research-v2",
+        "status": "experimental_analogy_not_standard_opls",
+        "transfers": [
+          {
+            "id": "diaryl_ketone",
+            "target": [
+              "c3a",
+              "c3a",
+              "c3o",
+              "c3a"
+            ],
+            "donor": "206   0.0       0.2       0.0       0.0        CA-CA-C -CT     aryl ketone",
+            "coefficients": [
+              0.0,
+              0.2,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain aryl-carbonyl V2 when the other carbonyl substituent changes CT to CA; coupled conjugation is not refitted"
+          },
+          {
+            "id": "aryl_benzoate",
+            "target": [
+              "c3a",
+              "c3o",
+              "o2",
+              "c3a"
+            ],
+            "donor": "211   4.000     5.000     0.00      0.0        CA-C -OS-CT     benzoic esters",
+            "coefficients": [
+              4.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain benzoate C-O coefficients on replacing the O-alkyl substituent with aryl; phenyl acetate has a different V1, so this is an explicit hypothesis"
+          }
+        ],
+        "charge_LJ_and_14_model": "unchanged_native_EMC_OPLS",
+        "fitted": false,
+        "physical_validation": "not_established",
+        "limitations": "Unfitted research extension. No N-substituted imide or generic missing-term fallback. The two v1 aryl-junction analogies remain experimental.",
+        "parent": "opls-junction-research-v1",
+        "terminal_nitrile": {
+          "target": [
+            "c3a",
+            "c3a",
+            "c2n",
+            "n1"
+          ],
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_convention": "242   0.0       0.0       0.0       0.0        ??-CT-CZ-NZ     nitriles",
+          "classification": "explicit_terminal_axis_convention_transfer",
+          "exact_aromatic_source_row": false,
+          "bonded_source": {
+            "asset": "opls/2024/src/oplsaa.sb",
+            "sha256": "9bcb1b73c1cc28983063406c6f8be921971ebbe5e24adf00dfa365afcffa6c49",
+            "rows": [
+              "CA-CZ 400.       1.451        wlj 9/98",
+              "CZ-NZ 650.       1.157        wlj 9/98",
+              "CA-CZ-NZ   150.        180.     wlj"
+            ]
+          },
+          "rationale": "A strictly linear terminal C#N group has no independent azimuthal coordinate; retain native stretching/bending and 1-4 paths. Finite-angle bending accuracy needs separate validation.",
+          "charge_and_LJ": "Unchanged native benzonitrile 260-262; not the aliphatic nitrile model",
+          "domain": "Existing c3a-c3a-c2na-n1 typing only; no new heteroaromatic, conjugated, charged or imide types"
+        }
+      }
+    },
+    "source_basis": [
+      "BOSS atom rows 760-768,987-988",
+      "DMET",
+      "EMET",
+      "THAN",
+      "DPSO",
+      "DPHS",
+      "PROE",
+      "BOSS aliphatic nitrile atom rows 753-759",
+      "BOSS aromatic fluoride atom rows 718-721,727-728",
+      "BOSS aromatic-ring torsion 165",
+      "BOSS bromobenzene atom rows 729/730 and ring torsion 165",
+      "BOSS imide atom rows 251-259 and native IMID residue",
+      "BOSS neutral pyridine atom rows 520-526",
+      "BOSS acetal atom rows 186,189,190,193,194,197",
+      "BOSS benzonitrile 260-262 and terminal nitrile zero-proper convention 242"
+    ],
+    "limitations": [
+      "No general tertiary-imide model",
+      "Missing bonded terms remain errors",
+      "Typing transfer and successful MD are not bulk-property validation",
+      "Nitrile extension requires saturated C/H substituents on alpha carbon",
+      "Aliphatic nitrile typing remains saturated-alpha-C/H only; v2 separately extends the terminal proper convention for existing benzonitrile types",
+      "Neighboring functional groups still require all junction terms",
+      "Aromatic fluoride models require isolated six-carbon rings with 1,2,6 F atoms",
+      "Other substituents on these rings must be H or saturated carbon",
+      "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
+      "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only",
+      "v8 only transfers N-H saturated five-membered imides; no N-substituted or phthalimide model",
+      "v9 adds only unsubstituted neutral pyridine; no alkyl/aryl substituted, fused, charged or pyridyl-polymer model",
+      "Cyclic acetal typing transfer is not a validated carbohydrate model",
+      "Two explicitly enumerated aryl junction torsion analogies; no fitted or physically validated extension",
+      "Terminal aromatic nitrile zero proper is an explicit convention transfer, not a recovered aromatic source row or finite-bend validation"
+    ],
+    "model_status": "experimental_analogy_not_standard_opls"
+  },
+  "points": [
+    {
+      "point": 0,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 0,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-0-0.mol",
+          "sha256": "58d0ea657381454acbf9376286fdfd0f0fc9e30c2e1f9d61bb61912a48391fc1",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.2794667505139,
+      "qm_result_sha256": "2decfaa9e5b64b53cbc9d1bb52fefb327ae2eb477d68bd16ec4272966b3178c8",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.24992603034595,
+      "component_energies": [
+        0.1521581901476279,
+        0.01529383588483513,
+        9.89680057905673e-07,
+        0.0,
+        5.137288888661114,
+        5.945184125972318
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 1,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 5,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-5-0.mol",
+          "sha256": "7bd7fe43a710b19a22ea857ee8167ae589880c0edfeb8811fe66c35dbe5c3688",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.2791564197961,
+      "qm_result_sha256": "0c576f254e49f4210c5bbac984ed76f265a80478a1aa6c596a996ff22cc28a03",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.39070413509985,
+      "component_energies": [
+        0.152158098283891,
+        1.158658326969301,
+        9.89680057905673e-07,
+        0.0,
+        5.138571670651747,
+        5.941315049514854
+      ],
+      "qm_relative_kcal_mol": 0.19473546551307663,
+      "mm_relative_kcal_mol": 1.1407781047539007
+    },
+    {
+      "point": 2,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 5,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-5-90.mol",
+          "sha256": "b7270425515a798bf43feee57a35c15f7f612c795e3ae6aa8c9a03a41bef974b",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.27911000427065,
+      "qm_result_sha256": "7eb8bc1d63c344c430da7c950a7f319ceed3600a6215b1cec0c0316278a490aa",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.38946792374573,
+      "component_energies": [
+        0.1521580238814371,
+        1.154748258825467,
+        9.89680057905673e-07,
+        0.0,
+        5.137440488954163,
+        5.945120162404603
+      ],
+      "qm_relative_kcal_mol": 0.22386164747877046,
+      "mm_relative_kcal_mol": 1.1395418933997803
+    },
+    {
+      "point": 3,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 10,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-10-0.mol",
+          "sha256": "ffe7b058874d090329a4f5d3463153f0a61413c04da24a2bf1810a9d9b08c78f",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.278227975828,
+      "qm_result_sha256": "b526f6d7373151c19c8bc30056c9b20e269c926c6e1bfea35c09db82813cd91c",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 15.81170020538277,
+      "component_energies": [
+        0.1521592656769278,
+        4.586990324571474,
+        9.89680057905673e-07,
+        0.0,
+        5.14281991335239,
+        5.929729712101917
+      ],
+      "qm_relative_kcal_mol": 0.7773428516520653,
+      "mm_relative_kcal_mol": 4.56177417503682
+    },
+    {
+      "point": 4,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 10,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-10-90.mol",
+          "sha256": "7c48923c2ad88e6580ebaf7965f87fc9156adc7bd5281ff7bac1a0daff4e9ed8",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.27804718812564,
+      "qm_result_sha256": "c7e9552bcb21416e50f826867f01bb683d7692e1d790a83cf2fa0f3c1448c792",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 15.81496445424727,
+      "component_energies": [
+        0.1521580172343832,
+        4.579857044403895,
+        9.89680057905673e-07,
+        0.0,
+        5.137972563580139,
+        5.944975839348798
+      ],
+      "qm_relative_kcal_mol": 0.8907888476678636,
+      "mm_relative_kcal_mol": 4.565038423901321
+    },
+    {
+      "point": 5,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 20,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-20-0.mol",
+          "sha256": "43b8c123590b0edf210ebd4689aba3047de60da565e3215f4e7cb6d9ec425795",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.2744712484363,
+      "qm_result_sha256": "698d6ab23853eb5d9986093dff90e596df068b13b3c3234f34ff2d7daf1a3557",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 29.49838873198635,
+      "component_energies": [
+        0.1521590281188802,
+        18.29659607626424,
+        9.89680057905673e-07,
+        0.0,
+        5.166736183969088,
+        5.88289645395408
+      ],
+      "qm_relative_kcal_mol": 3.1347248813835904,
+      "mm_relative_kcal_mol": 18.2484627016404
+    },
+    {
+      "point": 6,
+      "request": {
+        "id": "benzonitrile",
+        "smiles": "N#Cc1ccccc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0.0007065538328911963,
+        "bend_deg": 20,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/benzonitrile-20-90.mol",
+          "sha256": "47526cb230dc9c1a01d9bb9485ffd7dd1fd060bcff53c71e204e18141d4e1cda",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -324.2738445070254,
+      "qm_result_sha256": "c20975ad93bc56277dbd73bcc135d867565a6abf26c322a402f6698b762a1200",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 29.52289565137136,
+      "component_energies": [
+        0.1521581348032439,
+        18.28457115453768,
+        9.89680057905673e-07,
+        0.0,
+        5.141419498537766,
+        5.94474587381262
+      ],
+      "qm_relative_kcal_mol": 3.5280110545281786,
+      "mm_relative_kcal_mol": 18.27296962102541
+    },
+    {
+      "point": 7,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 0,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-0-0.mol",
+          "sha256": "8d12fa9d57e107a7ef9ac7d7d812c575023fd10972ad9bcd2d734e53900ee688",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.72480542332397,
+      "qm_result_sha256": "207f8183266e562db8dfcbe031dd1f03f3bb2197715ade761e39551ac8869d70",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 10.7276200500873,
+      "component_energies": [
+        0.1818149235751013,
+        2.548978698041422,
+        0.005022986526912743,
+        0.0,
+        6.834769648952573,
+        1.157033792991293
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 8,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 5,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-5-0.mol",
+          "sha256": "79d4ac33af0e62aa5d98b5aaf3d5e4110706692ceee4e2358154879e12e7b633",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.72448804219795,
+      "qm_result_sha256": "1af4fb249b64170b428cd501515412983f82989b23213d4163439425a3c5894c",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.85720621294769,
+      "component_energies": [
+        0.1818149928674448,
+        3.691897176777743,
+        0.005022986526912743,
+        0.0,
+        6.835918392649479,
+        1.142552664126117
+      ],
+      "qm_relative_kcal_mol": 0.1991596634616144,
+      "mm_relative_kcal_mol": 1.1295861628603898
+    },
+    {
+      "point": 9,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 5,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-5-90.mol",
+          "sha256": "f567ed355a128502d2b2e2046c3eff995c9fb58e9cdb12ee2ded61a2572b0367",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.7244380110757,
+      "qm_result_sha256": "5afe27bcfa32ee778d448a2d54c23eb4df7d00a5970889f2d2144b607160d2a6",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.87104795406137,
+      "component_energies": [
+        0.1818159986284165,
+        3.692817648291878,
+        0.005022986526912743,
+        0.0,
+        6.834892912988787,
+        1.156498407625375
+      ],
+      "qm_relative_kcal_mol": 0.2305546667193994,
+      "mm_relative_kcal_mol": 1.1434279039740698
+    },
+    {
+      "point": 10,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 10,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-10-0.mol",
+          "sha256": "f6aafc2a2c89e6bc8dbd293918a5232c2f3dfdc1fd01c57296151ab98c6f3207",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.7235463049694,
+      "qm_result_sha256": "b70ad793ce762a0c5378ce0a35ca3aecea32a17c4f2f146cf3d4210f81970ef2",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 15.26410476035706,
+      "component_energies": [
+        0.1818149351117961,
+        7.118008531947734,
+        0.005022986526912743,
+        0.0,
+        6.839970750448956,
+        1.119287556321666
+      ],
+      "qm_relative_kcal_mol": 0.7901086964993738,
+      "mm_relative_kcal_mol": 4.536484710269761
+    },
+    {
+      "point": 11,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 10,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-10-90.mol",
+          "sha256": "ce94cecffa83795f90c0bdf3b0e70a9201a6c792cf61b21e9c74b790163b7d14",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.7233425621544,
+      "qm_result_sha256": "c5dd81ce2b334693861bff0b0551577c8e791d74aa65918c2869d56a8f4a3b74",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 15.29722930756764,
+      "component_energies": [
+        0.1818153930374512,
+        7.120202571366977,
+        0.005022986526912743,
+        0.0,
+        6.835353102202513,
+        1.154835254433785
+      ],
+      "qm_relative_kcal_mol": 0.917959243117366,
+      "mm_relative_kcal_mol": 4.569609257480341
+    },
+    {
+      "point": 12,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 20,
+        "azimuth_deg": 0,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-20-0.mol",
+          "sha256": "268d98cb53cead625f63209d200839222ed9562d3ae3af6b25653ba6bf2b0c0a",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.7197524967649,
+      "qm_result_sha256": "4859aa9e0fa91e5da4d44d5bde69cac387c370c6010c09f903a590e17e3c4788",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 28.91658159427474,
+      "component_energies": [
+        0.1818164046448922,
+        20.82066308985462,
+        0.005022986526912743,
+        0.0,
+        6.863265269979738,
+        1.04581384326858
+      ],
+      "qm_relative_kcal_mol": 3.170759287546389,
+      "mm_relative_kcal_mol": 18.18896154418744
+    },
+    {
+      "point": 13,
+      "request": {
+        "id": "methoxybenzonitrile",
+        "smiles": "N#Cc1ccc(OC)cc1",
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "torsion": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -4.24222592993972e-05,
+        "bend_deg": 20,
+        "azimuth_deg": 90,
+        "reference_geometry": {
+          "path": "/tmp/island-j124/native/qm-input/methoxybenzonitrile-20-90.mol",
+          "sha256": "c6754dea9e6e3107502c49dfe2cae096cf780ebfc472afd3452f8e40e3aa46fb",
+          "protocol": "MMFF-started geometry; source nitrile bond lengths and prescribed terminal-N bend. Ring dihedral only checks geometry integrity; NO QM geometry optimization or torsion fit."
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -438.7190071326004,
+      "qm_result_sha256": "a68c191c0ffba7b1f94d3a60c7a671d54412c25b0375937d79de625646f01684",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 29.00068831048733,
+      "component_energies": [
+        0.1818164634925607,
+        20.82689119047195,
+        0.005022986526912743,
+        0.0,
+        6.838516359438243,
+        1.148441310557667
+      ],
+      "qm_relative_kcal_mol": 3.6384823624393903,
+      "mm_relative_kcal_mol": 18.27306826040003
+    }
+  ],
+  "groups": [
+    {
+      "name": "benzonitrile",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "smiles": "N#Cc1ccccc1",
+      "torsion": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_points": 7,
+      "compared_points": 7,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 8.240963634751532,
+      "qm_sampled_range_kcal_mol": 3.5280110545281786,
+      "mm_sampled_range_kcal_mol": 18.27296962102541,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    },
+    {
+      "name": "methoxybenzonitrile",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "smiles": "N#Cc1ccc(OC)cc1",
+      "torsion": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_points": 7,
+      "compared_points": 7,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 8.183488738291418,
+      "qm_sampled_range_kcal_mol": 3.6384823624393903,
+      "mm_sampled_range_kcal_mol": 18.27306826040003,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    }
+  ],
+  "physical_validation": false,
+  "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open."
+}
