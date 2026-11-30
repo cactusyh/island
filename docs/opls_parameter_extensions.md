@@ -115,3 +115,7 @@ PYTHONPATH=.:src ../island-validation/phase4e2-env/bin/python \
 ```
 
 nm→Å 和相应键常数的十进制换算也使用精确有理数后再转为后端浮点值，避免进程中的 Decimal 精度设置改变参数。低精度上下文和清空缓存后的独立重建已纳入回归。
+
+## J124–J125 芳香腈研究扩展
+
+`opls-junction-research-v2` 为既有苯甲腈类型增加显式末端 proper 约定；J124 完整面板为 504/982，含 10 个新增案例。原生弯曲常数的 QM 偏差随后在独立 `opls-nitrile-fit-v1` 中校准，J125 又执行冻结后的两个取代物检验。两者均须显式选择，均不是标准 OPLS 的通用覆盖声明。详见 [J124](phase_4j124.md)、[J125](phase_4j125.md) 与 [后续优先级](opls_expansion_after_j125.md)。

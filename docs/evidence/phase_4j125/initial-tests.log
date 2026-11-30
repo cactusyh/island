@@ -1,0 +1,102 @@
+.........F...FF.....                                                                                                                              [100%]
+======================================================================= FAILURES ========================================================================
+_________________________________________________ test_one_angle_only_and_historical_manifest_unchanged _________________________________________________
+
+fields = PosixPath('/tmp/pytest-of-root/pytest-182/j125-fields0')
+
+    def test_one_angle_only_and_historical_manifest_unchanged(fields):
+        old = fields / "opls-junction-research-v2"
+        new = fields / PROFILE
+        historical = json.loads(Path("docs/evidence/phase_4j124/profile.json").read_text())
+>       assert json.loads((old / "profile.json").read_text()) == historical
+E       AssertionError: assert {'profile': '...d': True, ...} == {'profile': '...d': True, ...}
+E         
+E         Omitting 7 identical items, use -vv to show
+E         Differing items:
+E         {'limitations': ['No general tertiary-imide model', 'Missing bonded terms remain errors', 'Typing transfer and success...er convention for existing benzonitrile types', 'Neighboring functional groups still require all junction terms', ...]} != {'limitations': ['No general tertiary-imide model', 'Missing bonded terms remain errors', 'Typing transfer and success...conjugated, benzyl or geminal-dinitrile model', 'Neighboring functional groups still require all junction terms', ...]}
+E         Use -v to get more diff
+
+tests/test_phase_4j125.py:124: AssertionError
+_____________________________________ test_native_charge_topology_and_all_other_coefficients_unchanged[N#Cc1ccccc1] _____________________________________
+
+fields = PosixPath('/tmp/pytest-of-root/pytest-182/j125-fields0'), smiles = 'N#Cc1ccccc1'
+
+    @pytest.mark.parametrize(
+        "smiles",
+        ["CCC#N", "CCOCC", "O=C(c1ccccc1)c1ccccc1", "N#Cc1ccccc1", "N#Cc1ccc(C#N)cc1"],
+    )
+    def test_native_charge_topology_and_all_other_coefficients_unchanged(fields, smiles):
+        a, b = [assign(fields, smiles, p) for p in ("opls-junction-research-v2", PROFILE)]
+        assert typed_atoms(a) == typed_atoms(b)
+        assert a.data == b.data
+    
+        def coefficients(assignment):
+            return [
+                r
+                for r in assignment.parameters.splitlines()
+                if r.startswith(
+                    (
+                        "pair_",
+                        "special_bonds",
+                        "bond_coeff",
+                        "angle_coeff",
+                        "dihedral_coeff",
+                        "improper_coeff",
+                    )
+                )
+            ]
+    
+        old, new = coefficients(a), coefficients(b)
+        assert len(old) == len(new)
+        changed = 0
+        for x, y in zip(old, new, strict=True):
+            if x != y:
+                assert x.startswith("angle_coeff")
+>               assert "# c3a,c2n,n1" in x
+E               AssertionError: assert '# c3a,c2n,n1' in 'angle_coeff\t2  150.00000  180.00000  # c3a,c2na,n1'
+
+tests/test_phase_4j125.py:177: AssertionError
+__________________________________ test_native_charge_topology_and_all_other_coefficients_unchanged[N#Cc1ccc(C#N)cc1] ___________________________________
+
+fields = PosixPath('/tmp/pytest-of-root/pytest-182/j125-fields0'), smiles = 'N#Cc1ccc(C#N)cc1'
+
+    @pytest.mark.parametrize(
+        "smiles",
+        ["CCC#N", "CCOCC", "O=C(c1ccccc1)c1ccccc1", "N#Cc1ccccc1", "N#Cc1ccc(C#N)cc1"],
+    )
+    def test_native_charge_topology_and_all_other_coefficients_unchanged(fields, smiles):
+        a, b = [assign(fields, smiles, p) for p in ("opls-junction-research-v2", PROFILE)]
+        assert typed_atoms(a) == typed_atoms(b)
+        assert a.data == b.data
+    
+        def coefficients(assignment):
+            return [
+                r
+                for r in assignment.parameters.splitlines()
+                if r.startswith(
+                    (
+                        "pair_",
+                        "special_bonds",
+                        "bond_coeff",
+                        "angle_coeff",
+                        "dihedral_coeff",
+                        "improper_coeff",
+                    )
+                )
+            ]
+    
+        old, new = coefficients(a), coefficients(b)
+        assert len(old) == len(new)
+        changed = 0
+        for x, y in zip(old, new, strict=True):
+            if x != y:
+                assert x.startswith("angle_coeff")
+>               assert "# c3a,c2n,n1" in x
+E               AssertionError: assert '# c3a,c2n,n1' in 'angle_coeff\t2  150.00000  180.00000  # c3a,c2na,n1'
+
+tests/test_phase_4j125.py:177: AssertionError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j125.py::test_one_angle_only_and_historical_manifest_unchanged - AssertionError: assert {'profile': '...d': True, ...} == {'p...
+FAILED tests/test_phase_4j125.py::test_native_charge_topology_and_all_other_coefficients_unchanged[N#Cc1ccccc1] - AssertionError: assert '# c3a,c2n,n1...
+FAILED tests/test_phase_4j125.py::test_native_charge_topology_and_all_other_coefficients_unchanged[N#Cc1ccc(C#N)cc1] - AssertionError: assert '# c3a,c...
+3 failed, 17 passed in 22.41s
