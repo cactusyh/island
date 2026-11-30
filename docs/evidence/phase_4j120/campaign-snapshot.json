@@ -1,0 +1,307 @@
+{
+  "groups": [
+    {
+      "size": 64,
+      "replicas": 3,
+      "status": "incomplete_sampling"
+    },
+    {
+      "size": 128,
+      "replicas": 3,
+      "status": "incomplete_sampling"
+    }
+  ],
+  "size_comparisons": [],
+  "sampling_gate_passed": false,
+  "physical_validation": false,
+  "schema": "island.density-campaign.v1",
+  "cases": [
+    {
+      "name": "hexane-64-173",
+      "size": 64,
+      "seed": 173,
+      "status": "budget_exhausted",
+      "physical_validation": false,
+      "artifacts_sha256": {
+        "recipe.json": "b875663362e57c29d777765835835b46662002baab8c590c2e383ca5e4d85e71",
+        "runtime.json": "cae289a6d366de99c0b4daad3d59eafe2d603499e4950d2d32661a0af28053f0",
+        "result.json": "85144de8173a99beb87f1428667ec33fcfe837d625a90ae2a6ad27d9b344551e"
+      },
+      "runtime": {
+        "lammps": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp",
+          "sha256": "85cf18cd7baaee05ae401d6b2f3067b69958614e4b130fe7e3b9bee8b7b2846e"
+        },
+        "packmol": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol",
+          "sha256": "3bbbf1fa03cad6cdad17ff04e02757ddcf7c82425679083161b4e5f458f4e727"
+        }
+      },
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "d84ed2f9719a83ce37621aefb5a4c74c5b557e94afea4686a6a795f1e0267ab4",
+        "opls/2024/opls-aa.top": "0e67ecd7d32c0db4189ed9fdf88eceaa0d42de0090dfaa8c4c87c8cb10463a1a"
+      },
+      "equilibrated": false,
+      "equilibration_segments": 6,
+      "equilibration_failures": [
+        "potential:insufficient_sampling_or_drift",
+        "density:insufficient_sampling_or_drift",
+        "mean_rg2:insufficient_sampling_or_drift"
+      ],
+      "exploratory_last_equilibration": {
+        "temperature": {
+          "status": "ok",
+          "mean": 293.419300764881,
+          "standard_error": 0.3459437399832392,
+          "effective_sample_size": 1522.0206466345173,
+          "relative_drift": 0.0004867157019612304
+        },
+        "potential": {
+          "status": "insufficient_sampling",
+          "mean": 788.3404339011374,
+          "standard_error": 5.601037013813093,
+          "effective_sample_size": 32.09632540083938,
+          "relative_drift": 0.015844498401198517
+        },
+        "density": {
+          "status": "insufficient_sampling",
+          "mean": 0.6520761340263541,
+          "standard_error": 0.004549245757691161,
+          "effective_sample_size": 14.105486722570376,
+          "relative_drift": 0.00748301933700335
+        },
+        "mean_bond_length": {
+          "status": "ok",
+          "mean": 1.2087050688769574,
+          "standard_error": 1.8433165406174805e-05,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 3.147035606875925e-05
+        },
+        "mean_rg2": {
+          "status": "insufficient_sampling",
+          "mean": 5.1236086455284555,
+          "standard_error": 0.01584132110507406,
+          "effective_sample_size": 12.637403255795437,
+          "relative_drift": 0.015315279686486561
+        },
+        "pressure": {
+          "status": "insufficient_sampling",
+          "mean": 17.405759996999958,
+          "standard_error": 16.601584998720824,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 0.3359334804009852
+        }
+      },
+      "equilibration_snapshot_sha256": "84d7ef1b2240d15af0e530b3d328cc89e3e38c7f7a9bf500762477a05f8a85cd"
+    },
+    {
+      "name": "hexane-64-997",
+      "size": 64,
+      "seed": 997,
+      "status": "budget_exhausted",
+      "physical_validation": false,
+      "artifacts_sha256": {
+        "recipe.json": "91748cdaa71d4f82163e2dd8d9ced449107bcad1523fdb3586bf8553c04acc5d",
+        "runtime.json": "cae289a6d366de99c0b4daad3d59eafe2d603499e4950d2d32661a0af28053f0",
+        "result.json": "94449140cc1764a0472b418212df92c1fb5f3f152ec84888b5fd2f0209cdd124"
+      },
+      "runtime": {
+        "lammps": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp",
+          "sha256": "85cf18cd7baaee05ae401d6b2f3067b69958614e4b130fe7e3b9bee8b7b2846e"
+        },
+        "packmol": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol",
+          "sha256": "3bbbf1fa03cad6cdad17ff04e02757ddcf7c82425679083161b4e5f458f4e727"
+        }
+      },
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "d84ed2f9719a83ce37621aefb5a4c74c5b557e94afea4686a6a795f1e0267ab4",
+        "opls/2024/opls-aa.top": "0e67ecd7d32c0db4189ed9fdf88eceaa0d42de0090dfaa8c4c87c8cb10463a1a"
+      },
+      "equilibrated": false,
+      "equilibration_segments": 6,
+      "equilibration_failures": [
+        "potential:insufficient_sampling_or_drift",
+        "density:insufficient_sampling_or_drift",
+        "mean_rg2:insufficient_sampling_or_drift",
+        "pressure_target_or_sampling"
+      ],
+      "exploratory_last_equilibration": {
+        "temperature": {
+          "status": "ok",
+          "mean": 293.0747525251609,
+          "standard_error": 0.17313228465578734,
+          "effective_sample_size": 1464.2727336759247,
+          "relative_drift": 0.0018200319883659314
+        },
+        "potential": {
+          "status": "insufficient_sampling",
+          "mean": 785.1393038590476,
+          "standard_error": 3.527832541276346,
+          "effective_sample_size": 102.7102731259841,
+          "relative_drift": 0.022110477290079596
+        },
+        "density": {
+          "status": "insufficient_sampling",
+          "mean": 0.6548183893693414,
+          "standard_error": 0.0021357342149415947,
+          "effective_sample_size": 46.713266188905536,
+          "relative_drift": 0.0031459537219439386
+        },
+        "mean_bond_length": {
+          "status": "ok",
+          "mean": 1.2087126295192434,
+          "standard_error": 1.0039467613998931e-05,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 6.389277226446302e-06
+        },
+        "mean_rg2": {
+          "status": "insufficient_sampling",
+          "mean": 5.110521329183685,
+          "standard_error": 0.018589541289073426,
+          "effective_sample_size": 7.6144225632006295,
+          "relative_drift": 0.015186290945504619
+        },
+        "pressure": {
+          "status": "insufficient_sampling",
+          "mean": 0.7859057772481782,
+          "standard_error": 15.909712731113297,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 63.33249262367678
+        }
+      },
+      "equilibration_snapshot_sha256": "5750fb3076bffd53384ae2d37879d189d6af94fcdc28ebb670c84fcd7d7844f3"
+    },
+    {
+      "name": "hexane-64-2026",
+      "size": 64,
+      "seed": 2026,
+      "status": "budget_exhausted",
+      "physical_validation": false,
+      "artifacts_sha256": {
+        "recipe.json": "708cd467d380a7a19dbf2321f6986740591a385ae67c5f223dd6696218e4e98a",
+        "runtime.json": "cae289a6d366de99c0b4daad3d59eafe2d603499e4950d2d32661a0af28053f0",
+        "result.json": "591349732a69495bb58ce3373a46508ca9d9ae665d26e09cff8fff0fb30f7e38"
+      },
+      "runtime": {
+        "lammps": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp",
+          "sha256": "85cf18cd7baaee05ae401d6b2f3067b69958614e4b130fe7e3b9bee8b7b2846e"
+        },
+        "packmol": {
+          "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol",
+          "sha256": "3bbbf1fa03cad6cdad17ff04e02757ddcf7c82425679083161b4e5f458f4e727"
+        }
+      },
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "d84ed2f9719a83ce37621aefb5a4c74c5b557e94afea4686a6a795f1e0267ab4",
+        "opls/2024/opls-aa.top": "0e67ecd7d32c0db4189ed9fdf88eceaa0d42de0090dfaa8c4c87c8cb10463a1a"
+      },
+      "equilibrated": false,
+      "equilibration_segments": 6,
+      "equilibration_failures": [
+        "potential:insufficient_sampling_or_drift",
+        "density:insufficient_sampling_or_drift",
+        "mean_rg2:insufficient_sampling_or_drift"
+      ],
+      "exploratory_last_equilibration": {
+        "temperature": {
+          "status": "ok",
+          "mean": 293.25233471283536,
+          "standard_error": 0.237273490877651,
+          "effective_sample_size": 1476.9953112614558,
+          "relative_drift": 0.004381681243041298
+        },
+        "potential": {
+          "status": "insufficient_sampling",
+          "mean": 787.2496310022245,
+          "standard_error": 4.492575802243807,
+          "effective_sample_size": 408.7922088571603,
+          "relative_drift": 0.026072035216942926
+        },
+        "density": {
+          "status": "insufficient_sampling",
+          "mean": 0.6538165877390458,
+          "standard_error": 0.004523382679579178,
+          "effective_sample_size": 12.124083460267373,
+          "relative_drift": 0.039631424250663835
+        },
+        "mean_bond_length": {
+          "status": "ok",
+          "mean": 1.2087300184942693,
+          "standard_error": 1.0215992504495547e-05,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 3.815566569774871e-05
+        },
+        "mean_rg2": {
+          "status": "insufficient_sampling",
+          "mean": 5.09927046681253,
+          "standard_error": 0.01287402719589122,
+          "effective_sample_size": 15.588913323934946,
+          "relative_drift": 0.006843117355916892
+        },
+        "pressure": {
+          "status": "insufficient_sampling",
+          "mean": -9.39714520632672,
+          "standard_error": 16.225615402355125,
+          "effective_sample_size": 7200.0,
+          "relative_drift": 0.5972057249356333
+        }
+      },
+      "equilibration_snapshot_sha256": "1afa8ff1e45c06ff012919e648f0a2a595988d2ade2e272eaba53cc00f52d0e0"
+    },
+    {
+      "name": "hexane-128-173",
+      "size": 128,
+      "seed": 173,
+      "status": "running",
+      "physical_validation": false
+    },
+    {
+      "name": "hexane-128-997",
+      "size": 128,
+      "seed": 997,
+      "status": "running",
+      "physical_validation": false
+    },
+    {
+      "name": "hexane-128-2026",
+      "size": 128,
+      "seed": 2026,
+      "status": "running",
+      "physical_validation": false
+    }
+  ],
+  "reference": {
+    "property": "density",
+    "component": {
+      "smiles": "CCCCCC"
+    },
+    "value": 0.658967530894,
+    "unit": "g/cm^3",
+    "temperature_K": 293.15,
+    "pressure_kind": "saturation",
+    "source_url": "https://cameochemicals.noaa.gov/chris/HXA.pdf",
+    "source_sha256": "7af8ceebec96316baacc2251ca7d32bb6fdf57e1b24ac91cc6517b324712d266",
+    "locator": "USCG CHRIS June 1999, section 9.20: saturated liquid density 41.240 lb/ft^3 at 65 F and 41.070 at 70 F; linear interpolation to 68 F. Section 9.7 independently lists specific gravity 0.659 at 20 C.",
+    "uncertainty": null,
+    "conversion": {
+      "temperature_F": 68,
+      "density_lb_ft3": 41.138,
+      "g_cm3_per_lb_ft3": 0.016018463
+    },
+    "limitations": "Approximate ambient density screening: saturation pressure is not 1 atm; source gives no uncertainty. Not a temperature-matched vaporization enthalpy reference."
+  },
+  "reference_qualification": {
+    "temperature_matched": true,
+    "pressure_matched": false,
+    "uncertainty_available": false,
+    "scope": "approximate_density_screening_only"
+  },
+  "manifest_sha256": "a6ab8758473f82b2387e3b4ad65d1bf844c8a5f4f71e4a3fe90d3eef6742e46f",
+  "status": "incomplete_or_inconclusive"
+}

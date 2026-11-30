@@ -34,6 +34,8 @@ Recipes support independent per-chain conformers, mixtures, explicit chain lengt
 
 Optional recipe equilibration runs bounded NPT segments with thermodynamic and structural diagnostics, persistent effective thresholds and restart checks. Insufficient sampling returns `budget_exhausted` and skips production by default. Twelve ordinary/polar/reacting test recipes correctly remain unconverged; passing statistical diagnostics alone is not physical validation. [Adaptive workflow and evidence](docs/phase_4j110.md)
 
+J116–J120 add explicit OPLS bromobenzene/N–H imide trials, an optional LigParGen adapter, guarded native-charge fragment transfer, and reproducible density campaigns. The fixed OPLS panel is 473/982; N-substituted imides, new heteroaromatic/fluoroether families, live licensed BOSS validation and broad polymer property validation remain open. Fragment transfer is qualified for finite graphs and does not create missing chemistry. [Stage status and evidence](docs/j116_j120_execution.md) · [Fragment API](docs/phase_4j119.md) · [Statistical campaign workflow](docs/phase_4j120.md)
+
 Schema 2 uses the same named components for finite polymers, molecular additives and reacting precursors, with explicit end groups and realized mass/functional-group statistics. Functionalized block and branched graphs can enter GAFF/GAFF2 epoxy curing; PCFF/OPLS reaction chemistry remains limited to validated reference libraries. [Unified material input and runnable examples](docs/unified_material_input.md)
 
 The optional AmberTools, OpenMM and isolated-chain workflows described below have separate environment and chemistry requirements.

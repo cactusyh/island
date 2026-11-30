@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "reference": {
+    "property": "density",
+    "component": {
+      "smiles": "CCCCCC"
+    },
+    "value": 0.658967530894,
+    "unit": "g/cm^3",
+    "temperature_K": 293.15,
+    "pressure_kind": "saturation",
+    "source_url": "https://cameochemicals.noaa.gov/chris/HXA.pdf",
+    "source_sha256": "7af8ceebec96316baacc2251ca7d32bb6fdf57e1b24ac91cc6517b324712d266",
+    "locator": "USCG CHRIS June 1999, section 9.20: saturated liquid density 41.240 lb/ft^3 at 65 F and 41.070 at 70 F; linear interpolation to 68 F. Section 9.7 independently lists specific gravity 0.659 at 20 C.",
+    "uncertainty": null,
+    "conversion": {
+      "temperature_F": 68,
+      "density_lb_ft3": 41.138,
+      "g_cm3_per_lb_ft3": 0.016018463
+    },
+    "limitations": "Approximate ambient density screening: saturation pressure is not 1 atm; source gives no uncertainty. Not a temperature-matched vaporization enthalpy reference."
+  },
+  "size_relative_tolerance": 0.02,
+  "cases": [
+    {
+      "name": "hexane-64-173",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 64,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 173,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    },
+    {
+      "name": "hexane-64-997",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 64,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 997,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    },
+    {
+      "name": "hexane-64-2026",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 64,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 2026,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    },
+    {
+      "name": "hexane-128-173",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 128,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 173,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    },
+    {
+      "name": "hexane-128-997",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 128,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 997,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    },
+    {
+      "name": "hexane-128-2026",
+      "recipe": {
+        "schema": 2,
+        "components": [
+          {
+            "name": "hexane",
+            "count": 128,
+            "smiles": "CCCCCC"
+          }
+        ],
+        "forcefield": {
+          "name": "opls",
+          "profile": "opls-polymer-v8"
+        },
+        "density_g_cm3": 0.6,
+        "seed": 2026,
+        "md": {
+          "temperature_k": 293.15,
+          "pressure_atm": 1.0,
+          "timestep_fs": 0.5,
+          "nvt_steps": 10000,
+          "npt_steps": 40000,
+          "production_steps": 80000,
+          "sample_every": 50,
+          "segment_steps": 80000
+        },
+        "equilibration": {
+          "max_segments": 6,
+          "steps_per_segment": 80000,
+          "consecutive_passes": 2,
+          "production_on_exhaustion": false
+        }
+      }
+    }
+  ],
+  "purpose": "Liquid density screening only. Six replicas do not validate polymer properties."
+}
