@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "case": "source",
+      "maximum_component_energy_error": 0.0,
+      "maximum_force_error": 0.0,
+      "energy_components_kcal_mol": [
+        1.05711425996989,
+        0.874797044510257,
+        5.39673641177657e-05,
+        1.38898771040452e-05,
+        6.17573529011932,
+        16.3982324851417,
+        -13.7148399560746
+      ],
+      "passed": true
+    },
+    {
+      "case": "out-of-plane",
+      "maximum_component_energy_error": 0.0,
+      "maximum_force_error": 0.0,
+      "energy_components_kcal_mol": [
+        0.984354347231632,
+        0.975595017654145,
+        3.03159022819149,
+        0.941822534404331,
+        6.18298714391319,
+        16.3944302868074,
+        -13.7116620724201
+      ],
+      "passed": true
+    }
+  ],
+  "upstream_source": {
+    "repository": "https://github.com/Isra3l/ligpargen",
+    "commit": "03732d8095aaafa2207bc16e89122e02d7a8bd14",
+    "source_directory": "test_ligpargen/goldenData",
+    "charge_model_evidence": "benzene_after_BOSS_out: QM Model = AM1S Charge Model = CM1L Charges Scaled By 1.14",
+    "graph_derivation": "benzene.openmm.pdb with RDKit AssignBondOrdersFromTemplate(benzene), retaining source atom order",
+    "files": {
+      "benzene_after_BOSS_out": "2217a4f96214c137e683dc4775ff734170cd3bf5a3ad1e9c7a90c72e6cf3ed5a",
+      "benzene.lammps.lmp": "9fd6894637fa9a438aa5d01ac4b75b3c317a9ec77f304eb5be42348d1cfdcd9b",
+      "benzene.mol": "16391956b43640ee638a0b4e3de86e67fef74d49f1dcb1269ea0d5425c21dcfc",
+      "benzene.openmm.pdb": "110fe9e55dafa1f964fbe0ec59231c637629ffb51764d4f2946df94b73a5f026",
+      "LICENSE": "24f9395b3fe7879b87b801204f4448ea96e294c96c7fd83b5cbaef016c44cf58"
+    }
+  },
+  "live_backend": {
+    "ready": false,
+    "missing": [
+      "/nonexistent-boss/BOSS",
+      "/nonexistent-boss/oplsaa.par",
+      "/nonexistent-boss/oplsaa.sb",
+      "csh",
+      "obabel"
+    ],
+    "source_sha256": {
+      "ligpargen": "0be96575286bf860560b9c7248f6f3cfa9267ab3b49ee3b5d5fbbd313ef7d0d1",
+      "ligpargen_source": "1341fcbbe678444064a0ad0a0c244a87f56f2c1ba9aa4211ccb82f974cdef8f0"
+    },
+    "boss_dir": "/nonexistent-boss",
+    "ligpargen_root": "/tmp/island-ligpargen-source"
+  },
+  "interpretation": "Original public provider outputs checked; not a live BOSS run or physical validation"
+}

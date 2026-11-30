@@ -7,8 +7,8 @@ Each stage gets a separate descendant branch and implementation/evidence commits
 | Stage | Branch | Required deliverables | Status |
 |---|---|---|---|
 | J116 | `codex/j116-opls-context-and-bromides` | Final-graph motif/provenance diagnostics; source-bound monobromobenzene profile; paired coverage, source/numerical/MD checks | Implemented and validated; fixed panel 473/982, challenge 25/34 |
-| J117 | `codex/j117-opls-imide-validation` | Scoped imide model trial, source audit and reproducible QM references; explicit N-substitution limits | Pending |
-| J118 | `codex/j118-opls-ligpargen-backend` | Explicit optional local backend, provenance and output checks; no mixed charge models; native parity validation | Pending; authorized BOSS installation required for native validation |
+| J117 | `codex/j117-opls-imide-validation` | Scoped imide model trial, source audit and reproducible QM references; explicit N-substitution limits | N-H trial implemented; QM and full-panel results pending; N-substituted model unresolved |
+| J118 | `codex/j118-opls-ligpargen-backend` | Explicit optional local backend, provenance and output checks; no mixed charge models; native parity validation | Interface and original-output validation implemented; live BOSS validation still blocked by missing licensed installation |
 | J119 | `codex/j119-opls-fragment-transfer` | Graph-mapped fragments, interior-only transfer and conflict/completeness checks; termini/junction/branch/network tests | Pending |
 | J120 | `codex/j120-opls-physical-validation` | Reproducible reference/MD campaigns, independent replicas and size controls, honest stationarity and property validation reports | Pending |
 
