@@ -1,0 +1,43 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "fluorostyrene-pe-block",
+      "count": 2,
+      "architecture": "block",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC(c1ccc(F)cc1)*",
+          "B": "*CC*"
+        },
+        "blocks": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ]
+        ],
+        "end_groups": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "forcefield": {
+    "name": "opls",
+    "profile": "opls-polymer-v6"
+  },
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}

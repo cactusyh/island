@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "fluorinated-branch",
+      "count": 2,
+      "architecture": "branched",
+      "polymer": {
+        "repeat_units": {
+          "A": "*CC*"
+        },
+        "dp": 4,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*CCc1ccc(F)cc1"
+          }
+        ],
+        "end_groups": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "forcefield": {
+    "name": "opls",
+    "profile": "opls-polymer-v6"
+  },
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}
