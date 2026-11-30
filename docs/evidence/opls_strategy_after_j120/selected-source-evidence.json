@@ -1,0 +1,133 @@
+[
+  {
+    "source_file": "qforce.xml",
+    "sha256": "097ba5ef7bcce83bb2f8b6acf92680435bb27bda817158e0db9d9ffc21d0d1b1",
+    "excerpts": [
+      {
+        "query": "By default, the CM5",
+        "paragraphs": [
+          "is used to account for the electrostatic interactions between particle pairs A and B that are more than two bonds apart. By default, the CM5 method59 based on Hirschfeld partitioning60−62 is used to determine the atomic charges. These charges are scaled by 1.2 in the case of neutral molecules to account for the condensed-phase polarization.63 CM5 charges have been shown to give consistent59 and accurate63,64 atomic charges for MD applications, as also demonstrated in this work. However, users have the option to use a charge method that better matches their parent FF to increase the compatibility (e.g., RESP charges with Hartree–Fock 6-31G* for GAFF)."
+        ]
+      },
+      {
+        "query": "Hessian",
+        "paragraphs": [
+          "Aside from the need for an automated toolkit, the main bottleneck for the derivation of molecule-specific FFs is formed by the cost of the QM calculations, in particular of geometry optimizations, Hessian calculations, and relaxed dihedral scans that are needed for the parametrization. As the size of the molecule grows, performing QM calculations on the whole molecule becomes increasingly difficult. This is especially true for dihedral scans since the number of dihedrals to be scanned often grows significantly with the size of the molecule. Therefore, a fragmentation scheme that divides the molecule into chemically meaningful smaller fragments becomes essential when dealing with large molecules (e.g., larger than 50–100 atoms). While such fragmentation schemes have been implemented in some automated toolkits that employ complex functional forms,40−42 approaches that use standard functional forms have been lacking such schemes. Consequently, most of the applications in the field with such approaches have been limited to systems with less than 100 atoms.",
+          "For molecule-specific FFs, since the best set of parameters is derived for each atom, approximating atoms to predetermined atom types is unnecessary. However, it is beneficial to determine the equivalent atoms and FF terms within the molecule for several reasons: (1) it avoids spurious small differences between chemically equivalent atoms and FF terms; (2) for most molecules, considering the equivalence of FF terms greatly reduces the number of fitting parameters for the Hessian matrix which is beneficial for both the stability of the fitting procedure and for avoiding overfitting; and (3) it prevents duplicate QM dihedral scan calculations for chemically equivalent fragments."
+        ]
+      },
+      {
+        "query": "fragment database",
+        "paragraphs": [
+          "The automated molecular fragmentation scheme allows the treatment of molecules significantly larger than those commonly treated by similar QM-based approaches (>200 atoms). The fragment database also prevents repeated QM calculations when the same fragment is identified in different molecules."
+        ]
+      }
+    ]
+  },
+  {
+    "source_file": "polyimide2026.xml",
+    "sha256": "a1f561eb15ac5a852b1ce47dfaaa4e0f6edabeb1b8ace864a8eb069066d07dd8",
+    "excerpts": [
+      {
+        "query": "In the case of the OPLS-AA",
+        "paragraphs": [
+          "In the case of the OPLS-AA force field the partial charges were calculated using the 1.14*CM1A calculation method, which is the standard for this force field. Also, partial charge values were calculated using the HF/6-31G* (RESP) calculation method, which as the results of other works have shown can be used in the computer simulation of individual polymers. In the Charmm General Force Field (CGenFF) and Gromos54a7 force fields, predefined partial charges assigned to atoms within the parameter sets of the force field were used. We evaluated two iterations of the CGenFF force field, specifically versions 4.6 and 5.0. These versions were integrated into two online platforms designed to generate topology and coordinate files for Charmm force fields. For CGenFF version 4.6 (CGenFF_v.4.6), all interaction parameters were sourced from the “Ligand Reader & Modeler” module [44] of the CHARMM-GUI web server [51]. In contrast, for CGenFF version 5.0 (CGenFF_v.5.0), the interaction parameters were obtained from the web server cgenff.com. The CGenFF_v.5.0 is the latest CGenFF force field version and its comparison with a previous version might be important for the final property’s prediction of the studied polymers. Gromos54a7 is the one of the latest representatives of the Gromos family of force fields available through the ATB online server. In addition, computer simulations of materials containing both polymer binders and metal or metal oxide particles using the atomic UFF force field are common in the literature. It should be noted that to account for electrostatic interactions in this force field, the values of partial charges are calculated using the semi-empirical method QEq. All considered models have its own functional form of potential functions [52], as shown in Paragraph S1 and Table S1 in the Supplementary Materials."
+        ]
+      },
+      {
+        "query": "available upon request",
+        "paragraphs": [
+          "The data presented in this study are available upon request from the corresponding author. The data are not publicly available due to the large size of simulation trajectories."
+        ]
+      },
+      {
+        "query": "The experimental density ratios",
+        "paragraphs": [
+          "The data presented indicate that the density values obtained through computer simulations were lower than the experimental results. This discrepancy can be attributed to a significant difference in cooling rates between the simulated and experimental conditions. Specifically, the cooling rate in the simulation was several orders of magnitude higher than that in the experiment, resulting in insufficient time for polymer chain relaxation. Therefore, the simulated values (see the discussion for Tg in Section 3.1.1) must differ from the experimental values but maintain a trend in the same direction as the experimental data. Almost all models (except GAFF_BCC and CGenFF_v.4.6) provide the highest density value for PMDA-ODA. The experimental density ratios, ρ(PMDA-ODA) > ρ(ODPA-ODA) > ρ(R-ODA), were more accurately reproduced by the CGenFF_v.5.0 model. This is not surprising because of the weakening of the intermolecular interactions which allow better chains packing. In contrast to very close Tg values obtained for CGenFF_v.5.0, the densities of the three polyimides are separated and well correlated with the experimental differences between them.",
+          "The density values from the computer simulations were lower than those of the experimental results. The experimental density ratios, ρ(PMDA-ODA) > ρ(ODPA-ODA) > ρ(R-ODA), were best reproduced by the OPLS-AA_RESP and CGenFF_v.5.0 models."
+        ]
+      }
+    ]
+  },
+  {
+    "source_file": "polymer_review2025.xml",
+    "sha256": "1b1e439c1ac4ce7db72d0aa064e9e46deeed4a8bc8be1ce83ac0699f0fb869c2",
+    "excerpts": [
+      {
+        "query": "Topology Automated Force",
+        "paragraphs": [
+          "Where pre-existing force field parameters or pretrained NNPs do not properly capture edge cases in a synthetic polymer system, ad hoc force field fitting software such as OpenFF BespokeFit, The Force Field Toolkit, and AMBER Paramfit offer a robust solution for generating high-quality, molecule-specific parameters. Originally developed to improve the accuracy of therapeutic ligand parametrization, these tools take a holistic approach to the generation of new force field parameters tailored to specific molecules or fragments in the system, using quantum chemical (QC) data to ensure a high level of accuracy. The Topology Automated Force-field Interactions (TAFFI) framework implements this approach for polymers, by automating the integration of quantum chemistry data into existing force fields, extending parameter sets to effectively cover the required chemical space."
+        ]
+      },
+      {
+        "query": "benchmarking",
+        "paragraphs": [
+          "For instance, the Polymer Consistent Force Field (PCFF) , was designed to model the unique properties of polymeric materials more accurately. Despite its name and domain-specific nature, PCFF was not found to be the primary force field used in polymer MD in our literature survey (Figure ). PCFF has not undergone the same level of continuous refinement and benchmarking as general-purpose force fields, resulting in inaccuracies for some chemistries. This leads some researchers to prefer adapting more frequently optimized, and widely published alternatives such as OPLS-AA or AMBER. Additionally, PCFF is most effectively implemented within BIOVIA Materials Studio, a proprietary software suite, which poses constraints for researchers working in open-source environments and focusing on FAIR data practices. This discrepancy further highlights the need for systematic validation and further development of open-source polymer-specific force fields to ensure accurate simulations of synthetic polymer systems.",
+          "There is no standardized methodology for fitting and benchmarking force fields for conjugated polymers, resulting in a range of ad hoc parametrization strategies being applied by researchers. Many studies rely on refitting general-purpose force fields, which may not be chemically appropriate, or deriving parameters directly from QM and experimental data, often yielding highly specialized, system-specific parameter sets that lack general applicability. ,"
+        ]
+      }
+    ]
+  },
+  {
+    "source_file": "ligpargen.xml",
+    "sha256": "94e3429d59cee818aba91e5075d15cc753a736eab6783fe41398625c27868555",
+    "excerpts": [
+      {
+        "query": "1.14",
+        "paragraphs": [
+          "The accurate calculation of protein/nucleic acid–ligand interactions or condensed phase properties by force field-based methods require a precise description of the energetics of intermolecular interactions. Despite the progress made in force fields, small molecule parameterization remains an open problem due to the magnitude of the chemical space; the most critical issue is the estimation of a balanced set of atomic charges with the ability to reproduce experimental properties. The LigParGen web server provides an intuitive interface for generating OPLS-AA/1.14*CM1A(-LBCC) force field parameters for organic ligands, in the formats of commonly used molecular dynamics and Monte Carlo simulation packages. This server has high value for researchers interested in studying any phenomena based on intermolecular interactions with ligands via molecular mechanics simulations. It is free and open to all at jorgensenresearch.com/ligpargen, and has no login requirements.",
+          "The OPLS-AA force field was initially developed and parameterized to reproduce experimental heats of vaporization and densities of small organic molecules and was later extended to include proteins (6,7) and nucleic acids (8). As individual parameterization of sets of partial atomic charges for the countless possible organic ligands is not practical, several different quantum mechanics (QM) based charge models have been proposed. In particular, the CMx models developed by Cramer et al. (9–14) have been tested extensively in condensed phase simulations in combination with the OPLS-AA force field, usually by comparison between calculated and experimental hydration free energies, heats of vaporization and densities. The most accurate charge models to reproduce experimental HFEs with OPLS-AA have been found to be 1.20*CM5 (15) and 1.14*CM1A (16) charges. The accuracy of 1.14*CM1A charges is further improved by the use of localized bond charge corrections (LBCC), making 1.14*CM1A-LBCC (17) the best among existing QM charge models at the same computational cost of CM1A charges."
+        ]
+      },
+      {
+        "query": "200 atoms",
+        "paragraphs": []
+      }
+    ]
+  },
+  {
+    "source_file": "opls2020.json",
+    "doi": "10.1021/acs.jpcb.3c06602",
+    "title": "OPLS/2020 Force Field for Unsaturated Hydrocarbons, Alcohols, and Ethers.",
+    "abstract": "The OPLS all-atom force field was updated and applied to modeling unsaturated hydrocarbons, alcohols, and ethers. Testing has included gas-phase conformational energetics, properties of pure liquids, and free energies of hydration. Monte Carlo statistical mechanics (MC) calculations were used to model 60 liquids. In addition, a robust, automated procedure was devised to compute the free energies of hydration with high precision via free-energy perturbation (FEP) calculations using double annihilation. Testing has included larger molecules than in the past, and parameters are reported for the first time for some less common groups including alkynes, allenes, dienes, and acetals. The average errors in comparison with experimental data for the computed properties of the pure liquids were improved with the modified force field (OPLS/2020). For liquid densities and heats of vaporization, the average unsigned errors are 0.01 g/cm<sup>3</sup> and 0.2 kcal/mol. The average error and signed error for free energies of hydration are both 1.2 kcal/mol. As noted before, this reflects a systematic overestimate of the hydrophobicity of organic molecules when the parametrization is done to minimize the errors for properties of pure liquids. Implications for the modeling of biomolecular systems with standard force fields are considered."
+  },
+  {
+    "source_file": "torsiondrive.json",
+    "doi": "10.1063/5.0009232",
+    "title": "Driving torsion scans with wavefront propagation.",
+    "abstract": "The parameterization of torsional/dihedral angle potential energy terms is a crucial part of developing molecular mechanics force fields. Quantum mechanical (QM) methods are often used to provide samples of the potential energy surface (PES) for fitting the empirical parameters in these force field terms. To ensure that the sampled molecular configurations are thermodynamically feasible, constrained QM geometry optimizations are typically carried out, which relax the orthogonal degrees of freedom while fixing the target torsion angle(s) on a grid of values. However, the quality of results and computational cost are affected by various factors on a non-trivial PES, such as dependence on the chosen scan direction and the lack of efficient approaches to integrate results started from multiple initial guesses. In this paper, we propose a systematic and versatile workflow called TorsionDrive to generate energy-minimized structures on a grid of torsion constraints by means of a recursive wavefront propagation algorithm, which resolves the deficiencies of conventional scanning approaches and generates higher quality QM data for force field development. The capabilities of our method are presented for multi-dimensional scans and multiple initial guess structures, and an integration with the MolSSI QCArchive distributed computing ecosystem is described. The method is implemented in an open-source software package that is compatible with many QM software packages and energy minimization codes."
+  },
+  {
+    "source_file": "torsiondrive.json",
+    "doi": "10.1021/acs.jcim.2c01153",
+    "title": "Open Force Field BespokeFit: Automating Bespoke Torsion Parametrization at Scale.",
+    "abstract": "The development of accurate transferable force fields is key to realizing the full potential of atomistic modeling in the study of biological processes such as protein-ligand binding for drug discovery. State-of-the-art transferable force fields, such as those produced by the Open Force Field Initiative, use modern software engineering and automation techniques to yield accuracy improvements. However, force field torsion parameters, which must account for many stereoelectronic and steric effects, are considered to be less transferable than other force field parameters and are therefore often targets for bespoke parametrization. Here, we present the Open Force Field QCSubmit and BespokeFit software packages that, when combined, facilitate the fitting of torsion parameters to quantum mechanical reference data at scale. We demonstrate the use of QCSubmit for simplifying the process of creating and archiving large numbers of quantum chemical calculations, by generating a dataset of 671 torsion scans for druglike fragments. We use BespokeFit to derive individual torsion parameters for each of these molecules, thereby reducing the root-mean-square error in the potential energy surface from 1.1 kcal/mol, using the original transferable force field, to 0.4 kcal/mol using the bespoke version. Furthermore, we employ the bespoke force fields to compute the relative binding free energies of a congeneric series of inhibitors of the TYK2 protein, and demonstrate further improvements in accuracy, compared to the base force field (MUE reduced from 0.56<sub>0.39</sub><sup>0.77</sup> to 0.42<sub>0.28</sub><sup>0.59</sup> kcal/mol and <i>R</i><sup>2</sup> correlation improved from 0.72<sub>0.35</sub><sup>0.87</sup> to 0.93<sub>0.84</sub><sup>0.97</sup>)."
+  },
+  {
+    "source_file": "taffi_crossref.json",
+    "sha256": "42d2ad92a8e60dcbdbff1fbf2c275b13474746cbfa55c5ac57eed1ddd8d3496a",
+    "doi": "10.1021/acs.jcim.1c00491",
+    "title": [
+      "Topology Automated Force-Field Interactions (TAFFI): A Framework for Developing Transferable Force Fields"
+    ],
+    "abstract": null
+  },
+  {
+    "source_file": "tpu_crossref.json",
+    "sha256": "b561940db5f86643eb360a131fb42164bf147e647cb7d83f73016caaa0a2dbf3",
+    "doi": "10.3390/molecules31081259",
+    "title": [
+      "Benchmarking OPLS-AA and OpenFF for HDI–PEG Thermoplastic Polyurethanes with Varying Soft-Segment Length"
+    ],
+    "abstract": "<jats:p>Thermoplastic polyurethane properties are governed by the interplay between soft-segment mobility, hard-segment interactions, and segmented morphology, yet the extent to which atomistic predictions of their thermal and mechanical behavior depend on force-field choice remains insufficiently benchmarked. Here, we combine FTIR, DSC, TGA, and tensile testing with all-atom molecular dynamics simulations to investigate HDI–PEG polyurethane systems across a controlled soft-segment series. Experimentally, films with PEG molecular weights of 400, 1000, and 1500 g/mol were characterized, while simulations were extended to 400–2000 g/mol to compare two complementary force-field frameworks under a consistent protocol: OPLS-AA, a conventional atom-type-based force field, and OpenFF/Sage, a direct-chemical-perception framework augmented here with bespoke torsional refinements. Both force fields reproduce the composition-driven decrease in Tg and density with increasing PEG length, but differ systematically in absolute values, with OPLS-AA predicting higher densities and Tg values than OpenFF. Tensile experiments show the highest elastic modulus for PEG400, a marked decrease at PEG1000, and a partial recovery at PEG1500. Although nanosecond-scale deformation simulations overestimate absolute moduli because they probe high-rate elastic response, they recover composition-dependent stiffness differences, with OpenFF yielding a more pronounced non-monotonic trend than OPLS-AA. Overall, this work provides an experimentally anchored benchmark for assessing which composition-driven trends in HDI–PEG polyurethanes are robust across force-field families, and which observables remain sensitive to model assumptions and simulation scale.</jats:p>"
+  },
+  {
+    "source_file": "2015_polyimide_charges.json",
+    "sha256": "ddc3c65585b0c04c5e4021c6587ae5c20eec1b303bd7504c23353551732721c2",
+    "doi": "10.1002/polb.23715",
+    "title": [
+      "Parameterization of electrostatic interactions for molecular dynamics simulations of heterocyclic polymers"
+    ],
+    "abstract": "<jats:title>ABSTRACT</jats:title><jats:p>The paper focuses on the problem of electrostatic interactions in molecular dynamics simulations of thermal properties of heterocyclic polymers. The study focuses on three thermoplastic polyimides synthesized on the basis of 1,3‐bis‐(3′,4‐dicarboxyphenoxy)benzene (dianhydride R) and three diamines: 4,4′‐<jats:italic>bis</jats:italic>‐(4″‐aminophenoxy) diphenylsulfone (diamine BAPS), 4,4′‐<jats:italic>bis</jats:italic>‐(4″‐aminophenoxy) biphenyl (diamine BAPB), and 4,4′‐<jats:italic>bis</jats:italic>‐(4''‐aminophenoxy) diphenyloxide (diamine BAPO). In the molecular dynamics simulations these polyimides were described by the Gromos53a5 force field. To parameterize the electrostatic interactions four methods of calculating the partial atomic charges were chosen: B3LYP/6–31G*(Mulliken), AM1(Mulliken), HF/6–31G*(Mulliken), and HF/6–31G*(ChelpG). As our parameterization is targeted to reproduce thermal properties of the thermoplastic polyimides, the choice of proper partial charges was finalized on a basis of the closest match between computational and experimental data for the thermal expansion coefficients of the polyimides below glass transition temperatures. Our finding clearly show that the best agreement with experimental data is achieved with the Mulliken partial atomic charges calculated by the Hartree‐Fock method with 6–31G* basis set. Furthermore, in addition to the thermal expansion coefficients this set of partial atomic charges predicts an experimentally observed relationship between glass transition temperatures of the three polyimides under study: \n<jats:inline-graphic xmlns:xlink=\"http://www.w3.org/1999/xlink\" xlink:href=\"graphic/polb23715-math-0001.png\" xlink:title=\"urn:x-wiley:08876266:media:polb23715:polb23715-math-0001\"/>. A mechanism behind the change in thermal properties upon the change in the chemical structure in considered polyimides may be related to an additional spatial ordering of sulfone groups due to dipole‐dipole interactions. Overall, the modified force‐field is proved to be suitable for accurate prediction of thermal properties of thermoplastic polyimides and can serve as a basis for building up atomistic theoretical models for describing other heterocyclic polymers in bulk. © 2015 Wiley Periodicals, Inc. J. Polym. Sci., Part B: Polym. Phys. <jats:bold>2015</jats:bold>, <jats:italic>53</jats:italic>, 912–923</jats:p>"
+  }
+]
