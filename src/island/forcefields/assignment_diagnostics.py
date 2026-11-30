@@ -5,6 +5,7 @@ from collections import Counter
 
 from rdkit import Chem
 
+from island.exceptions import ForceFieldError
 from island.forcefields._emc_graph_input import chemical_input
 from island.forcefields.emc import FIELDS, _field_sources
 
@@ -136,6 +137,14 @@ def assignment_failure(error, graph=None):
         mol = Chem.AddHs(mol)
         sites += list(range(max(sites) + 1, max(sites) + 1 + mol.GetNumAtoms() - n))
         result["environments"] = atom_environments(mol, sites, source_sites)
+    if graph is not None:
+        from island.forcefields.polymer_context import polymer_context
+
+        try:
+            result["polymer_context"] = polymer_context(graph)
+        except (ValueError, ForceFieldError) as context_error:
+            # Preserve the original backend failure if graph context is unavailable.
+            result["polymer_context"] = {"unavailable": str(context_error)}
     return result
 
 

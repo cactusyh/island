@@ -233,8 +233,15 @@ def polymer_opls_v3(template):
 
 
 def install(profile, directory, *, emc_root=None):
-    if profile in ("opls-polymer-v4", "opls-polymer-v5", "opls-polymer-v6"):
-        if profile == "opls-polymer-v6":
+    if profile in (
+        "opls-polymer-v4",
+        "opls-polymer-v5",
+        "opls-polymer-v6",
+        "opls-polymer-v7",
+    ):
+        if profile == "opls-polymer-v7":
+            from .opls_polymer_v7 import parameters, typing
+        elif profile == "opls-polymer-v6":
             from .opls_polymer_v6 import parameters, typing
         elif profile == "opls-polymer-v5":
             from .opls_polymer_v5 import parameters, typing
@@ -287,8 +294,15 @@ def install(profile, directory, *, emc_root=None):
     if hashes != pins:
         raise ValueError("Installed field differs from the validated source")
     extra_source = None
-    if profile in ("opls-polymer-v4", "opls-polymer-v5", "opls-polymer-v6"):
-        if profile == "opls-polymer-v6":
+    if profile in (
+        "opls-polymer-v4",
+        "opls-polymer-v5",
+        "opls-polymer-v6",
+        "opls-polymer-v7",
+    ):
+        if profile == "opls-polymer-v7":
+            from .opls_polymer_v7 import source_evidence
+        elif profile == "opls-polymer-v6":
             from .opls_polymer_v6 import source_evidence
         elif profile == "opls-polymer-v5":
             from .opls_polymer_v5 import source_evidence
@@ -334,7 +348,7 @@ def install(profile, directory, *, emc_root=None):
                     "Typing transfer and successful MD are not bulk-property validation",
                 ],
             )
-        if profile in ("opls-polymer-v5", "opls-polymer-v6"):
+        if profile in ("opls-polymer-v5", "opls-polymer-v6", "opls-polymer-v7"):
             manifest["source_basis"].append("BOSS aliphatic nitrile atom rows 753-759")
             manifest["limitations"].extend(
                 [
@@ -343,7 +357,7 @@ def install(profile, directory, *, emc_root=None):
                     "Neighboring functional groups still require all junction terms",
                 ]
             )
-        if profile == "opls-polymer-v6":
+        if profile in ("opls-polymer-v6", "opls-polymer-v7"):
             manifest["source_basis"].extend(
                 [
                     "BOSS aromatic fluoride atom rows 718-721,727-728",
@@ -356,6 +370,13 @@ def install(profile, directory, *, emc_root=None):
                     "Other substituents on these rings must be H or saturated carbon",
                     "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
                 ]
+            )
+        if profile == "opls-polymer-v7":
+            manifest["source_basis"].append(
+                "BOSS bromobenzene atom rows 729/730 and ring torsion 165"
+            )
+            manifest["limitations"].append(
+                "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only"
             )
         if profile in ("pcff-polymer-v2", "opls-polymer-v3"):
             manifest["numerical_parameters_changed"] = False
