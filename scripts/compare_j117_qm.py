@@ -140,7 +140,11 @@ def main():
     parser.add_argument(
         "--profile",
         default="opls-polymer-v8",
-        choices=("opls-polymer-v8", "opls-junction-research-v1"),
+        choices=(
+            "opls-polymer-v8",
+            "opls-junction-research-v1",
+            "opls-junction-research-v2",
+        ),
     )
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)

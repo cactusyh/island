@@ -75,6 +75,7 @@ class RecipeForceField:
             "opls-polymer-v9": "opls/2024/opls-aa",
             "opls-polymer-v10": "opls/2024/opls-aa",
             "opls-junction-research-v1": "opls/2024/opls-aa",
+            "opls-junction-research-v2": "opls/2024/opls-aa",
         }
         if self.profile and (
             self.field_dir or expected.get(self.profile) != FIELDS.get(self.name)
