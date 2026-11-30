@@ -28,7 +28,15 @@ def displaced(data, atom_id, axis, delta):
 
 
 def numerical_check(
-    mol, field, directory, out, lammps, *, ewald_accuracy=1e-7, coulomb_table=True
+    mol,
+    field,
+    directory,
+    out,
+    lammps,
+    *,
+    ewald_accuracy=1e-7,
+    coulomb_table=True,
+    gradient_site=None,
 ):
     # Distortion prevents an equilibrium geometry from masking force errors.
     xyz = mol.GetConformer().GetPositions() + np.random.default_rng(193).normal(
@@ -74,10 +82,13 @@ def numerical_check(
     assert df < 1e-5 and de < 1e-6, (df, de)
     # Hydrocarbon models also need force-gradient checks. Prefer a heteroatom
     # where available, otherwise displace the first heavy atom.
-    gradient_site = next(
-        (a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in (1, 6)),
-        next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() != 1),
-    )
+    if gradient_site is None:
+        gradient_site = next(
+            (a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in (1, 6)),
+            next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() != 1),
+        )
+    if type(gradient_site) is not int or not 0 <= gradient_site < mol.GetNumAtoms():
+        raise ValueError("Gradient site must be an input atom index")
     atom_id = assignment.site_to_atom_id[gradient_site]
     errors = []
     for axis in range(3):

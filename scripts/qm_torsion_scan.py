@@ -1,4 +1,4 @@
-"""Independent constrained Psi4 torsion references; no force-field coefficients fitted."""
+"""Explicit rigid or constrained-optimized Psi4 scans; no coefficients fitted."""
 
 import argparse
 import hashlib
@@ -14,6 +14,9 @@ from pathlib import Path
 
 
 def worker(request, out):
+    calculation = request.get("calculation", "constrained_optimization")
+    if calculation not in ("constrained_optimization", "rigid_single_point"):
+        raise ValueError("Unknown QM scan calculation protocol")
     out.mkdir(parents=True, exist_ok=False)
     os.chdir(out)
     import numpy as np
@@ -65,7 +68,10 @@ def worker(request, out):
             "optking__frozen_dihedral": " ".join(str(i + 1) for i in torsion),
         }
     )
-    energy, _wfn = psi4.optimize(request["method"], molecule=qm, return_wfn=True)
+    compute = (
+        psi4.optimize if calculation == "constrained_optimization" else psi4.energy
+    )
+    energy, _wfn = compute(request["method"], molecule=qm, return_wfn=True)
     xyz = np.array(qm.geometry()) * psi4.constants.bohr2angstroms
     for i, pos in enumerate(xyz):
         mol.GetConformer().SetAtomPosition(i, pos)
@@ -76,6 +82,7 @@ def worker(request, out):
     Chem.MolToMolFile(mol, str(out / "optimized.mol"))
     result = {
         "status": "converged",
+        "calculation": calculation,
         "request": request,
         "psi4_version": psi4.__version__,
         "energy_hartree": energy,
@@ -87,7 +94,11 @@ def worker(request, out):
         "geometry_sha256": hashlib.sha256(
             (out / "optimized.mol").read_bytes()
         ).hexdigest(),
-        "interpretation": "Gas-phase constrained QM reference; not force-field or condensed-phase validation",
+        "interpretation": (
+            "Gas-phase constrained QM reference; not force-field or condensed-phase validation"
+            if calculation == "constrained_optimization"
+            else "Rigid torsion rotation of MMFF-started geometry; SCF converged, geometry NOT QM optimized; not a relaxed barrier or property validation"
+        ),
     }
     (out / "result.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"

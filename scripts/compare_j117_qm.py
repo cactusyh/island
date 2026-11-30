@@ -1,4 +1,4 @@
-"""Compare explicit gas-phase OPLS energies to converged imide QM geometries.
+"""Compare explicit gas-phase OPLS energies to converged QM geometries.
 
 No fitting, parameter promotion, or interpolation of failed QM points.
 """
@@ -109,20 +109,41 @@ def relaxed_energy(out, mol, assignment, request):
     }
 
 
+def scan_identity(request):
+    """Never pool different geometries/protocols under the same display name."""
+    name = request.get("name", request.get("id"))
+    if not isinstance(name, str) or not name:
+        raise ValueError("QM scan requires a nonempty name or id")
+    return (
+        name,
+        request["smiles"],
+        tuple(request["torsion"]),
+        request["method"],
+        request.get("calculation", "constrained_optimization"),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("qm", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--profile",
+        default="opls-polymer-v8",
+        choices=("opls-polymer-v8", "opls-junction-research-v1"),
+    )
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     field = args.out / "field"
-    install("opls-polymer-v8", field)
+    manifest = install(args.profile, field)
     rows = []
     for n, request in enumerate(json.loads((args.qm / "manifest.json").read_text())):
         source = args.qm / f"point-{n:03d}"
         row = {"point": n, "request": request, "status": "qm_not_converged"}
         if (source / "result.json").exists():
             qm = json.loads((source / "result.json").read_text())
+            if qm["request"] != request:
+                raise ValueError("QM result does not match scan request")
             if qm["status"] != "converged":
                 rows.append(row)
                 continue
@@ -135,6 +156,15 @@ def main():
                 raise ValueError("Changed QM optimized geometry")
             try:
                 mol = Chem.MolFromMolFile(str(geometry), removeHs=False)
+                xyz = np.asarray(qm["geometry_angstrom"], dtype=float)
+                if (
+                    mol is None
+                    or xyz.shape != (mol.GetNumAtoms(), 3)
+                    or not np.isfinite(xyz).all()
+                ):
+                    raise ValueError("Invalid QM reference geometry")
+                for atom, position in enumerate(xyz):
+                    mol.GetConformer().SetAtomPosition(atom, position)
                 assignment = assign_polymer_parameters(
                     mol, "opls", field_dir=field, backend_timeout=30
                 )
@@ -170,7 +200,13 @@ def main():
                 energies = np.loadtxt(out / "energies.txt")
                 if not np.isfinite(energies).all():
                     raise ValueError("Nonfinite gas-phase energy")
-                row["relaxed_mm"] = relaxed_energy(out, mol, assignment, request)
+                if (
+                    qm.get("calculation", "constrained_optimization")
+                    == "constrained_optimization"
+                ):
+                    row["relaxed_mm"] = relaxed_energy(out, mol, assignment, request)
+                else:
+                    row["relaxed_mm"] = {"status": "not_applicable_to_rigid_QM_scan"}
                 row.update(
                     status="compared",
                     mm_energy_kcal_mol=float(energies[0]),
@@ -180,11 +216,15 @@ def main():
                 row.update(status="mm_unavailable", diagnostic=str(exc))
         rows.append(row)
     groups = []
-    for name in sorted({r["request"]["name"] for r in rows}):
-        selected = [r for r in rows if r["request"]["name"] == name]
+    for identity in sorted({scan_identity(r["request"]) for r in rows}):
+        selected = [r for r in rows if scan_identity(r["request"]) == identity]
         valid = [r for r in selected if r["status"] == "compared"]
         group = {
-            "name": name,
+            "name": identity[0],
+            "calculation": identity[4],
+            "method": identity[3],
+            "smiles": identity[1],
+            "torsion": list(identity[2]),
             "expected_points": len(selected),
             "compared_points": len(valid),
             "complete": len(valid) == len(selected),
@@ -219,10 +259,11 @@ def main():
                 r["relaxed_mm"]["relative_energy_kcal_mol"] = float(value)
         groups.append(group)
     result = {
+        "profile": manifest,
         "points": rows,
         "groups": groups,
         "physical_validation": False,
-        "interpretation": "Gas-phase single-point and locally restrained MM minimization comparisons at QM scan angles; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open.",
+        "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open.",
     }
     (args.out / "comparison.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"

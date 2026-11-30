@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "qualification": "Assignment/architecture probes; holdouts are not scaffold-disjoint property validation",
+  "cases": [
+    {
+      "id": "acetophenone",
+      "role": "control",
+      "smiles": "CC(=O)c1ccccc1"
+    },
+    {
+      "id": "methyl_benzoate",
+      "role": "control",
+      "smiles": "COC(=O)c1ccccc1"
+    },
+    {
+      "id": "aryl_amine",
+      "role": "control",
+      "smiles": "CN(C)c1ccccc1"
+    },
+    {
+      "id": "benzophenone",
+      "role": "development",
+      "smiles": "O=C(c1ccccc1)c1ccccc1"
+    },
+    {
+      "id": "phenyl_benzoate",
+      "role": "development",
+      "smiles": "O=C(Oc1ccccc1)c1ccccc1"
+    },
+    {
+      "id": "cyclic_acetal",
+      "role": "development",
+      "smiles": "COC1CCCCO1"
+    },
+    {
+      "id": "PEEK_dp2",
+      "role": "holdout",
+      "psmiles": "*Oc1ccc(C(=O)c2ccc(*)cc2)cc1",
+      "dp": 2,
+      "end_groups": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "PEEK_dp6",
+      "role": "holdout",
+      "psmiles": "*Oc1ccc(C(=O)c2ccc(*)cc2)cc1",
+      "dp": 6,
+      "end_groups": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ketone_block",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ],
+          [
+            "B",
+            "*CC(c1ccc(C(=O)c2ccccc2)cc1)*"
+          ]
+        ],
+        "degree_of_polymerization": 4,
+        "sequence": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "ketone_branch",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 5,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*c1ccc(C(=O)c2ccccc2)cc1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ketone_finite_crosslink",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 5,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*c1ccc(C(=O)c2ccccc2)cc1"
+          }
+        ],
+        "crosslinks": [
+          {
+            "site1": 1,
+            "site2": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "N_phenyl_imide",
+      "role": "boundary",
+      "smiles": "O=C1N(c2ccccc2)C(=O)c2ccccc21"
+    },
+    {
+      "id": "ketal_missing_bonded",
+      "role": "boundary",
+      "smiles": "CC1(C)OCCO1"
+    },
+    {
+      "id": "fluoro_ether",
+      "role": "boundary",
+      "smiles": "COC(F)(F)F"
+    },
+    {
+      "id": "heteroaryl_ketone",
+      "role": "boundary",
+      "smiles": "O=C(c1ccncc1)c1ccccc1"
+    }
+  ]
+}

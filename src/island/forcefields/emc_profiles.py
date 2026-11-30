@@ -240,8 +240,14 @@ def install(profile, directory, *, emc_root=None):
         "opls-polymer-v7",
         "opls-polymer-v8",
         "opls-polymer-v9",
+        "opls-polymer-v10",
+        "opls-junction-research-v1",
     ):
-        if profile == "opls-polymer-v9":
+        if profile == "opls-junction-research-v1":
+            from .opls_junction_research import parameters, typing
+        elif profile == "opls-polymer-v10":
+            from .opls_polymer_v10 import parameters, typing
+        elif profile == "opls-polymer-v9":
             from .opls_polymer_v9 import parameters, typing
         elif profile == "opls-polymer-v8":
             from .opls_polymer_v8 import parameters, typing
@@ -307,8 +313,14 @@ def install(profile, directory, *, emc_root=None):
         "opls-polymer-v7",
         "opls-polymer-v8",
         "opls-polymer-v9",
+        "opls-polymer-v10",
+        "opls-junction-research-v1",
     ):
-        if profile == "opls-polymer-v9":
+        if profile == "opls-junction-research-v1":
+            from .opls_junction_research import source_evidence
+        elif profile == "opls-polymer-v10":
+            from .opls_polymer_v10 import source_evidence
+        elif profile == "opls-polymer-v9":
             from .opls_polymer_v9 import source_evidence
         elif profile == "opls-polymer-v8":
             from .opls_polymer_v8 import source_evidence
@@ -366,6 +378,8 @@ def install(profile, directory, *, emc_root=None):
             "opls-polymer-v7",
             "opls-polymer-v8",
             "opls-polymer-v9",
+            "opls-polymer-v10",
+            "opls-junction-research-v1",
         ):
             manifest["source_basis"].append("BOSS aliphatic nitrile atom rows 753-759")
             manifest["limitations"].extend(
@@ -380,6 +394,8 @@ def install(profile, directory, *, emc_root=None):
             "opls-polymer-v7",
             "opls-polymer-v8",
             "opls-polymer-v9",
+            "opls-polymer-v10",
+            "opls-junction-research-v1",
         ):
             manifest["source_basis"].extend(
                 [
@@ -394,24 +410,51 @@ def install(profile, directory, *, emc_root=None):
                     "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
                 ]
             )
-        if profile in ("opls-polymer-v7", "opls-polymer-v8", "opls-polymer-v9"):
+        if profile in (
+            "opls-polymer-v7",
+            "opls-polymer-v8",
+            "opls-polymer-v9",
+            "opls-polymer-v10",
+            "opls-junction-research-v1",
+        ):
             manifest["source_basis"].append(
                 "BOSS bromobenzene atom rows 729/730 and ring torsion 165"
             )
             manifest["limitations"].append(
                 "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only"
             )
-        if profile in ("opls-polymer-v8", "opls-polymer-v9"):
+        if profile in (
+            "opls-polymer-v8",
+            "opls-polymer-v9",
+            "opls-polymer-v10",
+            "opls-junction-research-v1",
+        ):
             manifest["source_basis"].append(
                 "BOSS imide atom rows 251-259 and native IMID residue"
             )
             manifest["limitations"].append(
                 "v8 only transfers N-H saturated five-membered imides; no N-substituted or phthalimide model"
             )
-        if profile == "opls-polymer-v9":
+        if profile in (
+            "opls-polymer-v9",
+            "opls-polymer-v10",
+            "opls-junction-research-v1",
+        ):
             manifest["source_basis"].append("BOSS neutral pyridine atom rows 520-526")
             manifest["limitations"].append(
                 "v9 adds only unsubstituted neutral pyridine; no alkyl/aryl substituted, fused, charged or pyridyl-polymer model"
+            )
+        if profile in ("opls-polymer-v10", "opls-junction-research-v1"):
+            manifest["source_basis"].append(
+                "BOSS acetal atom rows 186,189,190,193,194,197"
+            )
+            manifest["limitations"].append(
+                "Cyclic acetal typing transfer is not a validated carbohydrate model"
+            )
+        if profile == "opls-junction-research-v1":
+            manifest["model_status"] = "experimental_analogy_not_standard_opls"
+            manifest["limitations"].append(
+                "Two explicitly enumerated aryl junction torsion analogies; no fitted or physically validated extension"
             )
         if profile in ("pcff-polymer-v2", "opls-polymer-v3"):
             manifest["numerical_parameters_changed"] = False
