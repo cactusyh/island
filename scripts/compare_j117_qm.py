@@ -144,6 +144,7 @@ def main():
             "opls-polymer-v8",
             "opls-junction-research-v1",
             "opls-junction-research-v2",
+            "opls-nitrile-fit-v1",
         ),
     )
     args = parser.parse_args()

@@ -49,7 +49,7 @@ def bend(mol, degrees, azimuth):
     return mol, match
 
 
-def bending_check(field, out, lammps):
+def bending_check(field, out, lammps, *, stiffness=150.0):
     records = []
     base = monomer("N#Cc1ccccc1", 173)
     for degrees, azimuth in [(0, 0), (0.001, 0), (5, 0), (5, 90), (10, 0)]:
@@ -63,10 +63,8 @@ def bending_check(field, out, lammps):
                     line.partition("# ")[2].strip().replace("c2na", "c2n").split(",")
                 )
                 if kinds in (("c3a", "c2n", "n1"), ("n1", "c2n", "c3a")):
-                    if list(map(float, c[2:4])) != [150.0, 180.0]:
-                        raise ValueError(
-                            "Linear nitrile source bending parameters changed"
-                        )
+                    if list(map(float, c[2:4])) != [stiffness, 180.0]:
+                        raise ValueError("Selected nitrile bending parameters changed")
                     matched += 1
                 else:
                     line = f"angle_coeff {c[1]} 0 0"
@@ -91,7 +89,7 @@ def bending_check(field, out, lammps):
             ewald_accuracy=1e-10,
             coulomb_table=False,
         )
-        expected = 150 * math.radians(degrees) ** 2
+        expected = stiffness * math.radians(degrees) ** 2
         error = abs(float(energy[1]) - expected)
         if (
             not np.isfinite(forces).all()
@@ -113,13 +111,17 @@ def bending_check(field, out, lammps):
     return records
 
 
-def prepare_qm(out):
+def prepare_qm(out, *, molecules=None):
     out.mkdir()
     requests = []
-    for name, smiles in [
-        ("benzonitrile", "N#Cc1ccccc1"),
-        ("methoxybenzonitrile", "N#Cc1ccc(OC)cc1"),
-    ]:
+    for name, smiles in (
+        molecules
+        if molecules is not None
+        else [
+            ("benzonitrile", "N#Cc1ccccc1"),
+            ("methoxybenzonitrile", "N#Cc1ccc(OC)cc1"),
+        ]
+    ):
         base = monomer(smiles, 173)
         for degrees, azimuth in [
             (0, 0),

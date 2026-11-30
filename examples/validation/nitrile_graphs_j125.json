@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "qualification": "Specific complete graph assignments; same-scaffold architecture checks, not new chemistry or property validation",
+  "cases": [
+    {
+      "id": "nitrile_block",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ],
+          [
+            "B",
+            "*CC(c1ccc(C#N)cc1)*"
+          ]
+        ],
+        "degree_of_polymerization": 4,
+        "sequence": [
+          "A",
+          "A",
+          "B",
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "nitrile_branch",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 5,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*c1ccc(C#N)cc1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nitrile_finite_crosslink",
+      "role": "holdout",
+      "polymer": {
+        "repeat_units": [
+          [
+            "A",
+            "*CC*"
+          ]
+        ],
+        "degree_of_polymerization": 5,
+        "branches": [
+          {
+            "anchor_site": 4,
+            "psmiles": "*c1ccc(C#N)cc1"
+          }
+        ],
+        "crosslinks": [
+          {
+            "site1": 1,
+            "site2": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "nitrile_dp2",
+      "role": "holdout",
+      "psmiles": "*CC(c1ccc(C#N)cc1)*",
+      "dp": 2,
+      "end_groups": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "nitrile_dp6",
+      "role": "holdout",
+      "psmiles": "*CC(c1ccc(C#N)cc1)*",
+      "dp": 6,
+      "end_groups": [
+        null,
+        null
+      ]
+    },
+    {
+      "id": "para_methylbenzonitrile",
+      "role": "holdout",
+      "smiles": "N#Cc1ccc(C)cc1"
+    },
+    {
+      "id": "ortho_chlorobenzonitrile",
+      "role": "holdout",
+      "smiles": "N#Cc1ccccc1Cl"
+    },
+    {
+      "id": "dinitrile",
+      "role": "holdout",
+      "smiles": "N#Cc1ccc(C#N)cc1"
+    },
+    {
+      "id": "heteroaryl_nitrile",
+      "role": "boundary",
+      "smiles": "N#Cc1ccncc1"
+    },
+    {
+      "id": "N_phenyl_imide",
+      "role": "boundary",
+      "smiles": "O=C1N(c2ccccc2)C(=O)c2ccccc21"
+    },
+    {
+      "id": "fluoroether",
+      "role": "boundary",
+      "smiles": "COC(F)(F)F"
+    }
+  ]
+}
