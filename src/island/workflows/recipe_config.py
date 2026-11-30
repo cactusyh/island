@@ -28,8 +28,27 @@ class RecipeForceField:
     charge: str | None = None
     profile: str | None = None
     field_dir: str | None = None
+    backend: str | None = None
+    fragment_radius: int | None = None
 
     def __post_init__(self):
+        if self.backend not in (None, "fragments"):
+            raise ValueError("Recipe backend must be native (null) or fragments")
+        if self.backend == "fragments":
+            if self.name != "opls" or self.profile not in (
+                "opls-polymer-v6",
+                "opls-polymer-v7",
+                "opls-polymer-v8",
+            ):
+                raise ValueError(
+                    "Fragment recipes require an explicit OPLS v6-v8 profile"
+                )
+            if self.fragment_radius is not None and (
+                type(self.fragment_radius) is not int or self.fragment_radius < 11
+            ):
+                raise ValueError("Fragment radius must be an integer >= 11")
+        elif self.fragment_radius is not None:
+            raise ValueError("fragment_radius requires the fragments backend")
         if self.name not in (*FIELDS, *FAMILIES):
             raise ValueError(f"Unknown force field {self.name}")
         if self.name in FAMILIES:
@@ -109,6 +128,13 @@ class PolymerRecipe:
     schema: int = 1
 
     def __post_init__(self):
+        if (
+            self.forcefield.backend == "fragments"
+            and self.architecture == "crosslinked"
+        ):
+            raise ValueError(
+                "Fragment recipes currently support finite components; cure-library compilation remains native"
+            )
         if (
             self.equilibration
             and self.equilibration.steps_per_segment % self.md.sample_every

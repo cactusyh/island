@@ -155,8 +155,17 @@ def _assign(recipe, packed, out, field_dir):
             "charges": charges,
         }
     else:
+        backend_options = (
+            {
+                "backend": "opls-fragments",
+                "directory": out / "fragments",
+                "radius": ff.fragment_radius or 11,
+            }
+            if ff.backend == "fragments"
+            else {}
+        )
         assignment = assign_polymer_parameters(
-            system, ff.name, seed=recipe.seed, field_dir=field_dir
+            system, ff.name, seed=recipe.seed, field_dir=field_dir, **backend_options
         )
         data, params = assignment.data, assignment.parameters
         report = asdict(assignment)

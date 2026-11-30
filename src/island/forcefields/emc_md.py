@@ -91,8 +91,11 @@ def run_emc_md(
     unwrapped trajectory, log and binary restart. result.json marks success.
     """
     from island.forcefields.ligpargen_backend import LigParGenAssignment
+    from island.forcefields.opls_fragments import FragmentAssignment
 
-    if not isinstance(assignment, (EMCGraphAssignment, LigParGenAssignment)):
+    if not isinstance(
+        assignment, (EMCGraphAssignment, LigParGenAssignment, FragmentAssignment)
+    ):
         raise TypeError("Expected a validated native graph assignment")
     if any(type(n) is not int or n < 1 for n in (steps, sample_every)):
         raise ValueError("steps and sample_every must be positive integers")
