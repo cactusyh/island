@@ -90,8 +90,10 @@ def run_emc_md(
     The directory contains a replayable input, native coefficients, site map,
     unwrapped trajectory, log and binary restart. result.json marks success.
     """
-    if not isinstance(assignment, EMCGraphAssignment):
-        raise TypeError("Expected the result of assign_emc_graph")
+    from island.forcefields.ligpargen_backend import LigParGenAssignment
+
+    if not isinstance(assignment, (EMCGraphAssignment, LigParGenAssignment)):
+        raise TypeError("Expected a validated native graph assignment")
     if any(type(n) is not int or n < 1 for n in (steps, sample_every)):
         raise ValueError("steps and sample_every must be positive integers")
     if type(seed) is not int or not 1 <= seed <= 900_000_000:
@@ -123,6 +125,12 @@ def run_emc_md(
                 "site_groups": assignment.site_groups,
                 "added_hydrogen_ids": assignment.added_hydrogen_ids,
                 "coordinate_source": assignment.coordinate_source,
+            }
+            if isinstance(assignment, EMCGraphAssignment)
+            else {
+                k: v
+                for k, v in asdict(assignment).items()
+                if k not in ("data", "parameters")
             },
             indent=2,
         )

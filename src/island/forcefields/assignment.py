@@ -49,6 +49,7 @@ def assign_polymer_parameters(
     atom_order: str | None = None,
     emc_mode: str = "graph",
     cache_dir: str | Path | None = None,
+    backend: str | None = None,
     **backend_options,
 ) -> RadonPyAssignment | EMCAssignment | EMCGraphAssignment:
     """Assign a finite capped chain or a complete graph with the same semantics.
@@ -59,6 +60,36 @@ def assign_polymer_parameters(
     cache_dir opts into successful EMC graph result reuse, bound to the actual
     input coordinates, site IDs, parameter files, executable and adapter code.
     """
+    if backend not in (None, "ligpargen"):
+        raise ValueError("Unknown explicit assignment backend")
+    if backend == "ligpargen":
+        if (
+            forcefield != "opls"
+            or emc_mode != "graph"
+            or any(v is not None for v in (emc_root, cache_dir, atom_order))
+            or "field_dir" in backend_options
+        ):
+            raise ValueError(
+                "LigParGen requires standalone OPLS graph assignment without EMC fields/cache"
+            )
+        from island.forcefields.ligpargen_backend import assign_ligpargen
+
+        if isinstance(psmiles, str):
+            from island.builders import build_linear_polymer
+
+            psmiles = build_linear_polymer(
+                psmiles,
+                dp=dp,
+                generate_3d=False,
+                random_seed=seed,
+                head_end_group=head_end_group,
+                tail_end_group=tail_end_group,
+            )
+        elif any(v is not None for v in (dp, head_end_group, tail_end_group)):
+            raise ValueError("An already-built graph fixes connectivity and end groups")
+        return assign_ligpargen(
+            psmiles, seed=seed, charge_method=charge, **backend_options
+        )
     if emc_mode not in ("graph", "repeat"):
         raise ValueError("emc_mode must be graph or repeat")
     if forcefield in FIELDS:
