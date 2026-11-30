@@ -1,0 +1,109 @@
+..F.......                                                                                                                                        [100%]
+======================================================================= FAILURES ========================================================================
+_________________________________________ test_native_full_graph_parameter_parity[CCCCCCCCCCCCCCOc1ccc(Br)cc1] __________________________________________
+
+field = PosixPath('/tmp/pytest-of-root/pytest-162/j1190/field'), tmp_path = PosixPath('/tmp/pytest-of-root/pytest-162/test_native_full_graph_paramet1')
+smiles = 'CCCCCCCCCCCCCCOc1ccc(Br)cc1'
+
+    @pytest.mark.parametrize(
+        "smiles",
+        [
+            "C" * 28,
+            "C" * 14 + "c1ccc(Br)cc1",
+            "C" * 14 + "c1ccc(F)cc1",
+            "C" * 12 + "C(CCCCCCCCCCCC)CCCCCCCCCCCC",
+            "C1" + "C" * 25 + "1",
+        ],
+    )
+    def test_native_full_graph_parameter_parity(field, tmp_path, smiles):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+>       whole = assign_polymer_parameters(mol, "opls", field_dir=field)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase_4j119.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/forcefields/assignment.py:163: in assign_polymer_parameters
+    return assign_emc_graph(
+src/island/forcefields/emc_graph.py:291: in assign_emc_graph
+    data, params, psf = _build_script(
+src/island/forcefields/emc.py:206: in _build_script
+    log = _run(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = [PosixPath('/tmp/island-emc-install/pyemc/emc/bin/emc_linux_x86_64'), 'build.emc'], work = PosixPath('/tmp/island-emc-fpgmk0ft')
+env = {'NPP_VERSION': '12.3.3.65', 'SHELL': '/bin/bash', 'INDEX_URL': 'https://mirrors.aliyun.com/pypi/simple/', 'NB_PUBLIC_KEYS': '', ...}
+timeout = None
+
+    def _run(command, work, env, *, timeout=None):
+        import signal
+    
+        process = subprocess.Popen(
+            command,
+            cwd=work,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            start_new_session=os.name == "posix",
+        )
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+            output, _ = process.communicate()
+            raise ForceFieldError(
+                f"EMC backend timed out after {timeout} seconds: {Path(command[0]).name}\n"
+                + output[-3500:]
+            ) from None
+        if process.returncode:
+>           raise ForceFieldError(
+                f"EMC {Path(command[0]).name} exited {process.returncode}:\n"
+                + output[-3500:]
+            )
+E           island.exceptions.ForceFieldError: EMC emc_linux_x86_64 exited 255:
+E           (* EMC: Enhanced Monte Carlo simulations *)
+E           
+E           version 9.4.4, build Oct  7 2026 14:22:56, date Mon Nov 30 05:36:26 2026
+E           
+E           valid until Jun 30, 2027
+E           
+E           Info: script v1.0 started at Mon Nov 30 05:36:26 2026
+E           Info: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->
+E                   "chain", field -> "opls/2024/opls-aa", location1 ->
+E                   "/tmp/pytest-of-root/pytest-162/j1190/field/", nav -> 0.6022141179, 
+E                   temperature -> 300, radius -> 5, nrelax -> 100, weight_nonbond ->
+E                   0.0001, weight_bond -> 0.0001, weight_focus -> 1, cutoff -> 9.5, 
+E                   charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, lprevious -> 0, 
+E                   lphase -> 0, f_g0 -> 1, chem_g0 ->
+E                   "[H]C(C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H])(C(C([H])([H])C(C(C([H])(C([H])([H])Oc1c([H])c([H])c(Br)c([H])c1[H])[H])([H])[H])([H])[H])([H])[H])[H]"}
+E           Info: output = 
+E                 {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->
+E                   false, info -> true, strict -> true, warning -> true, message -> true,
+E                   debug -> false, exit -> true, ignore -> false}
+E           Info: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->
+E                   {"/tmp/pytest-of-root/pytest-162/j1190/field/opls/2024/opls-aa.prm", 
+E                     "/tmp/pytest-of-root/pytest-162/j1190/field/opls/2024/opls-aa.top"},
+E                     compress -> false, error -> true, debug -> false, check -> {
+E                     atomistic -> true, charge -> true}}
+E           Info: importing '/tmp/pytest-of-root/pytest-162/j1190/field/opls/2024/opls-aa.prm'
+E           Info: groups = {ngroups -> 1, group -> 
+E                   {id -> g0, chemistry ->
+E                     "[H]C(C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H])(C(C([H])([H])C(C(C([H])(C([H])([H])Oc1c([H])c([H])c(Br)c([H])c1[H])[H])([H])[H])([H])[H])([H])[H])[H]",
+E                     depth -> 8, charges -> field, charge -> 0, terminator -> false}, 
+E                   ndeletes -> 0, npolymers -> 0}
+E           Info: field = {mode -> apply, style -> none, error -> true, debug -> false, 
+E                   check -> {atomistic -> true, charge -> false}}
+E           Info: applying '/tmp/pytest-of-root/pytest-162/j1190/field/opls/2024/opls-aa.prm'
+E           Warning: no rule found for {group, site} = {g0, 42}.
+E           Error: core/fields.c:436 FieldsApply:
+E                  Missing rules.
+E                  Program aborted.
+
+src/island/forcefields/emc.py:124: ForceFieldError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j119.py::test_native_full_graph_parameter_parity[CCCCCCCCCCCCCCOc1ccc(Br)cc1] - island.exceptions.ForceFieldError: EMC emc_li...
+1 failed, 9 passed in 93.70s (0:01:33)
