@@ -55,8 +55,12 @@ def compare(base, rows, hashes):
             "attempted": sum(k[0] == panel for k in rows),
             "strict": passed,
             "changes": sorted(changed, key=lambda r: r["id"]),
-            "observed_types_by_number_of_assigned_graphs": dict(types.most_common()),
-            "missing_tuples_by_number_of_failed_graphs": dict(incomplete.most_common()),
+            "observed_types_by_number_of_assigned_graphs": dict(
+                sorted(types.items(), key=lambda item: (-item[1], item[0]))
+            ),
+            "missing_tuples_by_number_of_failed_graphs": dict(
+                sorted(incomplete.items(), key=lambda item: (-item[1], item[0]))
+            ),
         }
     return summary
 
