@@ -28,7 +28,11 @@ PANEL = Path(__file__).resolve().parents[1] / "docs/evidence/phase_4j138/panel.j
 
 def molecule(case):
     if "dp" not in case:
-        return monomer(case["input"], 2026)
+        mol = monomer(case["input"], 2026)
+        # RDKit embeds disconnected fragments independently at the origin.
+        # Separate their bounding boxes before evaluating ion-pair forces.
+        separate_fragments(mol)
+        return mol
     head, tail = case["end_groups"]
     system = build_linear_polymer(
         case["input"],
@@ -39,6 +43,20 @@ def molecule(case):
         add_hydrogens=True,
     )
     return to_rdkit(system).mol
+
+
+def separate_fragments(mol, gap=6.0):
+    fragments = Chem.GetMolFrags(mol)
+    if len(fragments) < 2:
+        return
+    xyz = mol.GetConformer().GetPositions()
+    edge = float(xyz[list(fragments[0]), 0].max())
+    for fragment in fragments[1:]:
+        indices = list(fragment)
+        xyz[indices, 0] += edge + gap - xyz[indices, 0].min()
+        edge = float(xyz[indices, 0].max())
+    for i, pos in enumerate(xyz):
+        mol.GetConformer().SetAtomPosition(i, pos)
 
 
 def probe(case, field, directory, work, lammps, hashes):
@@ -105,7 +123,7 @@ def probe(case, field, directory, work, lammps, hashes):
             lammps,
         )
         row["md"] = "passed"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 -- retain every attempted case
         row["diagnostic"] = assignment_failure(exc)
         if log.getvalue():
             row["backend_log"] = log.getvalue()[-1500:]

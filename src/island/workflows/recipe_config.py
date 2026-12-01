@@ -61,6 +61,7 @@ class RecipeForceField:
                 "PCFF/OPLS use charges from their selected parameter library"
             )
         expected = {
+            "opls-methylphosphonate-v1": "opls/2024/opls-aa",
             "pcff-benzyl-ester-research-v1": "pcff",
             "opls-aryl-formamide-research-v1": "opls/2024/opls-aa",
             "pcff-carboxamide-v1": "pcff",
