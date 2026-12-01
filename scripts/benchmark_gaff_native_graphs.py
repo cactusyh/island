@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 
-from scripts.benchmark_final_graphs import cases
+from scripts.benchmark_final_graphs import cases, challenges
 
 
 def execute(job):
@@ -20,7 +20,7 @@ def execute(job):
     from radonpy.ff.gaff2 import GAFF2
     from rdkit import Chem
 
-    from island.forcefields.assignment_core import PolymerSpec, normalize
+    from island.forcefields.chemical_gaps import input_graph
     from island.forcefields.assignment_core.topology import molecule
     from island.forcefields.radonpy import assign_radonpy
 
@@ -32,7 +32,9 @@ def execute(job):
         "parameter_match": False,
     }
     try:
-        mol = molecule(normalize(PolymerSpec((("A", job["psmiles"]),), 4)))
+        spec = {"dp": 4, "end_groups": [None, None], **job}
+        graph = input_graph(spec)
+        mol = Chem.AddHs(graph) if isinstance(graph, Chem.Mol) else molecule(graph)
         Chem.SanitizeMol(mol)
         row["graph_valid"] = True
     except Exception as exc:  # noqa: BLE001
@@ -72,13 +74,15 @@ def main():
         "--panel", type=Path, default=Path("docs/evidence/reference_assignment.csv.gz")
     )
     p.add_argument("--workers", type=int, default=2)
+    p.add_argument(
+        "--challenges",
+        action="store_true",
+        help="Include 34 capped and ionic challenge graphs",
+    )
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
-    jobs = [
-        {"id": c["id"], "psmiles": c["psmiles"], "family": f}
-        for c in cases(a.panel)
-        for f in ("gaff", "gaff2")
-    ]
+    inputs = cases(a.panel) + (challenges() if a.challenges else [])
+    jobs = [{**c, "family": f} for c in inputs for f in ("gaff", "gaff2")]
     rows = []
     with (
         ProcessPoolExecutor(a.workers) as pool,
@@ -88,31 +92,43 @@ def main():
             rows.append(row)
             handle.write(json.dumps(row) + "\n")
             handle.flush()
+    import platform
+    import radonpy
+    from rdkit import rdBase
+
     summary = {
+        "environment": {
+            "python": platform.python_version(),
+            "rdkit": rdBase.rdkitVersion,
+            "radonpy": radonpy.__version__,
+        },
         "panel_sha256": sha256(a.panel.read_bytes()).hexdigest(),
         "dp": 4,
         "charge": "gasteiger",
         "groups": {},
     }
-    for f in ("gaff", "gaff2"):
-        selected = [r for r in rows if r["family"] == f]
-        summary["groups"][f] = {
-            "attempted": len(selected),
-            **{
-                k: sum(r[k] for r in selected)
-                for k in (
-                    "graph_valid",
-                    "island_assigned",
-                    "native_assigned",
-                    "parameter_match",
-                )
-            },
-            "status_mismatches": [
-                r["id"]
-                for r in selected
-                if r["native_assigned"] != r["island_assigned"]
-            ],
-        }
+    for panel in sorted({r["panel"] for r in rows}):
+        for family in ("gaff", "gaff2"):
+            selected = [
+                r for r in rows if r["family"] == family and r["panel"] == panel
+            ]
+            summary["groups"][f"{panel}:{family}" if a.challenges else family] = {
+                "attempted": len(selected),
+                **{
+                    k: sum(r[k] for r in selected)
+                    for k in (
+                        "graph_valid",
+                        "island_assigned",
+                        "native_assigned",
+                        "parameter_match",
+                    )
+                },
+                "status_mismatches": [
+                    r["id"]
+                    for r in selected
+                    if r["native_assigned"] != r["island_assigned"]
+                ],
+            }
     (a.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))
 
