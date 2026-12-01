@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "components": [
+    {"name": "methyl_methylphosphonate", "role": "inert", "count": 24, "smiles": "COP(=O)([O-])C"},
+    {"name": "sodium", "role": "inert", "count": 24, "smiles": "[Na+]"}
+  ],
+  "forcefield": {"name": "opls", "profile": "opls-methylphosphonate-v1"},
+  "density_g_cm3": 0.5,
+  "seed": 173,
+  "md": {
+    "temperature_k": 300,
+    "pressure_atm": 1,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 5,
+    "segment_steps": 100
+  }
+}
