@@ -53,9 +53,12 @@ def test_scoped_native_bonds_and_parent_charges(installed, smiles, pair, expecte
 def test_distinct_starting_conformers_do_not_pool_energy_zeros():
     from scripts.compare_j117_qm import scan_identity
 
-    request = dict(
-        name="scan", smiles="CCCC", torsion=[0, 1, 2, 3], method="b3lyp-d3bj/def2-svp"
-    )
+    request = {
+        "name": "scan",
+        "smiles": "CCCC",
+        "torsion": [0, 1, 2, 3],
+        "method": "b3lyp-d3bj/def2-svp",
+    }
     assert scan_identity(request) == scan_identity(dict(request, initial_seed=2026))
     assert scan_identity(request) != scan_identity(dict(request, initial_seed=173))
     assert scan_identity(request) != scan_identity(
