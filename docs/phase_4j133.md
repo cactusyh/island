@@ -20,6 +20,7 @@
 
 从仓库根目录复核。需配置 EMC、LAMMPS、支持 pbc 的 Packmol 和含 Psi4 的 Python 环境，且 dftd3 在 PATH。
 
+    python -m island.workflows.recipe examples/validation/pi200_bromo_ether_j133.json work/pi200 --lammps "$ISLAND_ASSIGNMENT_LAMMPS" --packmol "$ISLAND_PACKMOL"
     python -m island.forcefields.emc_profiles opls-para-bromo-aryl-ether-v1 work/field
     python scripts/replay_j129_bridge.py work/field work/panel --workers 6
     python scripts/validate_j133_bromides.py work/field work/native

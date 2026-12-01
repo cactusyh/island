@@ -1,0 +1,25 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "dp4",
+      "count": 2,
+      "architecture": "homopolymer",
+      "polymer": {
+        "repeat_units": {"A": "*C(C*)c1c(ccc(c1)Br)OC"},
+        "dp": 4,
+        "end_groups": [null, null]
+      }
+    }
+  ],
+  "forcefield": {"name": "opls", "profile": "opls-para-bromo-aryl-ether-v1"},
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}
