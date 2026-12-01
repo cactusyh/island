@@ -20,8 +20,8 @@ def execute(job):
     from radonpy.ff.gaff2 import GAFF2
     from rdkit import Chem
 
-    from island.forcefields.chemical_gaps import input_graph
     from island.forcefields.assignment_core.topology import molecule
+    from island.forcefields.chemical_gaps import input_graph
     from island.forcefields.radonpy import assign_radonpy
 
     row = {
@@ -93,6 +93,7 @@ def main():
             handle.write(json.dumps(row) + "\n")
             handle.flush()
     import platform
+
     import radonpy
     from rdkit import rdBase
 

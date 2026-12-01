@@ -17,6 +17,7 @@ def read(path):
 
 def summarize(emc, gaff):
     groups = {}
+    inputs = {}
     missing = defaultdict(set)
     for path, field_key, passed_key in (
         (emc, "field", "strict"),
@@ -29,13 +30,29 @@ def summarize(emc, gaff):
             if key in seen:
                 raise ValueError(f"Duplicate benchmark result {key}")
             seen.add(key)
+            spec = {k: row[k] for k in ("smiles", "psmiles", "polymer") if k in row}
+            if len(spec) != 1:
+                raise ValueError("Exactly one chemical input per result required")
+            if "psmiles" in spec:
+                spec.update(
+                    dp=row.get("dp", 4), end_groups=row.get("end_groups", [None, None])
+                )
+            identity = row["panel"], row["id"]
+            if inputs.setdefault(identity, spec) != spec:
+                raise ValueError(f"Chemical inputs differ between fields: {identity}")
             name = f"{row['panel']}:{row[field_key]}"
             group = groups.setdefault(
-                name, {"attempted": 0, "assigned": 0, "native_matches": 0}
+                name,
+                {
+                    "attempted": 0,
+                    "assigned": 0,
+                    "native_matches": 0 if field_key == "family" else None,
+                },
             )
             group["attempted"] += 1
             group["assigned"] += bool(row[passed_key])
-            group["native_matches"] += bool(row.get("parameter_match"))
+            if group["native_matches"] is not None:
+                group["native_matches"] += bool(row.get("parameter_match"))
             failure = row.get("failure", {})
             for term in reported_terms(failure.get("diagnostic", "")):
                 types = tuple(term["types"])
@@ -58,7 +75,13 @@ def summarize(emc, gaff):
             str(p): sha256(p.read_bytes()).hexdigest() for p in (emc, gaff)
         },
         "missing_terms": [
-            dict(field=f, kind=k, types=list(t), cases=sorted(c), count=len(c))
+            {
+                "field": f,
+                "kind": k,
+                "types": list(t),
+                "cases": sorted(c),
+                "count": len(c),
+            }
             for (f, k, t), c in sorted(
                 missing.items(), key=lambda pair: (-len(pair[1]), pair[0])
             )
