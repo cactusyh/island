@@ -72,7 +72,18 @@ def worker(request, out):
             "QM reference campaign requires a neutral closed-shell molecule"
         )
     mol = Chem.AddHs(parsed)
-    if calculation == "prepared_single_point":
+    initial_geometry = request.get("initial_geometry")
+    if initial_geometry is not None and (
+        calculation != "constrained_optimization"
+        or "initial_seed" in request
+        or "reference_geometry" in request
+    ):
+        raise ValueError(
+            "An explicit optimization start is exclusive with rigid references and random seeds"
+        )
+    if initial_geometry is not None:
+        mol = load_prepared_geometry(mol, initial_geometry)
+    elif calculation == "prepared_single_point":
         mol = load_prepared_geometry(mol, request["reference_geometry"])
     else:
         if "reference_geometry" in request:
