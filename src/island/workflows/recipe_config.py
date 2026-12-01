@@ -63,6 +63,7 @@ class RecipeForceField:
         expected = {
             "pcff-carboxamide-v1": "pcff",
             "pcff-polymer-v2": "pcff",
+            "pcff-silyl-ether-v1": "pcff",
             "opls-epoxy-amine-v1": "opls/2024/opls-aa",
             "opls-polymer-v1": "opls/2024/opls-aa",
             "opls-polymer-v2": "opls/2024/opls-aa",

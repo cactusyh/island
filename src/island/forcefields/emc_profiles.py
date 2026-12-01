@@ -340,6 +340,21 @@ def install(profile, directory, *, emc_root=None):
                 "opls/2024/opls-aa.prm": parameters,
             },
         )
+    elif profile == "pcff-silyl-ether-v1":
+        from . import pcff_silyl_ether
+
+        field, pins, edits = (
+            "pcff",
+            PCFF,
+            {
+                "cff/pcff/pcff_templates.dat": lambda text: pcff_silyl_ether.typing(
+                    polymer_pcff_v2(text)
+                ),
+                "cff/pcff/pcff.frc": lambda text: pcff_silyl_ether.parameters(
+                    text, pcff_silyl_ether.O_INCREMENT
+                ),
+            },
+        )
     elif profile == "pcff-polymer-v2":
         field, pins, edits = (
             "pcff",
@@ -434,6 +449,17 @@ def install(profile, directory, *, emc_root=None):
             path.write_bytes(raw)
             result[name] = sha256(raw).hexdigest()
         manifest = {"profile": profile, "base": hashes, "installed": result}
+        if profile == "pcff-silyl-ether-v1":
+            manifest.update(
+                parent_profile="pcff-polymer-v2",
+                numerical_parameters_changed=True,
+                model_status="research",
+                oxygen_increment_e=pcff_silyl_ether.O_INCREMENT,
+                reference="J139 HF/6-31G* ESP; osk/sio directed increment",
+                limitations=[
+                    "Class-II equivalences inherited from native ether oxygen; bulk validation chemistry-specific"
+                ],
+            )
         if extra_source is not None:
             manifest.update(
                 numerical_parameters_changed=True,
