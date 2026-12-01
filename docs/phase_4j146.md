@@ -18,3 +18,5 @@ Schema 2 的 PCFF 硅氢加成现在接受不同链长的乙烯基硅氧烷，�
 统计新增 `connected_components`、`maximum_component_winding_rank` 和 `nonpercolating_mass_fraction`，分别记录各连通组的闭合平移、贯通维数及质量比例。保留旧 `winding_rank` 兼容历史输出；多个独立连通组的方向秩不能解释成单个网络的贯通维数。非贯通质量分数是当前周期盒的图量，不是实验溶胶含量或热力学凝胶点。
 
 证据目录 `evidence/phase_4j146/` 包含配方、成键事件、粒子/参数映射、原生数据、分组拓扑、恢复检查及参数对照。公开入口可用 `island.workflows.recipe.run_recipe` 运行示例；`scripts/check_j141_network.py` 重放实际事件检查原子守恒、反应数、电荷和连通分量；`island.epoxy.validation.validate_library` 会对自定义库的全部 witness 做原生数值对照。
+
+补充恢复检查：新 `emc-stencils` 库与 GAFF 库一样强制校验事件记录 receipt，缺失即拒绝，不能降级走历史库的兼容分支。实际四阶段结果可正常恢复；删除第一阶段 receipt 被拒绝。另增加了事件内容篡改的测试。额外工作流套件初测 50 项通过、1 项因历史诊断不含 `epoxide` 而失败；已恢复反应类型专用诊断，该用例重测通过。新的 J146 四项测试也全部通过。`intramolecular_reactions` 沿用同一原始前体内成键的定义；同一已连通簇内的环闭合应查看事件的 `same_component`，不能混淆这两个口径。
