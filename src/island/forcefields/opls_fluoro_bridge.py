@@ -2,6 +2,7 @@
 
 from itertools import combinations
 
+PARENT = "opls-imide-research-v1"
 PROFILE = "opls-fluoro-bridge-v1"
 V3 = -0.31621
 KIND = "f1bridge"
