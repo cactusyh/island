@@ -250,6 +250,9 @@ def assign_emc_graph(
         cached = read_cache(cache_dir, cache_request)
         if cached is not None:
             return cached
+    from ._imide_planarity import add_impropers, requires_imide_graph
+
+    imide_profile = requires_imide_graph(field, directory)
     ua = field.endswith("-ua")
     elements = _field_elements(directory, field)
     selected = traversals if serialization == "retry" else (serialization,)
@@ -268,7 +271,13 @@ def assign_emc_graph(
         attempt_started = monotonic()
         try:
             for kekule in (False, True):
-                groups, orders = emc_groups(source.mol, ua, kekule, traversal=traversal)
+                groups, orders = emc_groups(
+                    source.mol,
+                    ua,
+                    kekule,
+                    traversal=traversal,
+                    imide_resonance=imide_profile,
+                )
                 definitions = "\n".join(
                     f"{name} {smiles}" for name, smiles in groups.items()
                 )
@@ -389,6 +398,8 @@ def assign_emc_graph(
             "\n".join(" ".join(row) for row in rows.values()) + "\n\n",
             1,
         )
+    if imide_profile:
+        data, params = add_impropers(source.mol, rows, mapped, data, params)
     for axis, (lo, hi) in zip("xyz", source.bounds, strict=True):
         data, count = re.subn(
             rf"(?m)^[^\n]*\s{axis}lo {axis}hi$",

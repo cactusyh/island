@@ -284,6 +284,13 @@ def assign_emc(
     if ua and isotopic:
         raise ValueError("Isotope resolution requires an all-atom EMC field")
     root, binary, field_dir, sources = _field_sources(field, emc_root, field_dir)
+    from ._imide_planarity import requires_imide_graph
+
+    if requires_imide_graph(field, field_dir):
+        raise ForceFieldError(
+            "The imide profile requires complete final-graph assignment"
+        )
+
     explicit = Chem.AddHs(mol)
     expected_atoms = (dp * (explicit.GetNumAtoms() - 2) + 2) * nchains
     cycle_rank = mol.GetNumBonds() - mol.GetNumAtoms() + 1

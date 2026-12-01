@@ -201,7 +201,7 @@ def graph_input(graph, seed):
     )
 
 
-def emc_groups(mol, ua, kekule, *, traversal="input"):
+def emc_groups(mol, ua, kekule, *, traversal="input", imide_resonance=False):
     """Retain the writer's actual SMILES traversal, including every H in all-atom mode."""
     indices = []
     parts = Chem.GetMolFrags(mol, asMols=True, fragsMolAtomMapping=indices)
@@ -223,6 +223,10 @@ def emc_groups(mol, ua, kekule, *, traversal="input"):
                     "United-atom isotope mass assignment requires an all-atom field"
                 )
             atom.SetIsotope(0)
+        if imide_resonance:
+            from ._imide_planarity import localize_fused_imides
+
+            localize_fused_imides(part)
         if ua:
             part = Chem.RemoveHs(part)
         # EMC cannot read slash bonds. Geometry and declared stereo are checked

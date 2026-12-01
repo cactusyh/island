@@ -76,6 +76,7 @@ class RecipeForceField:
             "opls-polymer-v10": "opls/2024/opls-aa",
             "opls-junction-research-v1": "opls/2024/opls-aa",
             "opls-junction-research-v2": "opls/2024/opls-aa",
+            "opls-imide-research-v1": "opls/2024/opls-aa",
             "opls-nitrile-fit-v1": "opls/2024/opls-aa",
         }
         if self.profile and (

@@ -87,6 +87,8 @@ def source_binding(root, binary, directory):
             "emc_graph.py",
             "_emc_graph_input.py",
             "_emc_isotopes.py",
+            "_imide_planarity.py",
+            "opls_imide.py",
         )
     ]
     return {
