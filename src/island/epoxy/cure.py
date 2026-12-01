@@ -106,7 +106,9 @@ class CureConfig:
                 )
         if not self.template.substrates(Chem.MolFromSmiles(self.epoxy_smiles)):
             site = "vinyl" if self.template == SILANE else "epoxide"
-            raise ValueError(f"Substrate has no supported terminal {site} reaction site")
+            raise ValueError(
+                f"Substrate has no supported terminal {site} reaction site"
+            )
         hardener = Chem.AddHs(Chem.MolFromSmiles(self.hardener_smiles))
         if not sum(map(len, self.template.donors(hardener).values())):
             raise ValueError("Hardener has no supported donor hydrogen")
@@ -238,6 +240,17 @@ def run_cure(
         return _run(out, Path(library), config, lammps, packmol, stop_after)
 
 
+def _read_record(directory, backend):
+    raw = (directory / "record.json").read_bytes()
+    receipt = directory / "record.sha256"
+    strict = backend in ("radonpy-graph", "emc-stencils")
+    if (receipt.exists() or strict) and (
+        not receipt.exists() or receipt.read_text().strip() != sha256(raw).hexdigest()
+    ):
+        raise ValueError("Corrupt cure event record")
+    return raw
+
+
 def _run(out, library, cfg, lammps, packmol, stop_after):
     lammps = shutil.which(lammps)
     if not lammps:
@@ -315,13 +328,7 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
     for i, d in enumerate(stages):
         if d.name != f"stage-{i:04d}":
             raise ValueError("Missing cure stage")
-        record_bytes = (d / "record.json").read_bytes()
-        receipt = d / "record.sha256"
-        if (receipt.exists() or lib.get("backend") == "radonpy-graph") and (
-            not receipt.exists()
-            or receipt.read_text().strip() != sha256(record_bytes).hexdigest()
-        ):
-            raise ValueError("Corrupt cure event record")
+        record_bytes = _read_record(d, lib.get("backend"))
         rec = json.loads(record_bytes)
         if sha256((d / "state.npz").read_bytes()).hexdigest() != rec["state_sha256"]:
             raise ValueError("Corrupt cure checkpoint")
