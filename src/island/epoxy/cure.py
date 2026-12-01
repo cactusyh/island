@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from rdkit import Chem
 
-from .chemistry import AMINE, DGEBA, THIOL, SILANE, monomer, react
+from .chemistry import AMINE, DGEBA, SILANE, THIOL, monomer, react
 from .dynamics import pack, segment
 from .network import bond_images, image, select, statistics
 
@@ -57,20 +57,29 @@ class CureConfig:
         if self.components is not None:
             from .precursors import graphs
 
-            if self.reaction_template not in ("epoxy_amine", "epoxy_thiol"):
+            if self.reaction_template not in (
+                "epoxy_amine",
+                "epoxy_thiol",
+                SILANE.name,
+            ):
                 raise ValueError("Component reactions require an explicit template")
-            template = THIOL if self.reaction_template == "epoxy_thiol" else AMINE
-            if self.silane:
-                raise ValueError("Custom reactive components require an epoxy template")
+            template = {
+                "epoxy_amine": AMINE,
+                "epoxy_thiol": THIOL,
+                SILANE.name: SILANE,
+            }[self.reaction_template]
+            substrate_role = "vinyl" if template == SILANE else "epoxy"
+            donor_role = "silane" if template == SILANE else "hardener"
             graphs(self.components, template)
             object.__setattr__(
                 self,
                 "dgeba",
-                sum(r["role"] in ("epoxy", "reactive") for r in self.components),
+                sum(r["role"] in (substrate_role, "reactive") for r in self.components),
             )
-            count = sum(r["role"] in ("hardener", "reactive") for r in self.components)
+            count = sum(r["role"] in (donor_role, "reactive") for r in self.components)
             object.__setattr__(self, "pacm", count if template == AMINE else 0)
             object.__setattr__(self, "petmp", count if template == THIOL else 0)
+            object.__setattr__(self, "silane", count if template == SILANE else 0)
         selected = (
             SILANE.name
             if self.silane
@@ -236,12 +245,18 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
     lib = json.loads(raw)
     if lib.get("chemistry", "pacm") != cfg.template.name:
         raise ValueError("Parameter library chemistry disagrees with hardener")
+    if lib.get("components") != cfg.components:
+        raise ValueError("Reaction components differ from the network library")
     if lib.get("backend") != "radonpy-graph" and (
-        cfg.components is not None
-        or cfg.epoxy_smiles != cfg.template.substrate
+        cfg.epoxy_smiles != cfg.template.substrate
         or cfg.hardener_smiles != cfg.template.hardener
     ):
         raise ValueError("Custom monomers require the full-graph GAFF backend")
+    if cfg.components is not None and lib.get("backend") not in (
+        "radonpy-graph",
+        "emc-stencils",
+    ):
+        raise ValueError("Custom precursor library lacks a bound backend")
     if lib.get("backend") == "radonpy-graph":
         from .gaff import sources
 
@@ -432,7 +447,9 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
             if reacted != initial_epoxides - stat[cfg.template.remaining_key]:
                 raise ValueError("Reaction and functional group counts disagree")
             if cfg.components is not None:
-                stat["reacted_epoxides"] = reacted
+                stat[
+                    "reacted_vinyls" if cfg.template == SILANE else "reacted_epoxides"
+                ] = reacted
                 stat["intramolecular_reactions"] = reacted - stat["crosslinks"]
             rec = dict(
                 phase=phase,

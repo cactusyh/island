@@ -60,7 +60,12 @@ def validate_library(directory, out, lammps, seed=2026):
     lib = json.loads((directory / "library.json").read_text())
     template = TEMPLATES[lib.get("chemistry", "pacm")]
     report = []
-    for name, m in reference_models(seed, template):
+    models = reference_models(seed, template)
+    if lib.get("components") is not None:
+        from .siloxane_library import witnesses
+
+        models += witnesses(lib["components"])
+    for name, m in models:
         native = json.loads((directory / (name + ".json")).read_text())
         data = native["data"]
         rawrows = sorted(rows(data, "Atoms"), key=lambda r: int(r[0]))

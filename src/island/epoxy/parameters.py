@@ -67,7 +67,13 @@ def neighborhoods(mol):
 
 
 def compile_library(
-    directory, *, field="pcff", field_dir=None, seed=2026, chemistry="pacm"
+    directory,
+    *,
+    field="pcff",
+    field_dir=None,
+    seed=2026,
+    chemistry="pacm",
+    components=None,
 ):
     """Build a versioned, portable library; fail on any missing native parameter."""
     if field not in ("pcff", "opls/2024/opls-aa"):
@@ -95,8 +101,15 @@ def compile_library(
             or _field_sources(field, None, field_dir)[3] != FIELD_HASHES
         ):
             raise ValueError(f"OPLS PETMP requires the {PROFILE} parameter files")
+    extra = []
+    if components is not None:
+        if chemistry != "hydrosilylation":
+            raise ValueError("Custom EMC witnesses currently require hydrosilylation")
+        from .siloxane_library import witnesses
+
+        extra = witnesses(components)
     out.mkdir(parents=True, exist_ok=False)
-    samples = reference_models(seed, template)
+    samples = reference_models(seed, template) + extra
     coeffs = {k: {} for k in KINDS}
     pair = {}
     library = {}
@@ -185,6 +198,17 @@ def compile_library(
         "field_sha256": native.field_sha256,
         "emc_version": native.emc_version,
     }
+    if components is not None:
+        contents.update(
+            backend="emc-stencils",
+            components=components,
+            witness_graphs=[Chem.MolToSmiles(m) for _, m in extra],
+            witness_scope="precursors and single additions; each actual reaction graph is rechecked",
+        )
+        # Replay each exact witness through the transported library, including
+        # native labels, coefficient resolution and graph/charge accounting.
+        for _, mol in extra:
+            assign_network(mol, contents)
     if chemistry != "pacm":
         contents["chemistry"] = chemistry
     (out / "library.json").write_text(json.dumps(contents))

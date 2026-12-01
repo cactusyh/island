@@ -202,6 +202,7 @@ def _cure_input(root, recipe, field_dir, lammps, packmol):
                     field=FIELDS[recipe.forcefield.name],
                     field_dir=field_dir,
                     chemistry=cfg.template.name,
+                    components=cfg.components,
                 )
     library = root / "reaction-library/compiled/library.json"
     library_manifest = json.loads(library.read_text())

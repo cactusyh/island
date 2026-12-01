@@ -127,7 +127,10 @@ def statistics(
     adj = [[n.GetIdx() for n in a.GetNeighbors()] for a in mol.GetAtoms()]
     wraps = []
     components = Chem.GetMolFrags(mol)
+    component_rows = []
+    total_mass = sum(a.GetMass() for a in mol.GetAtoms())
     for group in components:
+        group_wraps = []
         offsets = {group[0]: np.zeros(3, dtype=int)}
         stack = [group[0]]
         while stack:
@@ -139,6 +142,19 @@ def statistics(
                     stack.append(j)
                 elif i < j and np.any(delta := proposed - offsets[j]):
                     wraps.append(delta.tolist())
+                    group_wraps.append(delta.tolist())
+        mass = sum(mol.GetAtomWithIdx(i).GetMass() for i in group)
+        component_rows.append(
+            {
+                "first_site_id": min(group) + 1,
+                "atoms": len(group),
+                "mass_fraction": mass / total_mass,
+                "closure_vectors": group_wraps,
+                "winding_rank": int(np.linalg.matrix_rank(group_wraps))
+                if group_wraps
+                else 0,
+            }
+        )
     # Count network strands between branch/end sites on the heavy skeleton.
     heavy = {
         a.GetIdx(): [
@@ -213,6 +229,13 @@ def statistics(
         "dangling_monomers": sum(d == 1 for d in deg.values()),
         "strand_lengths_monomer_bonds": sorted(lengths),
         "heavy_terminal_sites": sum(len(v) == 1 for v in heavy.values()),
+        "connected_components": component_rows,
+        "maximum_component_winding_rank": max(
+            r["winding_rank"] for r in component_rows
+        ),
+        "nonpercolating_mass_fraction": sum(
+            r["mass_fraction"] for r in component_rows if not r["winding_rank"]
+        ),
         "closure_vectors": wraps,
         "winding_rank": int(np.linalg.matrix_rank(wraps)) if wraps else 0,
         "volume_A3": float(np.prod(box)),

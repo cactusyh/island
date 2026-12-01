@@ -206,8 +206,8 @@ def normalize_material(value):
             "Reaction counts and chemistry come from components; seed/density belong at recipe level"
         )
     # Reference-library PCFF/OPLS stays available through the same public schema.
-    # Custom precursor graphs need the GAFF graph backend until additional local
-    # reaction libraries are independently validated.
+    # Custom hydrosilylation inputs compile native precursor/product witnesses.
+    # Other custom reaction graphs still require the GAFF graph backend.
     if finite.forcefield.name not in ("gaff", "gaff2"):
         expected = {substrate_role: template.substrate, donor_role: template.hardener}
         counts = dict.fromkeys(expected, 0)
@@ -218,6 +218,16 @@ def normalize_material(value):
                 else None
             )
             if r["smiles"] != canonical:
+                if template == SILANE:
+                    result.update(
+                        architecture="crosslinked",
+                        cure={
+                            **options,
+                            "components": realized,
+                            "reaction_template": template_name,
+                        },
+                    )
+                    return result
                 raise ValueError(
                     "Custom reactive components require GAFF/GAFF2; PCFF/OPLS require their reference reaction library"
                 )

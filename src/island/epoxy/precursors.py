@@ -4,13 +4,18 @@ from hashlib import sha256
 
 from rdkit import Chem
 
-from .chemistry import epoxides
+from .chemistry import SILANE
 
 
 def graphs(components, template):
     if not isinstance(components, list) or not components:
         raise ValueError("Reaction components must be a nonempty list")
     result = []
+    substrate_role, donor_role, sites_key = (
+        ("vinyl", "silane", "vinyls")
+        if template == SILANE
+        else ("epoxy", "hardener", "epoxides")
+    )
     for row in components:
         raw = row["molecule_json"]
         if sha256(raw.encode()).hexdigest() != row["graph_sha256"]:
@@ -34,18 +39,18 @@ def graphs(components, template):
             raise ValueError(
                 "Precursors must be capped, explicit-H connected graphs with valid counts/seeds"
             )
-        epi = len(epoxides(mol))
+        epi = len(template.substrates(mol))
         donor = sum(map(len, template.donors(mol).values()))
         if (
-            epi != row["epoxides"]
+            epi != row[sites_key]
             or donor != row["donor_hydrogens"]
             or mol.GetNumAtoms() != row["atoms"]
         ):
             raise ValueError("Precursor functional-group/atom counts changed")
-        if row["role"] not in ("epoxy", "hardener", "reactive", "inert") or (
-            row["role"] == "epoxy"
+        if row["role"] not in (substrate_role, donor_role, "reactive", "inert") or (
+            row["role"] == substrate_role
             and (not epi or donor)
-            or row["role"] == "hardener"
+            or row["role"] == donor_role
             and (epi or not donor)
             or row["role"] == "inert"
             and (epi or donor)
@@ -54,10 +59,10 @@ def graphs(components, template):
         ):
             raise ValueError("Precursor role disagrees with functional groups")
         result.append(mol)
-    if not sum(len(epoxides(m)) for m in result) or not sum(
+    if not sum(len(template.substrates(m)) for m in result) or not sum(
         sum(map(len, template.donors(m).values())) for m in result
     ):
-        raise ValueError("Reaction requires epoxides and donor hydrogens")
+        raise ValueError("Reaction requires substrate sites and donor hydrogens")
     return result
 
 
