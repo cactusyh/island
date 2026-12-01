@@ -80,7 +80,10 @@ def worker(request, out):
                 "Prepared geometry requires prepared_single_point protocol"
             )
         params = AllChem.ETKDGv3()
-        params.randomSeed = 2026
+        seed = request.get("initial_seed", 2026)
+        if type(seed) is not int or not 1 <= seed < 2**31:
+            raise ValueError("Initial conformer seed must be a positive 32-bit integer")
+        params.randomSeed = seed
         if AllChem.EmbedMolecule(mol, params) != 0:
             raise ValueError("Embedding failed")
         AllChem.MMFFOptimizeMolecule(mol)

@@ -232,7 +232,39 @@ def polymer_opls_v3(template):
     return template.replace("ITEM\tEND\t# RULES", rules + "ITEM\tEND\t# RULES")
 
 
+def _install_extension(extension, directory, emc_root):
+    """Derive an opt-in research field from the already verified parent."""
+    out = Path(directory)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        raise FileExistsError(out)
+    with TemporaryDirectory(dir=out.parent) as tmp:
+        stage = Path(tmp) / "fields"
+        manifest = install(extension.PARENT, stage, emc_root=emc_root)
+        parent_hashes = dict(manifest["installed"])
+        for suffix, transform in extension.EDITS.items():
+            name = "opls/2024/opls-aa." + suffix
+            path = stage / name
+            raw = transform(path.read_text()).encode()
+            path.write_bytes(raw)
+            manifest["installed"][name] = sha256(raw).hexdigest()
+        manifest.update(
+            profile=extension.PROFILE,
+            parent_profile=extension.PARENT,
+            parent_installed=parent_hashes,
+            extension=extension.EVIDENCE,
+            model_status="experimental_qm_fit_not_standard_opls",
+        )
+        (stage / "profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        stage.rename(out)
+    return manifest
+
+
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-imide-fit-v1":
+        from . import opls_imide_fit
+
+        return _install_extension(opls_imide_fit, directory, emc_root)
     if profile in (
         "opls-polymer-v4",
         "opls-polymer-v5",
