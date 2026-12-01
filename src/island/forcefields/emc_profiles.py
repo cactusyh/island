@@ -272,6 +272,10 @@ def _install_extension(extension, directory, emc_root):
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-siloxane-research-v1":
+        from . import opls_siloxane
+
+        return _install_extension(opls_siloxane, directory, emc_root)
     if profile == "opls-epoxy-thiol-v1":
         from . import opls_epoxy_thiol
 

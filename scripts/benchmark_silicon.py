@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from rdkit import Chem
+
 from island.builders import build_linear_polymer
 from island.chemistry import to_rdkit
 from island.epoxy.chemistry import monomer

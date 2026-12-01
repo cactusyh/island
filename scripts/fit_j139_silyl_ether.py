@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from rdkit import Chem
+
 from island.epoxy.chemistry import monomer
 from island.epoxy.parameters import rows
 from island.forcefields import pcff_silyl_ether as model

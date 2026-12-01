@@ -1,13 +1,17 @@
 """Check actual exported increments and native energy gradients on terminal types."""
 
-import argparse, json, os
+import argparse
+import json
+import os
 from pathlib import Path
+
 import numpy as np
 from rdkit import Chem
+
 from island.epoxy.parameters import rows
 from island.forcefields.assignment import assign_emc_graph
 from island.forcefields.pcff_silyl_ether import O_INCREMENT
-from scripts.benchmark_silicon import molecule, PANEL
+from scripts.benchmark_silicon import PANEL, molecule
 from scripts.validate_j107 import numerical_check
 
 

@@ -79,6 +79,7 @@ class RecipeForceField:
             "opls-junction-research-v2": "opls/2024/opls-aa",
             "opls-imide-research-v1": "opls/2024/opls-aa",
             "opls-epoxy-thiol-v1": "opls/2024/opls-aa",
+            "opls-siloxane-research-v1": "opls/2024/opls-aa",
             "opls-para-bromo-aryl-ether-v1": "opls/2024/opls-aa",
             "opls-polymer-research-j131": "opls/2024/opls-aa",
             "opls-imide-fit-v1": "opls/2024/opls-aa",
