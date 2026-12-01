@@ -20,3 +20,24 @@ PCFF 将 `c-c-o_2-c_1` 的末端 `c` 替为 `cp`，补苄基酯的 **O–烷基�
 复现：`scripts/prepare_j144_junctions.py` 准备曲线；`scripts/qm_torsion_scan.py` 执行带哈希几何的量化任务；`scripts.compare_j117_qm.compare(..., family="pcff")` 现在也支持原生 Class-II 气相能量；`scripts/check_j144_junctions.py` 执行父/新模型配对检查。D3 程序需加入 PATH。归档的首轮环境配置遗漏 dftd3 后已修正 PATH 并完整重跑，比较只使用全部收敛的第二轮。
 
 逐项原生结果、字段溯源、QM 对照及原始几何/原生输入见 `evidence/phase_4j144/`。测试：J143/J144 共 4 项通过。
+
+## 完整覆盖回归
+
+完整运行 2,032 项（两个字段 × 982 固定输入与 34 挑战输入），没有删除失败项。与 J142 同环境首轮比较，逐项检查化学输入、端基、DP、种子和后端时限一致。总任务时限 180 s，后端时限 30 s，两个 worker；没有延长失败项时限。
+
+| 字段 | 固定集：之前 → 本轮 | 挑战集：之前 → 本轮 | 成功变失败 |
+|---|---:|---:|---:|
+| PCFF | 920 → 938 / 982（95.52%） | 31 → 31 / 34 | 0 |
+| OPLS | 694 → 701 / 982（71.38%） | 27 → 27 / 34 | 0 |
+
+PCFF 新增 18 个成功图，OPLS 新增 7 个。全部新增项的父字段诊断均包含本阶段对应的扭转缺项；没有将嵌入或超时恢复计为参数提升。PI876、PI925、PI935 的 PCFF 不同遍历曾报告多个候选四元组，本轮完整图通过；不能据此宣称那些未显式迁移的独立四元组也已普遍覆盖。历史 OPLS 696 的其他环境/控制结果不替换本次配对基线 694。
+
+固定集剩余失败：PCFF 为电荷增量 21、分型 11、扭转 10、超时 1、几何 1；OPLS 为分型 180、扭转 55、电荷增量 45、角 13、图构建 5、超时 1、几何 1。类别表示首先暴露的问题，不能当作全部缺项清单。982 集不含 Si，硅覆盖仍需独立面板。
+
+`large-results.jsonl.gz` 保存全部结果及失败诊断；`large-inputs.json.gz` 保存输入、字段/程序哈希和时限；`large-summary.json`、`large-transitions.json.gz` 保存计数与全部增减项。`four-field-coverage.json` 与 J143 的 GAFF/GAFF2 结果合并，并核对全部输入身份。GAFF 是无坐标分配，EMC 入口包含构象生成，故统计的是各入口成功率；完整面板没有进行 MD 或物性验证。J147 的新磷阴离子配置没有在这个面板上重测，不能直接将本表标为 J147 配置覆盖率。
+
+```sh
+python scripts/benchmark_final_graphs.py --pcff-field work/pcff --opls-field work/opls --graph-only --workers 2 --timeout 180 --backend-timeout 30 --out work/large
+python scripts/compare_j144_coverage.py docs/evidence/phase_4j142/large-results.jsonl.gz work/large/results.jsonl.gz work/transitions.json
+python scripts/summarize_j143_coverage.py work/large/results.jsonl.gz docs/evidence/phase_4j143/gaff-results.jsonl.gz work/four-field-coverage.json
+```
