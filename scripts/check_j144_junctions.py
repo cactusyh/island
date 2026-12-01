@@ -36,11 +36,11 @@ def check(out):
             cases = {name: smiles for name, (smiles, _) in MODELS[family].items()}
             cases.update(CONTROLS[family])
             for name, smiles in cases.items():
-                case = dict(
-                    case=name,
-                    input=smiles,
-                    set="control" if name in CONTROLS[family] else "transfer",
-                )
+                case = {
+                    "case": name,
+                    "input": smiles,
+                    "set": "control" if name in CONTROLS[family] else "transfer",
+                }
                 dest = out / f"{family}-{version}-{name}"
                 row = probe(case, family, field, dest, lmp, hashes)
                 row["profile"] = profile

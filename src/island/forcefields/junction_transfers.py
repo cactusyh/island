@@ -40,7 +40,7 @@ def pcff_benzyl(text):
 
 def opls_formamide(text):
     """A single aryl-N-formyl proper from native alkyl-N-formyl coefficients."""
-    donor = "c4 n3am0 c3o h1 2.3 1 0 6.089 2 0".split()
+    donor = ["c4", "n3am0", "c3o", "h1", "2.3", "1", "0", "6.089", "2", "0"]
     if sum(line.split() == donor for line in text.splitlines()) != 1:
         raise ValueError("Native N-alkyl formamide torsion changed")
     # Independent aryl/alkyl acetamide rows agree in this source. Retaining
