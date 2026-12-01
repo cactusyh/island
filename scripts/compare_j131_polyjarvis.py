@@ -8,8 +8,8 @@ import shutil
 from hashlib import sha256
 from pathlib import Path
 
-from island.forcefields.polyjarvis_fields import PATCHED, install_polyjarvis_opls
 from island.forcefields.emc import _field_sources
+from island.forcefields.polyjarvis_fields import PATCHED, install_polyjarvis_opls
 
 
 def main():
@@ -46,16 +46,16 @@ def main():
     for name, repeat in cases.items():
         for family in ("pcff", "opls/2024/opls-aa"):
             work = out / name / family
-            row = dict(
-                id=name,
-                psmiles=repeat,
-                field=family,
-                dp=4,
-                nchains=2,
-                density=0.5,
-                seed=2026,
-                field_sha256=_field_sources(family, root, None)[3],
-            )
+            row = {
+                "id": name,
+                "psmiles": repeat,
+                "field": family,
+                "dp": 4,
+                "nchains": 2,
+                "density": 0.5,
+                "seed": 2026,
+                "field_sha256": _field_sources(family, root, None)[3],
+            }
             try:
                 data = builder.build_cell(
                     repeat, work, field=family, dp=4, nchains=2, density=0.5, seed=2026

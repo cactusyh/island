@@ -51,13 +51,13 @@ def main():
                     f"Periodic translation failed for {arch}/{field}: {f}, {e}"
                 )
             result.append(
-                dict(
-                    architecture=arch,
-                    field=field,
-                    winding_rank=stat["winding_rank"],
-                    max_abs_force_difference=f,
-                    max_energy_component_difference=e,
-                )
+                {
+                    "architecture": arch,
+                    "field": field,
+                    "winding_rank": stat["winding_rank"],
+                    "max_abs_force_difference": f,
+                    "max_energy_component_difference": e,
+                }
             )
     (args.out / "report.json").write_text(json.dumps(result, indent=2) + "\n")
 

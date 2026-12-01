@@ -129,14 +129,14 @@ def main():
         for family in ("gaff", "gaff2", "opls", "pcff"):
             work = out / arch / family
             work.mkdir(parents=True)
-            row = dict(
-                architecture=arch,
-                family=family,
-                graph_sha256=graph_sha,
-                coordinates_sha256=coords_sha,
-                atoms=mol.GetNumAtoms(),
-                network_statistics=stat,
-            )
+            row = {
+                "architecture": arch,
+                "family": family,
+                "graph_sha256": graph_sha,
+                "coordinates_sha256": coords_sha,
+                "atoms": mol.GetNumAtoms(),
+                "network_statistics": stat,
+            }
             if arch in ARCHITECTURES:
                 recipe["forcefield"] = {
                     "name": family,

@@ -1,10 +1,10 @@
 """Verify and compare the J126/J129/J131 full OPLS panels on identical inputs."""
 
 import argparse
-from collections import Counter
 import gzip
-from hashlib import sha256
 import json
+from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 
 from scripts.validate_j123_controls import INPUT_KEYS
@@ -51,13 +51,13 @@ def compare(base, rows, hashes):
                 changed.append(
                     {"id": r["id"], "from": base[k]["strict"], "to": r["strict"]}
                 )
-        summary[panel] = dict(
-            attempted=sum(k[0] == panel for k in rows),
-            strict=passed,
-            changes=sorted(changed, key=lambda r: r["id"]),
-            observed_types_by_number_of_assigned_graphs=dict(types.most_common()),
-            missing_tuples_by_number_of_failed_graphs=dict(incomplete.most_common()),
-        )
+        summary[panel] = {
+            "attempted": sum(k[0] == panel for k in rows),
+            "strict": passed,
+            "changes": sorted(changed, key=lambda r: r["id"]),
+            "observed_types_by_number_of_assigned_graphs": dict(types.most_common()),
+            "missing_tuples_by_number_of_failed_graphs": dict(incomplete.most_common()),
+        }
     return summary
 
 
