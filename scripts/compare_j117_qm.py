@@ -166,7 +166,7 @@ def main():
     print(json.dumps(groups, indent=2))
 
 
-def compare(qm_dir, outdir, field, manifest):
+def compare(qm_dir, outdir, field, manifest, *, family="opls"):
     """Evaluate a previously installed native field on a frozen reference campaign."""
     rows = []
     for n, request in enumerate(json.loads((qm_dir / "manifest.json").read_text())):
@@ -198,7 +198,7 @@ def compare(qm_dir, outdir, field, manifest):
                 for atom, position in enumerate(xyz):
                     mol.GetConformer().SetAtomPosition(atom, position)
                 assignment = assign_polymer_parameters(
-                    mol, "opls", field_dir=field, backend_timeout=30
+                    mol, family, field_dir=field, backend_timeout=30
                 )
                 out = outdir / f"point-{n:03d}"
                 out.mkdir()
@@ -213,8 +213,8 @@ def compare(qm_dir, outdir, field, manifest):
                         "Gas molecule exceeds the pair cutoff qualification"
                     )
                 params, replacements = re.subn(
-                    r"(?m)^pair_style\s+lj/cut/coul/long[^\n]*$",
-                    "pair_style lj/cut/coul/cut 100.0",
+                    r"(?m)^pair_style\s+(lj/(?:cut|class2))/coul/long[^\n]*$",
+                    r"pair_style \1/coul/cut 100.0",
                     assignment.parameters,
                 )
                 if replacements != 1:

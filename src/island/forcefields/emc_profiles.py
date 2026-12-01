@@ -272,6 +272,14 @@ def _install_extension(extension, directory, emc_root, prefix="opls/2024/opls-aa
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "pcff-benzyl-ester-research-v1":
+        from . import pcff_benzyl_ester
+
+        return _install_extension(pcff_benzyl_ester, directory, emc_root, "cff/pcff/")
+    if profile == "opls-aryl-formamide-research-v1":
+        from . import opls_formamide
+
+        return _install_extension(opls_formamide, directory, emc_root)
     if profile == "pcff-vinyl-siloxane-v1":
         from . import pcff_vinyl_siloxane
 
