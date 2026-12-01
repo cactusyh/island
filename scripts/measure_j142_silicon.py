@@ -21,7 +21,7 @@ HMDS = "C[Si](C)(C)O[Si](C)(C)C"
 CONDITIONS = (("hmds", 298), ("pdms", 298), ("pdms", 328))
 
 
-def gas(work, family, field, temp, seed, lmp):
+def gas(work, family, field, temp, seed, lmp, *, production_steps=20000):
     work.mkdir()
     a = assign_emc_graph(monomer(HMDS, seed), family, field_dir=field)
     prm, n = re.subn(
@@ -49,16 +49,42 @@ thermo 500
 run 6000
 variable u equal pe
 fix obs all ave/time 50 1 50 v_u file gas.dat format " %.16g"
-run 20000
+run {production_steps}
 """)
     invoke(lmp, ["-in", "gas.in"], work, "screen.log")
-    return samples(work / "gas.dat", 400, 50)[:, 1]
+    return samples(work / "gas.dat", production_steps // 50, 50)[:, 1]
 
 
-def run(root, family, name, temp, seed):
+def run(
+    root,
+    family,
+    name,
+    temp,
+    seed,
+    *,
+    molecules=None,
+    dp=8,
+    production_steps=20000,
+    nvt_steps=2000,
+    npt_steps=6000,
+):
+    for label, value in (
+        ("dp", dp),
+        ("production_steps", production_steps),
+        ("nvt_steps", nvt_steps),
+        ("npt_steps", npt_steps),
+    ):
+        if type(value) is not int or value < 1:
+            raise ValueError(f"{label} must be a positive integer")
+    if production_steps % 50 or production_steps < 1000:
+        raise ValueError(
+            "Production requires >=1000 steps divisible by sample stride 50"
+        )
+    if molecules is not None and (type(molecules) is not int or molecules < 1):
+        raise ValueError("molecules must be a positive integer")
     work = root / f"{name}-{temp}-{seed}"
     work.mkdir()
-    n = 24 if name == "hmds" else 6
+    n = molecules if molecules is not None else (24 if name == "hmds" else 6)
     component = {"name": name, "count": n}
     if name == "hmds":
         component["smiles"] = HMDS
@@ -66,7 +92,7 @@ def run(root, family, name, temp, seed):
         component["architecture"] = "homopolymer"
         component["polymer"] = {
             "repeat_units": {"A": "*O[Si](C)(C)*"},
-            "dp": 8,
+            "dp": dp,
             "end_groups": ["*[Si](C)(C)C", "*O[Si](C)(C)C"],
         }
     recipe = {
@@ -79,19 +105,24 @@ def run(root, family, name, temp, seed):
             "temperature_k": temp,
             "pressure_atm": 1.0,
             "timestep_fs": 0.5,
-            "nvt_steps": 2000,
-            "npt_steps": 6000,
-            "production_steps": 20000,
+            "nvt_steps": nvt_steps,
+            "npt_steps": npt_steps,
+            "production_steps": production_steps,
             "sample_every": 50,
-            "segment_steps": 20000,
+            "segment_steps": production_steps,
         },
     }
     lmp = os.environ["ISLAND_ASSIGNMENT_LAMMPS"]
     ans = run_recipe(
         recipe, work / "liquid", packmol=os.environ["ISLAND_PACKMOL"], lammps=lmp
     )
-    b = samples(work / "liquid/production/thermo.dat", 400, 50)
-    if ans["status"] != "completed" or b.shape != (400, 6) or not np.isfinite(b).all():
+    count = production_steps // 50
+    b = samples(work / "liquid/production/thermo.dat", count, 50)
+    if (
+        ans["status"] != "completed"
+        or b.shape != (count, 6)
+        or not np.isfinite(b).all()
+    ):
         raise ValueError("Incomplete liquid")
     result = {
         "case": name,
@@ -99,12 +130,21 @@ def run(root, family, name, temp, seed):
         "seed": seed,
         "temperature_K": temp,
         "field_sha256": ans["assignment"]["field_sha256"],
+        "protocol": recipe["md"],
         "density": stats(b[:, 4]),
         "temperature": stats(b[:, 1]),
     }
     if name == "hmds":
-        u = gas(work / "gas", family, work / "liquid/field/installed", temp, seed, lmp)
-        if u.shape != (400,) or not np.isfinite(u).all():
+        u = gas(
+            work / "gas",
+            family,
+            work / "liquid/field/installed",
+            temp,
+            seed,
+            lmp,
+            production_steps=production_steps,
+        )
+        if u.shape != (count,) or not np.isfinite(u).all():
             raise ValueError("Incomplete gas")
         result["hvap_kJ_mol"] = stats(
             (u - b[:, 2] / n + R * temp - b[:, 5] * PV / n) * 4.184
