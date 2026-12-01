@@ -41,7 +41,7 @@ def mass_statistics(masses):
 
 
 def normalize_material(value):
-    from island.epoxy.chemistry import AMINE, DGEBA, THIOL, epoxides
+    from island.epoxy.chemistry import AMINE, SILANE, THIOL
     from island.forcefields.assignment_core.topology import molecule, normalize
 
     from .recipe_chains import expand
@@ -63,9 +63,12 @@ def normalize_material(value):
     ):
         raise ValueError("reaction requires an explicit template")
     template_name = reaction.get("template") if reaction is not None else None
-    if template_name not in (None, "epoxy_amine", "epoxy_thiol"):
+    if template_name not in (None, "epoxy_amine", "epoxy_thiol", SILANE.name):
         raise ValueError("Unsupported reaction template")
-    template = THIOL if template_name == "epoxy_thiol" else AMINE
+    template = {"epoxy_thiol": THIOL, SILANE.name: SILANE}.get(template_name, AMINE)
+    substrate_role = "vinyl" if template == SILANE else "epoxy"
+    donor_role = "silane" if template == SILANE else "hardener"
+    sites_key = "vinyls" if template == SILANE else "epoxides"
     translated, roles = [], {}
     for component in components:
         c = deepcopy(component)
@@ -73,9 +76,9 @@ def normalize_material(value):
         if not isinstance(name, str) or not name or name in roles:
             raise ValueError("Component names must be unique nonempty strings")
         role = c.pop("role", "inert" if reaction is None else None)
-        if role not in ("epoxy", "hardener", "reactive", "inert"):
+        if role not in (substrate_role, donor_role, "reactive", "inert"):
             raise ValueError(
-                "Reactive components require role epoxy, hardener, reactive or inert"
+                f"Reactive components require role {substrate_role}, {donor_role}, reactive or inert"
             )
         roles[name] = role
         if "chains" in c:
@@ -119,12 +122,12 @@ def normalize_material(value):
                 "sequence": list(spec.sequence),
                 "polymer": cfg.polymer,
             }
-        rings = len(epoxides(mol))
+        rings = len(template.substrates(mol))
         donor_h = sum(map(len, template.donors(mol).values()))
         role = roles[name]
         if reaction is not None and (
-            (role == "epoxy" and (not rings or donor_h))
-            or (role == "hardener" and (rings or not donor_h))
+            (role == substrate_role and (not rings or donor_h))
+            or (role == donor_role and (rings or not donor_h))
             or (role == "inert" and (rings or donor_h))
             or (role == "reactive" and (not rings or not donor_h))
         ):
@@ -148,12 +151,12 @@ def normalize_material(value):
                 "graph_sha256": sha256(serialized.encode()).hexdigest(),
                 "atoms": mol.GetNumAtoms(),
                 "mass_g_mol": mass,
-                "epoxides": rings,
+                sites_key: rings,
                 "donor_hydrogens": donor_h,
                 "metadata": metadata,
             }
         )
-    epi = sum(r["epoxides"] for r in realized)
+    epi = sum(r[sites_key] for r in realized)
     donor = sum(r["donor_hydrogens"] for r in realized)
     report = {
         "schema": 2,
@@ -164,9 +167,13 @@ def normalize_material(value):
         "polymer_chains": mass_statistics(polymer_masses),
         "by_component": {n: mass_statistics(m) for n, m in per_component.items()},
         "functional_groups": {
-            "epoxides": epi,
+            sites_key: epi,
             "donor_hydrogens": donor,
-            "donor_to_epoxide_ratio": donor / epi if epi else None,
+            (
+                "donor_to_vinyl_ratio"
+                if template == SILANE
+                else "donor_to_epoxide_ratio"
+            ): donor / epi if epi else None,
             "stoichiometric_conversion_ceiling": min(1, donor / epi) if epi else None,
         },
     }
@@ -175,13 +182,18 @@ def normalize_material(value):
         result.update(architecture="mixture", components=translated)
         return result
     if not epi or not donor:
-        raise ValueError("Reaction requires both epoxy and hardener components")
+        raise ValueError(
+            f"Reaction requires both {substrate_role} and {donor_role} components"
+        )
+    if template == SILANE and finite.forcefield.name != "pcff":
+        raise ValueError("Hydrosilylation requires the pcff-vinyl-siloxane-v1 field")
     options = dict(reaction)
     options.pop("template")
     reserved = {
         "dgeba",
         "pacm",
         "petmp",
+        "silane",
         "components",
         "seed",
         "packing_density",
@@ -197,8 +209,8 @@ def normalize_material(value):
     # Custom precursor graphs need the GAFF graph backend until additional local
     # reaction libraries are independently validated.
     if finite.forcefield.name not in ("gaff", "gaff2"):
-        expected = {"epoxy": DGEBA, "hardener": template.hardener}
-        counts = {"epoxy": 0, "hardener": 0}
+        expected = {substrate_role: template.substrate, donor_role: template.hardener}
+        counts = dict.fromkeys(expected, 0)
         for r in realized:
             canonical = (
                 Chem.MolToSmiles(Chem.MolFromSmiles(expected.get(r["role"], "")))
@@ -212,8 +224,12 @@ def normalize_material(value):
             counts[r["role"]] += 1
         cure = {
             **options,
-            "dgeba": counts["epoxy"],
-            ("petmp" if template_name == "epoxy_thiol" else "pacm"): counts["hardener"],
+            "dgeba": counts[substrate_role],
+            (
+                "silane"
+                if template == SILANE
+                else ("petmp" if template_name == "epoxy_thiol" else "pacm")
+            ): counts[donor_role],
             "reaction_template": template_name,
         }
     else:

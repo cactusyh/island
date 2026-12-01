@@ -232,7 +232,7 @@ def polymer_opls_v3(template):
     return template.replace("ITEM\tEND\t# RULES", rules + "ITEM\tEND\t# RULES")
 
 
-def _install_extension(extension, directory, emc_root):
+def _install_extension(extension, directory, emc_root, prefix="opls/2024/opls-aa."):
     """Derive an opt-in research field from the already verified parent."""
     out = Path(directory)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -243,7 +243,7 @@ def _install_extension(extension, directory, emc_root):
         manifest = install(extension.PARENT, stage, emc_root=emc_root)
         parent_hashes = dict(manifest["installed"])
         for suffix, transform in extension.EDITS.items():
-            name = "opls/2024/opls-aa." + suffix
+            name = prefix + suffix
             path = stage / name
             raw = transform(path.read_text()).encode()
             path.write_bytes(raw)
@@ -272,6 +272,10 @@ def _install_extension(extension, directory, emc_root):
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "pcff-vinyl-siloxane-v1":
+        from . import pcff_vinyl_siloxane
+
+        return _install_extension(pcff_vinyl_siloxane, directory, emc_root, "cff/pcff/")
     if profile == "opls-siloxane-research-v1":
         from . import opls_siloxane
 

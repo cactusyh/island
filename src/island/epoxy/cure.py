@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from rdkit import Chem
 
-from .chemistry import AMINE, DGEBA, THIOL, epoxides, monomer, react
+from .chemistry import AMINE, DGEBA, THIOL, SILANE, monomer, react
 from .dynamics import pack, segment
 from .network import bond_images, image, select, statistics
 
@@ -35,20 +35,23 @@ class CureConfig:
     post_steps: int = 4000
     max_idle: int = 5
 
+    silane: int = field(default=0, kw_only=True)
     petmp: int = 0
     donor_angle_tolerance: float | None = None
     reaction_template: str | None = None
-    epoxy_smiles: str = DGEBA
+    epoxy_smiles: str | None = None
     hardener_smiles: str | None = None
     components: list[dict] | None = field(default=None, kw_only=True)
 
     @property
     def template(self):
+        if self.silane:
+            return SILANE
         return THIOL if self.petmp else AMINE
 
     @property
     def hardener_count(self):
-        return self.petmp or self.pacm
+        return self.silane or self.petmp or self.pacm
 
     def __post_init__(self):
         if self.components is not None:
@@ -57,6 +60,8 @@ class CureConfig:
             if self.reaction_template not in ("epoxy_amine", "epoxy_thiol"):
                 raise ValueError("Component reactions require an explicit template")
             template = THIOL if self.reaction_template == "epoxy_thiol" else AMINE
+            if self.silane:
+                raise ValueError("Custom reactive components require an epoxy template")
             graphs(self.components, template)
             object.__setattr__(
                 self,
@@ -66,11 +71,15 @@ class CureConfig:
             count = sum(r["role"] in ("hardener", "reactive") for r in self.components)
             object.__setattr__(self, "pacm", count if template == AMINE else 0)
             object.__setattr__(self, "petmp", count if template == THIOL else 0)
-        selected = "epoxy_thiol" if self.petmp else "epoxy_amine"
+        selected = (
+            SILANE.name
+            if self.silane
+            else ("epoxy_thiol" if self.petmp else "epoxy_amine")
+        )
         if self.reaction_template is not None and self.reaction_template != selected:
-            raise ValueError(
-                "Reaction template must be epoxy_amine/pacm or epoxy_thiol/petmp"
-            )
+            raise ValueError("Reaction template disagrees with the selected donor")
+        if self.epoxy_smiles is None:
+            object.__setattr__(self, "epoxy_smiles", self.template.substrate)
         if self.hardener_smiles is None:
             object.__setattr__(self, "hardener_smiles", self.template.hardener)
         for smi in (self.epoxy_smiles, self.hardener_smiles):
@@ -86,18 +95,19 @@ class CureConfig:
                 raise ValueError(
                     "Reaction monomers require one capped, closed-shell SMILES graph"
                 )
-        if not epoxides(Chem.MolFromSmiles(self.epoxy_smiles)):
-            raise ValueError("Epoxy monomer has no supported terminal epoxide")
+        if not self.template.substrates(Chem.MolFromSmiles(self.epoxy_smiles)):
+            raise ValueError("Substrate has no supported terminal reaction site")
         hardener = Chem.AddHs(Chem.MolFromSmiles(self.hardener_smiles))
         if not sum(map(len, self.template.donors(hardener).values())):
             raise ValueError("Hardener has no supported donor hydrogen")
         if self.pacm is None:
-            object.__setattr__(self, "pacm", 0 if self.petmp else 4)
-        if any(type(v) != int or v < 0 for v in (self.pacm, self.petmp)) or bool(
-            self.pacm
-        ) == bool(self.petmp):
+            object.__setattr__(self, "pacm", 0 if self.petmp or self.silane else 4)
+        if (
+            any(type(v) != int or v < 0 for v in (self.pacm, self.petmp, self.silane))
+            or sum(bool(v) for v in (self.pacm, self.petmp, self.silane)) != 1
+        ):
             raise ValueError(
-                "Select exactly one positive hardener count, pacm or petmp"
+                "Select exactly one positive hardener count among pacm, petmp and silane"
             )
         if self.petmp and self.donor_angle_tolerance is None:
             object.__setattr__(self, "donor_angle_tolerance", 45.0)
@@ -228,7 +238,7 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
         raise ValueError("Parameter library chemistry disagrees with hardener")
     if lib.get("backend") != "radonpy-graph" and (
         cfg.components is not None
-        or cfg.epoxy_smiles != DGEBA
+        or cfg.epoxy_smiles != cfg.template.substrate
         or cfg.hardener_smiles != cfg.template.hardener
     ):
         raise ValueError("Custom monomers require the full-graph GAFF backend")
@@ -243,6 +253,8 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
         if lib.get("components") != cfg.components:
             raise ValueError("Reaction components differ from the network library")
     settings = asdict(cfg)
+    if not cfg.silane:
+        settings.pop("silane")
     if cfg.components is None:
         settings.pop("components")
     if cfg.reaction_template is None:
@@ -311,7 +323,8 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
             xyz, box, vel = (saved[k] for k in ("xyz", "box", "vel"))
         rng.bit_generator.state = records[-1]["rng"]
     initial_epoxides = sum(
-        len(epoxides(m)) * n for m, n in zip(monomers, counts, strict=True)
+        len(cfg.template.substrates(m)) * n
+        for m, n in zip(monomers, counts, strict=True)
     )
     initial_donor_h = sum(
         sum(map(len, cfg.template.donors(m).values())) * n
@@ -342,11 +355,17 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                 phase, steps = "pre", cfg.pre_steps
             else:
                 old = records[-1]
-                formed = initial_epoxides - old["statistics"]["remaining_epoxides"]
-                if not epoxides(mol):
-                    reason = "epoxide_exhausted"
+                formed = (
+                    initial_epoxides - old["statistics"][cfg.template.remaining_key]
+                )
+                if not cfg.template.substrates(mol):
+                    reason = "vinyl_exhausted" if cfg.silane else "epoxide_exhausted"
                 elif not any(cfg.template.donors(mol).values()):
-                    reason = "thiol_h_exhausted" if cfg.petmp else "amine_h_exhausted"
+                    reason = (
+                        "silane_h_exhausted"
+                        if cfg.silane
+                        else ("thiol_h_exhausted" if cfg.petmp else "amine_h_exhausted")
+                    )
                 elif formed >= target:
                     reason = "target_conversion"
                 elif old["idle"] >= cfg.max_idle:
@@ -383,7 +402,8 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                         dv = xyz[e.hydrogen] - xyz[e.donor]
                         dv += image(xyz[e.donor], xyz[e.hydrogen], box) * box
                         xyz[e.hydrogen] = (
-                            xyz[e.oxygen] + 0.97 * dv / np.linalg.norm(dv)
+                            xyz[cfg.template.partner(e)]
+                            + cfg.template.hydrogen_distance * dv / np.linalg.norm(dv)
                         ) % box
             xyz, box, vel, thermo = segment(
                 work,
@@ -409,7 +429,7 @@ def _run(out, library, cfg, lammps, packmol, stop_after):
                 initial_donor_h=initial_donor_h,
             )
             reacted = sum(len(r["events"]) for r in records) + len(info["events"])
-            if reacted != initial_epoxides - stat["remaining_epoxides"]:
+            if reacted != initial_epoxides - stat[cfg.template.remaining_key]:
                 raise ValueError("Reaction and functional group counts disagree")
             if cfg.components is not None:
                 stat["reacted_epoxides"] = reacted

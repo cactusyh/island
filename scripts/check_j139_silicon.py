@@ -11,22 +11,31 @@ from rdkit import Chem
 from island.epoxy.parameters import rows
 from island.forcefields.assignment import assign_emc_graph
 from island.forcefields.pcff_silyl_ether import O_INCREMENT
+from island.forcefields.pcff_vinyl_siloxane import CARBON_INCREMENT
 from scripts.benchmark_silicon import PANEL, molecule
 from scripts.validate_j107 import numerical_check
 
 
-def check(field, zero, out):
+def check(field, zero, out, *, vinyl=False):
     out.mkdir(parents=True, exist_ok=False)
     records = []
-    for case in json.loads(PANEL.read_text()):
-        if case["case"] not in (
+    if vinyl:
+        cases = {"vinyl-disiloxane", "vinyl-PDMS", "vinyltrimethylsilane", "PDMS-TMS"}
+        query = Chem.MolFromSmarts("[CH2]=[CH]-[Si](-[CH3])(-[CH3])-[O]")
+        increment = CARBON_INCREMENT
+    else:
+        cases = {
             "methoxytrimethylsilane",
             "PDMS-methyl",
             "PDMS-H",
             "D4",
             "PDMS-TMS",
             "silyl-PEG",
-        ):
+        }
+        query = Chem.MolFromSmarts("[C]-O-[Si]")
+        increment = O_INCREMENT
+    for case in json.loads(PANEL.read_text()):
+        if case["case"] not in cases:
             continue
         m = molecule(case)
         q = []
@@ -37,9 +46,9 @@ def check(field, zero, out):
                 np.array([charges[a.site_to_atom_id[i]] for i in range(len(charges))])
             )
         delta = np.zeros(len(q[0]))
-        for _, ox, si in m.GetSubstructMatches(Chem.MolFromSmarts("[C]-O-[Si]")):
-            delta[ox] += O_INCREMENT
-            delta[si] -= O_INCREMENT
+        for _, site, si, *_ in m.GetSubstructMatches(query):
+            delta[site] += increment
+            delta[si] -= increment
         err = float(np.max(np.abs(q[1] - q[0] - delta)))
         # EMC serializes site charges to four decimals.
         if err > 5.01e-5:
@@ -64,5 +73,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("field", "zero", "out"):
         p.add_argument(arg, type=Path)
+    p.add_argument("--vinyl", action="store_true")
     a = p.parse_args()
-    check(a.field, a.zero, a.out)
+    check(a.field, a.zero, a.out, vinyl=a.vinyl)

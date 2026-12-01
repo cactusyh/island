@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "divinyl",
+      "role": "vinyl",
+      "count": 6,
+      "architecture": "homopolymer",
+      "polymer": {
+        "repeat_units": {
+          "A": "*O[Si](C)(C)*"
+        },
+        "dp": 2,
+        "end_groups": [
+          "*[Si](C)(C)C=C",
+          "*C=C"
+        ]
+      }
+    },
+    {
+      "name": "trihydride",
+      "role": "silane",
+      "count": 4,
+      "smiles": "C[Si](CCC[Si](C)(C)O[SiH](C)C)(CCC[Si](C)(C)O[SiH](C)C)CCC[Si](C)(C)O[SiH](C)C"
+    }
+  ],
+  "reaction": {
+    "template": "hydrosilylation",
+    "target": 0.9,
+    "cutoff": 6.5,
+    "pre_steps": 4000,
+    "batch_steps": 800,
+    "post_steps": 4000,
+    "max_idle": 12,
+    "temperature": 300
+  },
+  "forcefield": {
+    "name": "pcff",
+    "profile": "pcff-vinyl-siloxane-v1"
+  },
+  "seed": 173,
+  "density_g_cm3": 0.6,
+  "md": {
+    "temperature_k": 300,
+    "pressure_atm": 1,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 5,
+    "segment_steps": 100
+  }
+}

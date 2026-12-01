@@ -432,7 +432,7 @@ def _run(recipe, out, lammps, packmol, stop_after):
             result["cure"] = endpoint["statistics"]
             result["cure_termination"] = endpoint["reason"]
             result["target_reached"] = (
-                endpoint["statistics"]["epoxy_conversion"]
+                endpoint["statistics"][recipe.cure_config().template.conversion_key]
                 >= recipe.cure_config().target
             )
         write_json(out / "result.json", result)

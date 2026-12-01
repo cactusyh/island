@@ -76,9 +76,12 @@ def probe(case, field, directory, work, lammps, hashes):
         counts = {
             k: int(n)
             for n, k in re.findall(
-                r"(?m)^\s*(\d+) (atoms|bonds|angles|dihedrals|impropers)\s*$", data
+                r"(?m)^[ \t]*(\d+)[ \t]+(atoms|bonds|angles|dihedrals|impropers)[ \t]*$",
+                data,
             )
         }
+        if counts.get("atoms") != len(atoms):
+            raise ValueError("Native topology header disagrees with Atoms section")
         row.update(assignment="passed", net_charge=charge, counts=counts)
         row["force"] = "failed"
         _, _, force, energy = evaluate(work / "initial", data, params, lammps)

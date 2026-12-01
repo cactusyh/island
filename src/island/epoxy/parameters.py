@@ -76,6 +76,16 @@ def compile_library(
 
     out = Path(directory)
     template = TEMPLATES[chemistry]
+    if chemistry == "hydrosilylation":
+        from island.forcefields.emc import _field_sources
+        from island.forcefields.pcff_vinyl_siloxane import FIELD_HASHES, PROFILE
+
+        if (
+            field != "pcff"
+            or field_dir is None
+            or _field_sources(field, None, field_dir)[3] != FIELD_HASHES
+        ):
+            raise ValueError(f"Hydrosilylation requires the {PROFILE} parameter files")
     if chemistry == "petmp" and field != "pcff":
         from island.forcefields.emc import _field_sources
         from island.forcefields.opls_epoxy_thiol import FIELD_HASHES, PROFILE

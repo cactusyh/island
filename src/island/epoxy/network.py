@@ -7,7 +7,7 @@ import numpy as np
 from rdkit import Chem
 from scipy.spatial import cKDTree
 
-from .chemistry import AMINE, epoxides
+from .chemistry import AMINE, SILANE
 
 
 def image(a, b, box):
@@ -28,7 +28,7 @@ def select(
 ):
     if not 0 < cutoff < min(box) / 2 or not 0 <= probability <= 1 or limit < 0:
         raise ValueError("Invalid periodic reaction search settings")
-    rings = epoxides(mol)
+    rings = template.substrates(mol)
     ns = {n: h for n, h in template.donors(mol).items() if h}
     candidates = []
     rejected = Counter()
@@ -84,9 +84,7 @@ def select(
                 rejected["donor_angle"] += 1
                 continue
             geometry["donor_angle_deg"] = angle
-        provisional.RemoveBond(c, o)
-        path = Chem.GetShortestPath(provisional, c, n)
-        provisional.AddBond(c, o, Chem.BondType.SINGLE)
+        path = template.ring_path(provisional, c, o, n)
         if path and len(path) < min_ring:
             rejected["short_ring"] += 1
             continue
@@ -181,32 +179,33 @@ def statistics(
             if length:
                 lengths.append(length)
     nh = Counter(map(len, template.donors(mol).values()))
-    remaining = len(epoxides(mol))
+    remaining = len(template.substrates(mol))
     nh0 = (
         initial_donor_h
         if initial_donor_h is not None
         else template.sites_per_hardener * template.max_additions * npac
     )
     conversion = 1 - sum(k * v for k, v in nh.items()) / nh0
-    groups = (
-        {
+    if template == AMINE:
+        groups = {
             "amine_h_conversion": conversion,
             "primary": nh[2],
             "secondary": nh[1],
             "tertiary": nh[0],
         }
-        if template == AMINE
-        else {
+    elif template == SILANE:
+        groups = {"silane_h_conversion": conversion, "remaining_si_h": nh[1]}
+    else:
+        groups = {
             "thiol_h_conversion": conversion,
             "remaining_thiols": nh[1],
             "formed_thioethers": nh[0],
         }
-    )
     return {
-        "epoxy_conversion": 1
+        template.conversion_key: 1
         - remaining / (initial_epoxides if initial_epoxides is not None else 2 * nd),
         **groups,
-        "remaining_epoxides": remaining,
+        template.remaining_key: remaining,
         "crosslinks": len(edges),
         "largest_component_atom_fraction": max(map(len, components))
         / mol.GetNumAtoms(),

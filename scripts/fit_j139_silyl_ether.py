@@ -9,18 +9,19 @@ from rdkit import Chem
 
 from island.epoxy.chemistry import monomer
 from island.epoxy.parameters import rows
-from island.forcefields import pcff_silyl_ether as model
+from island.forcefields import pcff_silyl_ether, pcff_vinyl_siloxane
 from island.forcefields.assignment import assign_polymer_parameters
 from island.forcefields.emc_profiles import install
 from scripts.fit_j126_charges import grid
 
 
-def fit(out):
+def fit(out, vinyl=False):
     import psi4
 
     out.mkdir(parents=True, exist_ok=False)
     field = out / "zero"
-    install("pcff-polymer-v2", field)
+    model = pcff_vinyl_siloxane if vinyl else pcff_silyl_ether
+    install("pcff-silyl-ether-v1" if vinyl else "pcff-polymer-v2", field)
     for name, transform in [
         ("pcff.frc", lambda s: model.parameters(s, 0)),
         ("pcff_templates.dat", model.typing),
@@ -28,18 +29,27 @@ def fit(out):
         f = field / "cff/pcff" / name
         f.write_text(transform(f.read_text()))
     records = []
-    for smiles, seed, train in [
+    cases = [
         ("CO[Si](C)(C)C", 173, True),
         ("CO[Si](C)(C)C", 719, True),
         ("CCO[Si](C)(C)C", 541, False),
         ("CO[Si](C)(C)O[Si](C)(C)C", 541, False),
-    ]:
+    ]
+    if vinyl:
+        cases = [
+            ("C=C[Si](C)(C)O", 173, True),
+            ("C=C[Si](C)(C)O", 719, True),
+            ("C=C[Si](C)(C)O[Si](C)(C)C", 541, False),
+            ("C=C[Si](C)(C)O[SiH](C)C", 541, False),
+        ]
+    path = "C=C-[Si]" if vinyl else "C-O-[Si]"
+    for smiles, seed, train in cases:
         mol = monomer(smiles, seed)
         xyz = mol.GetConformer().GetPositions()
         a = assign_polymer_parameters(mol, "pcff", field_dir=field)
         charges = {int(r[0]): float(r[3]) for r in rows(a.data, "Atoms")}
         fixed = np.array([charges[a.site_to_atom_id[i]] for i in range(len(xyz))])
-        o, si = mol.GetSubstructMatches(Chem.MolFromSmarts("[C]-[O]-[Si]"))[0][1:]
+        site, si = mol.GetSubstructMatches(Chem.MolFromSmarts(path))[0][1:]
         radii = np.array(
             [
                 {1: 1.2, 6: 1.7, 8: 1.52, 14: 2.1}[atom.GetAtomicNum()]
@@ -71,7 +81,7 @@ def fit(out):
         coul = psi4.constants.bohr2angstroms / np.linalg.norm(
             points[:, None] - xyz, axis=2
         )
-        x = coul[:, o] - coul[:, si]
+        x = coul[:, site] - coul[:, si]
         y = esp - coul @ fixed
         records.append((smiles, seed, train, x, y))
         np.savez_compressed(
@@ -80,7 +90,7 @@ def fit(out):
             points=points,
             esp=esp,
             fixed=fixed,
-            oxygen=o,
+            **{("site" if vinyl else "oxygen"): site},
             silicon=si,
             energy_hartree=energy,
         )
@@ -102,7 +112,7 @@ def fit(out):
     (out / "fit.json").write_text(
         json.dumps(
             dict(
-                oxygen_increment_e=delta,
+                **{("carbon_increment_e" if vinyl else "oxygen_increment_e"): delta},
                 method="HF/6-31G*",
                 esp_units="Eh/e",
                 curves=values,
@@ -116,4 +126,6 @@ def fit(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    fit(p.parse_args().out.resolve())
+    p.add_argument("--vinyl", action="store_true")
+    args = p.parse_args()
+    fit(args.out.resolve(), args.vinyl)

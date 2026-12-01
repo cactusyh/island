@@ -46,7 +46,11 @@ def main():
                 "--field", choices=("pcff", "opls/2024/opls-aa"), default="pcff"
             )
             p.add_argument("--field-dir", type=Path)
-            p.add_argument("--chemistry", choices=("pacm", "petmp"), default="pacm")
+            p.add_argument(
+                "--chemistry",
+                choices=("pacm", "petmp", "hydrosilylation"),
+                default="pacm",
+            )
         if name == "cure":
             p.add_argument(
                 "--config", type=Path, help="JSON object of CureConfig settings"

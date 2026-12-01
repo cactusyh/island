@@ -105,6 +105,8 @@ def continuous(cure, library, out, *, lammps, steps=20000):
         raise ValueError("steps must be positive")
     cure, out = Path(cure), Path(out)
     cfg, lib = bound_cure_inputs(cure, library)
+    if cfg.silane:
+        raise ValueError("Use the batch cure for silicone hydrosilylation")
     if cfg.petmp:
         raise ValueError("Use the batch cure for DGEBA/PETMP")
     if lib["field"] != "pcff":

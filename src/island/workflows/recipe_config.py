@@ -64,6 +64,7 @@ class RecipeForceField:
             "pcff-carboxamide-v1": "pcff",
             "pcff-polymer-v2": "pcff",
             "pcff-silyl-ether-v1": "pcff",
+            "pcff-vinyl-siloxane-v1": "pcff",
             "opls-epoxy-amine-v1": "opls/2024/opls-aa",
             "opls-polymer-v1": "opls/2024/opls-aa",
             "opls-polymer-v2": "opls/2024/opls-aa",
@@ -199,17 +200,24 @@ class PolymerRecipe:
             if {"seed", "packing_density"} & self.cure.keys():
                 raise ValueError("Specify seed and density_g_cm3 at recipe level")
             cfg = self.cure_config()
-            from island.epoxy.chemistry import DGEBA
 
             if self.forcefield.name in ("gaff", "gaff2"):
                 if self.forcefield.charge != "gasteiger":
                     raise ValueError("Periodic GAFF cure requires Gasteiger charges")
             elif (
                 cfg.components is not None
-                or cfg.epoxy_smiles != DGEBA
+                or cfg.epoxy_smiles != cfg.template.substrate
                 or cfg.hardener_smiles != cfg.template.hardener
             ):
                 raise ValueError("Custom reaction monomers require GAFF/GAFF2")
+            if cfg.silane and (
+                self.forcefield.name != "pcff"
+                or self.forcefield.profile != "pcff-vinyl-siloxane-v1"
+                and not self.forcefield.field_dir
+            ):
+                raise ValueError(
+                    "Hydrosilylation requires the pcff-vinyl-siloxane-v1 field"
+                )
             if (
                 cfg.petmp
                 and self.forcefield.name not in ("gaff", "gaff2")
