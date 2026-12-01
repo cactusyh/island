@@ -6,6 +6,7 @@ model compounds. They are never installed as user profiles.
 
 import argparse
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -37,7 +38,6 @@ def field(out, values):
         for types, v in zip(TERMS, values, strict=True)
     ]
     prm.write_text(txt.replace(marker, "\n".join(rows) + "\n" + marker))
-    from hashlib import sha256
 
     manifest.update(profile="experimental-ester-fit-fixture", amplitudes=list(values))
     manifest["installed"]["opls/2024/opls-aa.prm"] = sha256(
@@ -70,6 +70,35 @@ def basis(point, result):
     return b
 
 
+def check_design(jobs, training):
+    seen = set()
+    for job in jobs:
+        model, seed = job["name"].rsplit("-", 1)
+        smiles, path = SYSTEMS[model]
+        key = (model, seed, job["angle_deg"])
+        if (
+            job["smiles"] != smiles
+            or tuple(job["torsion"]) != path
+            or seed not in ("173", "719")
+            or job["method"] != "b3lyp-d3bj/def2-svp"
+            or key in seen
+        ):
+            raise ValueError("Unexpected or duplicate ester reference")
+        seen.add(key)
+    if training:
+        expected = {
+            (name, seed, angle)
+            for name in SYSTEMS
+            if name != "alkoxy-propionate-holdout"
+            for seed in ("173", "719")
+            for angle in (0, 30, 60)
+        }
+        if seen != expected or any(
+            j["calculation"] != "prepared_single_point" for j in jobs
+        ):
+            raise ValueError("A complete frozen prepared panel is required to fit")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("qm", type=Path)
@@ -81,15 +110,7 @@ def main():
     )
     args = p.parse_args()
     jobs = json.loads((args.qm / "manifest.json").read_text())
-    for job in jobs:
-        model, seed = job["name"].rsplit("-", 1)
-        smiles, path = SYSTEMS[model]
-        if (
-            job["smiles"] != smiles
-            or tuple(job["torsion"]) != path
-            or seed not in ("173", "719")
-        ):
-            raise ValueError("Unexpected test compound or scanned torsion")
+    check_design(jobs, training=args.coefficients is None)
     args.out.mkdir(parents=True, exist_ok=False)
     zero = args.out / "zero"
     zero.mkdir()
@@ -109,7 +130,12 @@ def main():
             [*b, r["qm_relative_kcal_mol"], r["mm_relative_kcal_mol"]]
         )
     if args.coefficients:
-        fit = json.loads(args.coefficients.read_text())["V3_kcal_mol"]
+        frozen = json.loads(args.coefficients.read_text())
+        if frozen["terms"] != list(map(list, TERMS)):
+            raise ValueError("Frozen torsion labels or order changed")
+        fit = frozen["V3_kcal_mol"]
+        if len(fit) != len(TERMS) or not np.isfinite(fit).all():
+            raise ValueError("Invalid frozen amplitudes")
     else:
         # Reference conformer 173 only. Reserve the independent 719 start and
         # both alkyl-substituted molecules; every scan has its own energy zero.
