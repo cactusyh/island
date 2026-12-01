@@ -111,7 +111,9 @@ EVIDENCE = {
     "model_status": "source_reconstruction_assignment_and_md_only",
     "source": "BOSS 2024 oplsaa.par atom rows 450–456: MePO3Me-",
     "source_sha256": SOURCE_SHA256,
-    "source_atom_charge_sigma_epsilon": SOURCE_ROWS,
+    "source_atom_charge_sigma_epsilon": {
+        str(k): list(v) for k, v in SOURCE_ROWS.items()
+    },
     "chemical_scope": "COP(=O)([O-])C only, including disconnected salts; no neutral DMMP, phosphine oxide or polymer phosphoester transfer",
     "bonded_basis": "native EMC c4/h1/o2/o1a/p4 classes, no missing bonded terms inferred",
     "physical_validation": "unqualified ionic condensed phase; inherited research extensions keep their own limitations",
