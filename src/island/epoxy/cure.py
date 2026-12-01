@@ -105,7 +105,8 @@ class CureConfig:
                     "Reaction monomers require one capped, closed-shell SMILES graph"
                 )
         if not self.template.substrates(Chem.MolFromSmiles(self.epoxy_smiles)):
-            raise ValueError("Substrate has no supported terminal reaction site")
+            site = "vinyl" if self.template == SILANE else "epoxide"
+            raise ValueError(f"Substrate has no supported terminal {site} reaction site")
         hardener = Chem.AddHs(Chem.MolFromSmiles(self.hardener_smiles))
         if not sum(map(len, self.template.donors(hardener).values())):
             raise ValueError("Hardener has no supported donor hydrogen")
