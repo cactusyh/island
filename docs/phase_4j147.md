@@ -1,6 +1,6 @@
 # J147：磷化学身份审计、源参数重建与 Si–X 边界
 
-新增可选择配置 `opls-methylphosphonate-v1`，严格限于 `COP(=O)([O-])C`（甲基甲基膦酸酯阴离子）及含该独立组分的盐。继承 J144 的 OPLS 配置，保留各历史研究扩展的限制。没有宣称支持中性 DMMP、膦氧化物或一般磷酸酯聚合物。
+新增可选择配置 `opls-methylphosphonate-v1`，严格限于 `COP(=O)([O-])C`（甲基膦酸单甲酯阴离子）及含该独立组分的盐。继承 J144 的 OPLS 配置，保留各历史研究扩展的限制。没有宣称支持中性 DMMP、膦氧化物或一般磷酸酯聚合物。
 
 ## 发现与修复
 
@@ -27,3 +27,5 @@ OPLS 新通过正确源阴离子及钠盐。GAFF/GAFF2 的阴离子图通过，�
 这只验证源身份、参数搬运与数值运行，不代表离子液体、溶剂化或凝聚相准确。GAFF/GAFF2 含 Si 仍没有此项目中经过核验的独立参数来源；不将 PCFF/OPLS 参数改名填入 GAFF。
 
 复现工具：`scripts/audit_j147_sources.py`、`scripts/check_j147_phosphonate.py`、`scripts/benchmark_silicon.py --panel docs/evidence/phase_4j147/panel.json`。证据位于 `evidence/phase_4j147/`，包括源身份审计、逐项结果、字段指纹、原生输入、数值检查及 J143–J147 相关 21 项回归结果。
+
+公开配方 `examples/validation/methylphosphonate_sodium_opls.json` 另验证 24 个阴离子与 24 个 Na⁺（312 个原子）的装盒、分配、NVT/NPT 及生产入口，总计 150 fs。该短程测试未平衡（最终温度约 210 K，目标 300 K），只证明工作流可运行，不用于物性判断。见 `salt-workflow.json` 及原生归档。阶段整合后的 22 项回归全部通过，记录在 `final-regression.log`。
