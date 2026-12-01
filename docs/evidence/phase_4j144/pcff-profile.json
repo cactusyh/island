@@ -1,0 +1,63 @@
+{
+  "profile": "pcff-benzyl-ester-research-v1",
+  "base": {
+    "cff/pcff/pcff.frc": "22974f591c98016c62e6986d8ca831713dbde38a203ed0e5805409b17fb00013",
+    "cff/pcff/pcff_templates.dat": "c43b923bab8e68cf534902c79e54de01b502e6e25dd653910ba2aa41f06c45e6"
+  },
+  "installed": {
+    "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+    "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+  },
+  "parent_profile": "pcff-vinyl-siloxane-v1",
+  "numerical_parameters_changed": true,
+  "model_status": "experimental_analogy_not_standard_pcff",
+  "oxygen_increment_e": -0.228621,
+  "reference": "J139 HF/6-31G* ESP; osk/sio directed increment",
+  "limitations": [
+    "Class-II equivalences inherited from native ether oxygen; bulk validation chemistry-specific"
+  ],
+  "research_extensions": [
+    {
+      "profile": "pcff-vinyl-siloxane-v1",
+      "parent": "pcff-silyl-ether-v1",
+      "parent_installed": {
+        "cff/pcff/pcff.frc": "df3abbf6da77ce9feb9d60f4166ac13234057e12bee07575979bc04cc1ce9872",
+        "cff/pcff/pcff_templates.dat": "b77f86c513d9f2d23507dd7bda6a45832499fde043cd75df4986e60787a2a816"
+      },
+      "evidence": {
+        "model_status": "research",
+        "method": "HF/6-31G* fragment electrostatic potential",
+        "vinyl_carbon_increment_e": -0.135242,
+        "field_precision_decimals": 4
+      }
+    },
+    {
+      "profile": "pcff-benzyl-ester-research-v1",
+      "parent": "pcff-vinyl-siloxane-v1",
+      "parent_installed": {
+        "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+        "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+      },
+      "evidence": {
+        "model_status": "experimental_analogy_not_standard_pcff",
+        "source": "Native PCFF c-c-o_2-c_1 proper and middle-bond/torsion cross term, version 2.1 reference 6",
+        "target": "cp-c-o_2-c_1",
+        "transfer": "Outer aliphatic C to benzenoid cp; central ester O-alkyl bond unchanged",
+        "physical_validation": "unqualified; conformational and liquid validation required",
+        "charge_LJ_and_14_model": "unchanged from parent"
+      }
+    }
+  ],
+  "parent_installed": {
+    "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+    "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+  },
+  "extension": {
+    "model_status": "experimental_analogy_not_standard_pcff",
+    "source": "Native PCFF c-c-o_2-c_1 proper and middle-bond/torsion cross term, version 2.1 reference 6",
+    "target": "cp-c-o_2-c_1",
+    "transfer": "Outer aliphatic C to benzenoid cp; central ester O-alkyl bond unchanged",
+    "physical_validation": "unqualified; conformational and liquid validation required",
+    "charge_LJ_and_14_model": "unchanged from parent"
+  }
+}

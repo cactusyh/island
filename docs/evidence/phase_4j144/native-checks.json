@@ -1,0 +1,862 @@
+[
+  {
+    "case": "formanilide",
+    "set": "transfer",
+    "smiles": "[H]C(=O)N([H])c1c([H])c([H])c([H])c([H])c1[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "failed",
+    "force": "unmeasured",
+    "md": "unmeasured",
+    "diagnostic": {
+      "error_type": "ForceFieldError",
+      "stage": "backend",
+      "elapsed_seconds": 3.7180528454482555,
+      "assignment_attempts": [
+        {
+          "traversal": "input",
+          "passed": false,
+          "seconds": 0.47489798069000244,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:18 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:18 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"O=C(N(c1c([H])c([H])c([H])c([H])c1[H])[H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"O=C(N(c1c([H])c([H])c([H])c([H])c1[H])[H])[H]\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "canonical",
+          "passed": false,
+          "seconds": 0.4656831622123718,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:18 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:18 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(=O)N([H])c1c([H])c([H])c([H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(=O)N([H])c1c([H])c([H])c([H])c([H])c1[H]\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [h1co:c3oam:n3am1:c3a].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "reverse",
+          "passed": false,
+          "seconds": 0.45883047208189964,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:19 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:19 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c([H])c([H])c1N([H])C([H])=O\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c([H])c([H])c1N([H])C([H])=O\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-1",
+          "passed": false,
+          "seconds": 0.4701007716357708,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:19 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:19 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C(=O)([H])N([H])c1c([H])c([H])c([H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C(=O)([H])N([H])c1c([H])c([H])c([H])c([H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [h1co:c3oam:n3am1:c3a].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-2",
+          "passed": false,
+          "seconds": 0.4799547530710697,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:20 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:20 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]N(c1c([H])c([H])c([H])c([H])c1[H])C(=O)[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]N(c1c([H])c([H])c([H])c([H])c1[H])C(=O)[H]\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-3",
+          "passed": false,
+          "seconds": 0.4435766115784645,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:20 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:20 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c([H])c([H])c1N(C([H])=O)[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c([H])c([H])c1N(C([H])=O)[H]\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-4",
+          "passed": false,
+          "seconds": 0.456732839345932,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:21 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:21 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c(N(C(=O)[H])[H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c(N(C(=O)[H])[H])c([H])c1[H]\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-5",
+          "passed": false,
+          "seconds": 0.4622921533882618,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:21 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:21 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"c1([H])c([H])c([H])c([H])c(N(C([H])=O)[H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c([H])c([H])c([H])c(N(C([H])=O)[H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        }
+      ],
+      "categories": [
+        "torsion"
+      ],
+      "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:21 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:21 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"c1([H])c([H])c([H])c([H])c(N(C([H])=O)[H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c([H])c([H])c([H])c(N(C([H])=O)[H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 16, l_g0 -> 16, mg_g0 -> 121.1384, m_g0 ->\n        121.1384, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 16}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n",
+      "source_sites": [],
+      "backend_sites": [],
+      "localization": "backend_did_not_identify_sites",
+      "environments": [],
+      "parameter_tuples": [
+        "coefficients found for [c3a:n3am1:c3oam:h1co]."
+      ]
+    },
+    "profile": "opls-siloxane-research-v1"
+  },
+  {
+    "case": "para-methyl",
+    "set": "transfer",
+    "smiles": "[H]C(=O)N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "failed",
+    "force": "unmeasured",
+    "md": "unmeasured",
+    "diagnostic": {
+      "error_type": "ForceFieldError",
+      "stage": "backend",
+      "elapsed_seconds": 3.74653460085392,
+      "assignment_attempts": [
+        {
+          "traversal": "input",
+          "passed": false,
+          "seconds": 0.46098602935671806,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:22 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:22 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"O=C(N(c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H])[H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"O=C(N(c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H])[H])[H]\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "canonical",
+          "passed": false,
+          "seconds": 0.4382128566503525,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:22 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:22 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(=O)N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(=O)N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [h1co:c3oam:n3am1:c3a].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "reverse",
+          "passed": false,
+          "seconds": 0.4711524397134781,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:22 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:22 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c(C([H])([H])[H])c([H])c([H])c1N([H])C([H])=O\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c(C([H])([H])[H])c([H])c([H])c1N([H])C([H])=O\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-1",
+          "passed": false,
+          "seconds": 0.45568661019206047,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:23 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:23 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C([H])(N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H])=O\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C([H])(N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H])=O\", depth\n          -> 8, charges -> field, charge -> 0, terminator -> false}, ndeletes\n        -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [h1co:c3oam:n3am1:c3a].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-2",
+          "passed": false,
+          "seconds": 0.5493213795125484,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:23 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:23 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"c1(C([H])([H])[H])c([H])c([H])c(N([H])C([H])=O)c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1(C([H])([H])[H])c([H])c([H])c(N([H])C([H])=O)c([H])c1[H]\", depth\n          -> 8, charges -> field, charge -> 0, terminator -> false}, ndeletes\n        -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-3",
+          "passed": false,
+          "seconds": 0.4568731524050236,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:24 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:24 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C([H])(c1c([H])c([H])c(N(C([H])=O)[H])c([H])c1[H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C([H])(c1c([H])c([H])c(N(C([H])=O)[H])c([H])c1[H])[H]\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-4",
+          "passed": false,
+          "seconds": 0.44828367605805397,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:24 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:24 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"O=C([H])N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"O=C([H])N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [h1co:c3oam:n3am1:c3a].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-5",
+          "passed": false,
+          "seconds": 0.45879044756293297,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:25 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:25 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"c1([H])c(N(C([H])=O)[H])c([H])c([H])c(C([H])([H])[H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c(N(C([H])=O)[H])c([H])c([H])c(C([H])([H])[H])c1[H]\", depth\n          -> 8, charges -> field, charge -> 0, terminator -> false}, ndeletes\n        -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        }
+      ],
+      "categories": [
+        "torsion"
+      ],
+      "diagnostic": "EMC emc_linux_x86_64 exited 255:\n(* EMC: Enhanced Monte Carlo simulations *)\n\nversion 9.4.4, build Oct  7 2026 14:22:56, date Tue Dec  1 12:23:25 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:25 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"opls/2024/opls-aa\", location1 ->\n        \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"c1([H])c(N(C([H])=O)[H])c([H])c([H])c(C([H])([H])[H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm\",\n        \n          \"/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.top\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c(N(C([H])=O)[H])c([H])c([H])c(C([H])([H])[H])c1[H]\", depth\n          -> 8, charges -> field, charge -> 0, terminator -> false}, ndeletes\n        -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: variables = {lg_g0 -> 19, l_g0 -> 19, mg_g0 -> 135.1652, m_g0 ->\n        135.1652, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 19}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/opls-siloxane-research-v1/opls/2024/opls-aa.prm'\nWarning: no torsion coefficients found for [c3a:n3am1:c3oam:h1co].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n",
+      "source_sites": [],
+      "backend_sites": [],
+      "localization": "backend_did_not_identify_sites",
+      "environments": [],
+      "parameter_tuples": [
+        "coefficients found for [c3a:n3am1:c3oam:h1co]."
+      ]
+    },
+    "profile": "opls-siloxane-research-v1"
+  },
+  {
+    "case": "ether",
+    "set": "control",
+    "smiles": "[H]C([H])([H])C([H])([H])OC([H])([H])C([H])([H])[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -2.7755575615628914e-17,
+    "counts": {
+      "atoms": 15,
+      "bonds": 14,
+      "angles": 25,
+      "dihedrals": 24
+    },
+    "max_force": 9.05562251362047,
+    "energies": [
+      0.305659585135171,
+      0.612264782593792,
+      0.652823216911945,
+      0.0,
+      0.727542906365855,
+      10.760635527627,
+      -14.4772998815837
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 163.666917153098,
+      "potential_kcal_mol": 4.155926829436407,
+      "pressure_atm": -134.9446435067661,
+      "density_g_cm3": 0.005704586130354598,
+      "box_A": [
+        29.775022968907,
+        26.51632436706907,
+        27.32807005944281
+      ],
+      "particles": 15,
+      "frames": 6
+    },
+    "profile": "opls-siloxane-research-v1"
+  },
+  {
+    "case": "sulfonamide",
+    "set": "control",
+    "smiles": "[H]N(C([H])([H])C([H])([H])[H])S(=O)(=O)C([H])([H])[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -5.551115123125783e-17,
+    "counts": {
+      "atoms": 16,
+      "bonds": 15,
+      "angles": 27,
+      "dihedrals": 30
+    },
+    "max_force": 17.77054331400963,
+    "energies": [
+      0.275449891451594,
+      0.989068240118298,
+      -4.47195333178068,
+      0.0,
+      -0.423990678832898,
+      166.496679216288,
+      -255.235778064847
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 180.1991780005481,
+      "potential_kcal_mol": -90.98853651655283,
+      "pressure_atm": -75.62846638174162,
+      "density_g_cm3": 0.009058261871560511,
+      "box_A": [
+        30.234434989271257,
+        27.57460858693095,
+        27.08430279442417
+      ],
+      "particles": 16,
+      "frames": 6
+    },
+    "profile": "opls-siloxane-research-v1"
+  },
+  {
+    "case": "formanilide",
+    "set": "transfer",
+    "smiles": "[H]C(=O)N([H])c1c([H])c([H])c([H])c([H])c1[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": 0.0,
+    "counts": {
+      "atoms": 16,
+      "bonds": 16,
+      "angles": 24,
+      "dihedrals": 32
+    },
+    "max_force": 39.57133141020755,
+    "energies": [
+      1.37649237352559,
+      2.63090728159207,
+      4.51703563442152e-10,
+      0.0,
+      8.03881644820993,
+      37.3574525367856,
+      -45.3077092768988
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 79.98547491026454,
+      "potential_kcal_mol": 11.85297995559021,
+      "pressure_atm": 108.1972458755558,
+      "density_g_cm3": 0.008787225748562225,
+      "box_A": [
+        29.9980013112937,
+        29.09376632172541,
+        26.229308593269558
+      ],
+      "particles": 16,
+      "frames": 6
+    },
+    "profile": "opls-aryl-formamide-research-v1",
+    "numerical": {
+      "permutation_force_max_error": 2.842170943040401e-14,
+      "permutation_energy_component_max_error": 9.769962616701378e-15,
+      "force_gradient_max_error": 3.6268961629698504e-06,
+      "gradient_atom_id": 1,
+      "gradient_step_A": 0.0001,
+      "ewald_accuracy": 1e-10,
+      "coulomb_table": false,
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+        "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+      },
+      "energy_kcal_mol": 8.281295660310818
+    }
+  },
+  {
+    "case": "para-methyl",
+    "set": "transfer",
+    "smiles": "[H]C(=O)N([H])c1c([H])c([H])c(C([H])([H])[H])c([H])c1[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": 0.0,
+    "counts": {
+      "atoms": 19,
+      "bonds": 19,
+      "angles": 30,
+      "dihedrals": 38
+    },
+    "max_force": 47.23529809002882,
+    "energies": [
+      1.37686895566111,
+      2.78451239852879,
+      0.0370429164712243,
+      0.0,
+      8.01391678023882,
+      34.2346930698636,
+      -44.3547274209584
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 184.7765637527027,
+      "potential_kcal_mol": 6.168168676028711,
+      "pressure_atm": -5.640987724074409,
+      "density_g_cm3": 0.0096394213896518,
+      "box_A": [
+        32.07242569477622,
+        28.37071291255608,
+        25.589448612773417
+      ],
+      "particles": 19,
+      "frames": 6
+    },
+    "profile": "opls-aryl-formamide-research-v1",
+    "numerical": {
+      "permutation_force_max_error": 1.4210854715202004e-14,
+      "permutation_energy_component_max_error": 9.947598300641403e-14,
+      "force_gradient_max_error": 5.039421413499667e-06,
+      "gradient_atom_id": 1,
+      "gradient_step_A": 0.0001,
+      "ewald_accuracy": 1e-10,
+      "coulomb_table": false,
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+        "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+      },
+      "energy_kcal_mol": 12.405814733726281
+    }
+  },
+  {
+    "case": "ether",
+    "set": "control",
+    "smiles": "[H]C([H])([H])C([H])([H])OC([H])([H])C([H])([H])[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -2.7755575615628914e-17,
+    "counts": {
+      "atoms": 15,
+      "bonds": 14,
+      "angles": 25,
+      "dihedrals": 24
+    },
+    "max_force": 9.05562251362047,
+    "energies": [
+      0.305659585135171,
+      0.612264782593792,
+      0.652823216911945,
+      0.0,
+      0.727542906365855,
+      10.760635527627,
+      -14.4772998815837
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 163.666917153098,
+      "potential_kcal_mol": 4.155926829436407,
+      "pressure_atm": -134.9446435067661,
+      "density_g_cm3": 0.005704586130354598,
+      "box_A": [
+        29.775022968907,
+        26.51632436706907,
+        27.32807005944281
+      ],
+      "particles": 15,
+      "frames": 6
+    },
+    "profile": "opls-aryl-formamide-research-v1"
+  },
+  {
+    "case": "sulfonamide",
+    "set": "control",
+    "smiles": "[H]N(C([H])([H])C([H])([H])[H])S(=O)(=O)C([H])([H])[H]",
+    "field": "opls",
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -5.551115123125783e-17,
+    "counts": {
+      "atoms": 16,
+      "bonds": 15,
+      "angles": 27,
+      "dihedrals": 30
+    },
+    "max_force": 17.77054331400963,
+    "energies": [
+      0.275449891451594,
+      0.989068240118298,
+      -4.47195333178068,
+      0.0,
+      -0.423990678832898,
+      166.496679216288,
+      -255.235778064847
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 180.1991780005481,
+      "potential_kcal_mol": -90.98853651655283,
+      "pressure_atm": -75.62846638174162,
+      "density_g_cm3": 0.009058261871560511,
+      "box_A": [
+        30.234434989271257,
+        27.57460858693095,
+        27.08430279442417
+      ],
+      "particles": 16,
+      "frames": 6
+    },
+    "profile": "opls-aryl-formamide-research-v1"
+  },
+  {
+    "case": "benzyl-acetate",
+    "set": "transfer",
+    "smiles": "[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c1[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "failed",
+    "force": "unmeasured",
+    "md": "unmeasured",
+    "diagnostic": {
+      "error_type": "ForceFieldError",
+      "stage": "backend",
+      "elapsed_seconds": 4.241878978908062,
+      "assignment_attempts": [
+        {
+          "traversal": "input",
+          "passed": false,
+          "seconds": 0.41975654289126396,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n, date Tue Dec  1 12:23:44 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:44 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C(C(=O)OC(c1c([H])c([H])c([H])c([H])c1[H])([H])[H])([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C(C(=O)OC(c1c([H])c([H])c([H])c([H])c1[H])([H])[H])([H])([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "canonical",
+          "passed": false,
+          "seconds": 0.44870566949248314,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:44 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:44 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c1[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "reverse",
+          "passed": false,
+          "seconds": 0.42712677270174026,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:45 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:45 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c([H])c([H])c1C([H])([H])OC(=O)C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c([H])c([H])c1C([H])([H])OC(=O)C([H])([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-1",
+          "passed": false,
+          "seconds": 0.6591293662786484,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n, date Tue Dec  1 12:23:45 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:45 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C(=O)(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C(=O)(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])C([H])([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-2",
+          "passed": false,
+          "seconds": 0.4723108969628811,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:46 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:46 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c([H])c1[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-3",
+          "passed": false,
+          "seconds": 0.6893156506121159,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:46 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:46 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c([H])c(C(OC(=O)C([H])([H])[H])([H])[H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c([H])c(C(OC(=O)C([H])([H])[H])([H])[H])c1[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-4",
+          "passed": false,
+          "seconds": 0.49712086096405983,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n, date Tue Dec  1 12:23:47 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:47 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C([H])(C(=O)OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C([H])(C(=O)OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-5",
+          "passed": false,
+          "seconds": 0.6220666505396366,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:47 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:47 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(C(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])=O)([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(C(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])=O)([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        }
+      ],
+      "categories": [
+        "torsion"
+      ],
+      "diagnostic": "EMC emc_linux_x86_64 exited 255:\n2:56, date Tue Dec  1 12:23:47 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:47 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(C(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])=O)([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(C(OC([H])(c1c([H])c([H])c([H])c([H])c1[H])[H])=O)([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 21, l_g0 -> 21, mg_g0 -> 150.17885, m_g0 ->\n        150.17885, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 21}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n",
+      "source_sites": [],
+      "backend_sites": [],
+      "localization": "backend_did_not_identify_sites",
+      "environments": [],
+      "parameter_tuples": [
+        "coefficients found for [c_1:o_2:c:cp]."
+      ]
+    },
+    "profile": "pcff-vinyl-siloxane-v1"
+  },
+  {
+    "case": "benzyl-propionate",
+    "set": "transfer",
+    "smiles": "[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])C([H])([H])[H])c([H])c1[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "failed",
+    "force": "unmeasured",
+    "md": "unmeasured",
+    "diagnostic": {
+      "error_type": "ForceFieldError",
+      "stage": "backend",
+      "elapsed_seconds": 3.6023054756224155,
+      "assignment_attempts": [
+        {
+          "traversal": "input",
+          "passed": false,
+          "seconds": 0.4867938756942749,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n23:48 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:48 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C(C(C(=O)OC(c1c([H])c([H])c([H])c([H])c1[H])([H])[H])([H])[H])([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C(C(C(=O)OC(c1c([H])c([H])c([H])c([H])c1[H])([H])[H])([H])[H])([H])([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "canonical",
+          "passed": false,
+          "seconds": 0.49232883378863335,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:48 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:48 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])C([H])([H])[H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])C([H])([H])[H])c([H])c1[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "reverse",
+          "passed": false,
+          "seconds": 0.4198346696794033,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:49 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:49 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c([H])c([H])c([H])c1C([H])([H])OC(=O)C([H])([H])C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c([H])c([H])c([H])c1C([H])([H])OC(=O)C([H])([H])C([H])([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-1",
+          "passed": false,
+          "seconds": 0.4538569189608097,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n23:49 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:49 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C([H])([H])(C(=O)OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C([H])([H])(C(=O)OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])C([H])([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-2",
+          "passed": false,
+          "seconds": 0.4277954436838627,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:50 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:50 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]c1c([H])c(C([H])([H])OC(=O)C([H])(C([H])([H])[H])[H])c([H])c([H])c1[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]c1c([H])c(C([H])([H])OC(=O)C([H])(C([H])([H])[H])[H])c([H])c([H])c1[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-3",
+          "passed": false,
+          "seconds": 0.42781826853752136,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:50 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:50 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C([H])(C([H])(C(=O)OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])[H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C([H])(C([H])(C(=O)OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])[H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-4",
+          "passed": false,
+          "seconds": 0.4395144619047642,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n23:51 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:51 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"C([H])(C([H])([H])C(OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])=O)([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"C([H])(C([H])([H])C(OC([H])([H])c1c([H])c([H])c([H])c([H])c1[H])=O)([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [c_1:o_2:c:cp].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        },
+        {
+          "traversal": "permuted-5",
+          "passed": false,
+          "seconds": 0.44732755795121193,
+          "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:51 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:51 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(c1c([H])c([H])c([H])c([H])c1[H])([H])OC(=O)C([H])([H])C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(c1c([H])c([H])c([H])c([H])c1[H])([H])OC(=O)C([H])([H])C([H])([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n"
+        }
+      ],
+      "categories": [
+        "torsion"
+      ],
+      "diagnostic": "EMC emc_linux_x86_64 exited 255:\n 12:23:51 2026\n\nvalid until Jun 30, 2027\n\nInfo: script v1.0 started at Tue Dec  1 12:23:51 2026\nInfo: variables = {seed -> 2026, ntotal -> 10000, fshape -> 1, output ->\n        \"chain\", field -> \"cff/pcff/pcff\", location1 ->\n        \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/\", nav ->\n        0.6022141179, temperature -> 300, radius -> 5, nrelax -> 100, \n        weight_nonbond -> 0.0001, weight_bond -> 0.0001, weight_focus -> 1, \n        cutoff -> 9.5, charge_cutoff -> 9.5, kappa -> 4, density1 -> 0.03, \n        lprevious -> 0, lphase -> 0, f_g0 -> 1, chem_g0 ->\n        \"[H]C(c1c([H])c([H])c([H])c([H])c1[H])([H])OC(=O)C([H])([H])C([H])([H])[H]\"}\nInfo: output = \n      {detail -> 3, wide -> false, expand -> false, math -> true, reduced ->\n        false, info -> true, strict -> true, warning -> true, message -> true,\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> pcff, mode -> cff, style -> none, name ->\n        {\"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc\",\n        \n          \"/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff_templates.dat\"\n      }, compress -> false, error -> true, debug -> false, check -> {atomistic\n          -> true, charge -> true}}\nInfo: importing '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: duplicate field.bond entry 40 [c:c] omitted.\nWarning: duplicate field.bond entry 51 [c:h] omitted.\nWarning: duplicate field.bond entry 62 [c:o_2] omitted.\nWarning: duplicate field.bond entry 176 [c=:c=1] omitted.\nWarning: duplicate field.bond entry 328 [c_1:o_1] omitted.\nWarning: duplicate field.bond entry 364 [cp:cp] omitted.\nWarning: duplicate field.bond entry 365 [cp:cp] omitted.\nWarning: duplicate field.bond entry 367 [cp:h] omitted.\nWarning: duplicate field.bond entry 689 [o:p] omitted.\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"[H]C(c1c([H])c([H])c([H])c([H])c1[H])([H])OC(=O)C([H])([H])C([H])([H])[H]\",\n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: variables = {lg_g0 -> 24, l_g0 -> 24, mg_g0 -> 164.20594, m_g0 ->\n        164.20594, n_g0 -> 1, ntotal -> 0, mtotal -> 0, vtotal -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nInfo: simulation = {units -> {permittivity -> 1, seed -> seed}, types -> {\n          coulomb -> {pair -> {active -> true, cutoff -> charge_cutoff}}}}\nInfo: clusters = {progress -> none, nbodys -> 0, nclusters -> 1, \n        cluster -> {id -> g0, system -> main, n -> 1, group -> g0}, ngrafts ->\n        0, npolymers -> 0}\n      delta = {systems -> 1, bodies -> 0, clusters -> 1, sites -> 24}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j144/paired-check/pcff-vinyl-siloxane-v1/cff/pcff/pcff.frc'\nWarning: no torsion coefficients found for [cp:c:o_2:c_1].\nError: core/script/field/entry.c:651 ScriptFieldEntryApply:\n       Missing force field parameters.\n       Program aborted.\n\n",
+      "source_sites": [],
+      "backend_sites": [],
+      "localization": "backend_did_not_identify_sites",
+      "environments": [],
+      "parameter_tuples": [
+        "coefficients found for [cp:c:o_2:c_1]."
+      ]
+    },
+    "profile": "pcff-vinyl-siloxane-v1"
+  },
+  {
+    "case": "ethyl-acetate",
+    "set": "control",
+    "smiles": "[H]C([H])([H])C(=O)OC([H])([H])C([H])([H])[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -2.0816681711721685e-16,
+    "counts": {
+      "atoms": 14,
+      "bonds": 13,
+      "angles": 22,
+      "dihedrals": 20,
+      "impropers": 13
+    },
+    "max_force": 39.40345125727377,
+    "energies": [
+      0.681208618664729,
+      2.63150137506475,
+      -7.39481480190583,
+      -0.0318273087830092,
+      2.94035612694867,
+      26.5612047428691,
+      -55.0537944546385
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 139.1517864300241,
+      "potential_kcal_mol": -25.24846933896461,
+      "pressure_atm": -75.58272256834627,
+      "density_g_cm3": 0.006659052683501922,
+      "box_A": [
+        29.79673155994684,
+        26.88739933884721,
+        27.423973798481292
+      ],
+      "particles": 14,
+      "frames": 6
+    },
+    "profile": "pcff-vinyl-siloxane-v1"
+  },
+  {
+    "case": "benzyl-acetate",
+    "set": "transfer",
+    "smiles": "[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])[H])c([H])c1[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -1.5265566588595902e-16,
+    "counts": {
+      "atoms": 21,
+      "bonds": 21,
+      "angles": 34,
+      "dihedrals": 41,
+      "impropers": 15
+    },
+    "max_force": 45.05307323643424,
+    "energies": [
+      2.00952634000511,
+      3.11952128142894,
+      -5.4398904927069,
+      -0.0245188160450891,
+      7.62327741040679,
+      42.2209146323926,
+      -60.6027014542113
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 136.4835037748406,
+      "potential_kcal_mol": -4.254986257079477,
+      "pressure_atm": -113.1734272012213,
+      "density_g_cm3": 0.009741816352996958,
+      "box_A": [
+        32.081184056407764,
+        28.20199067880819,
+        28.2935695428854
+      ],
+      "particles": 21,
+      "frames": 6
+    },
+    "profile": "pcff-benzyl-ester-research-v1",
+    "numerical": {
+      "permutation_force_max_error": 1.0658141036401503e-14,
+      "permutation_energy_component_max_error": 9.947598300641403e-14,
+      "force_gradient_max_error": 2.543235697949342e-05,
+      "gradient_atom_id": 3,
+      "gradient_step_A": 0.0001,
+      "ewald_accuracy": 1e-10,
+      "coulomb_table": false,
+      "field_sha256": {
+        "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+        "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+      },
+      "energy_kcal_mol": -2.605239374396234
+    }
+  },
+  {
+    "case": "benzyl-propionate",
+    "set": "transfer",
+    "smiles": "[H]c1c([H])c([H])c(C([H])([H])OC(=O)C([H])([H])C([H])([H])[H])c([H])c1[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -1.5265566588595902e-16,
+    "counts": {
+      "atoms": 24,
+      "bonds": 24,
+      "angles": 40,
+      "dihedrals": 50,
+      "impropers": 19
+    },
+    "max_force": 27.43942256092511,
+    "energies": [
+      1.92561796648345,
+      3.03555575093267,
+      -3.57183421676579,
+      0.0127745722009771,
+      8.52300499202922,
+      65.5838675744856,
+      -62.1684886001778
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 137.7142501566849,
+      "potential_kcal_mol": 22.03428659457026,
+      "pressure_atm": -43.97556162938566,
+      "density_g_cm3": 0.0102321606371651,
+      "box_A": [
+        33.034167062593,
+        28.791651201007852,
+        28.018226374888513
+      ],
+      "particles": 24,
+      "frames": 6
+    },
+    "profile": "pcff-benzyl-ester-research-v1",
+    "numerical": {
+      "permutation_force_max_error": 2.1316282072803006e-14,
+      "permutation_energy_component_max_error": 0.0,
+      "force_gradient_max_error": 1.2799385803674568e-05,
+      "gradient_atom_id": 4,
+      "gradient_step_A": 0.0001,
+      "ewald_accuracy": 1e-10,
+      "coulomb_table": false,
+      "field_sha256": {
+        "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+        "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+      },
+      "energy_kcal_mol": 22.80289140331425
+    }
+  },
+  {
+    "case": "ethyl-acetate",
+    "set": "control",
+    "smiles": "[H]C([H])([H])C(=O)OC([H])([H])C([H])([H])[H]",
+    "field": "pcff",
+    "field_sha256": {
+      "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "assignment": "passed",
+    "force": "passed",
+    "md": "passed",
+    "net_charge": -2.0816681711721685e-16,
+    "counts": {
+      "atoms": 14,
+      "bonds": 13,
+      "angles": 22,
+      "dihedrals": 20,
+      "impropers": 13
+    },
+    "max_force": 39.40345125727377,
+    "energies": [
+      0.681208618664729,
+      2.63150137506475,
+      -7.39481480190583,
+      -0.0318273087830092,
+      2.94035612694867,
+      26.5612047428691,
+      -55.0537944546385
+    ],
+    "segment": {
+      "steps": 50,
+      "time_fs": 25.0,
+      "ensemble": "nvt",
+      "temperature_k": 139.1517864300241,
+      "potential_kcal_mol": -25.24846933896461,
+      "pressure_atm": -75.58272256834627,
+      "density_g_cm3": 0.006659052683501922,
+      "box_A": [
+        29.79673155994684,
+        26.88739933884721,
+        27.423973798481292
+      ],
+      "particles": 14,
+      "frames": 6
+    },
+    "profile": "pcff-benzyl-ester-research-v1"
+  }
+]

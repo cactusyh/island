@@ -1,0 +1,969 @@
+{
+  "profile": {
+    "profile": "opls-aryl-formamide-research-v1",
+    "base": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "a0becae1a8f4d9faf9a419d8cc626ce44c2fb6b364838607dc1aa11c8aeba469",
+      "opls/2024/opls-aa.top": "f46d83cc2da20d803a9f24f0aa5ac2ca1393d027d20e845c352d7516c42acbc1"
+    },
+    "installed": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "27b5bd334bc91245072499d73b625fe0a491311cf2b82f2eeab33e1071448adb",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "numerical_parameters_changed": true,
+    "additional_source": {
+      "asset": "opls/2024/src/oplsaa.par",
+      "sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+      "atom_rows": {
+        "135": "135 06 CT   -0.18      3.500     0.066     CH3    all-atom C: alkanes  ALL-ATOM",
+        "140": "140 01 HC    0.06      2.500     0.030     H      all-atom H: alkanes",
+        "141": "141 06 CM    0.000     3.550     0.076     alkene C (R2-C=) all atom",
+        "142": "142 06 CM   -0.115     3.550     0.076     alkene C (RH-C=) all atom",
+        "143": "143 06 CM   -0.230     3.550     0.076     alkene C (H2-C=) all atom",
+        "144": "144 01 HC    0.115     2.420     0.030     alkene H (H-C=)  all atom",
+        "145": "145 06 CA   -0.115     3.550     0.070     Benzene C - 12 site JACS,112,4768-90",
+        "146": "146 01 HA    0.115     2.420     0.030     Benzene H - 12 site        \"",
+        "235": "235 06 C     0.500     3.750     0.105     C: C=O in amide.   Acyl R in amides",
+        "236": "236 08 O    -0.500     2.960     0.210     O: C=O in amide.   is neutral - use",
+        "239": "239 07 N    -0.140     3.250     0.170     N: tertiary amide   NEW TERT AMIDE PARAMETERS:",
+        "243": "243 06 CT   -0.110     3.500     0.066     C on N: tertiary  N-Me amide",
+        "760": "760 07 NO    0.54     3.25      0.12       N in nitro R-NO2",
+        "761": "761 08 ON   -0.37     2.96      0.17       O in nitro R-NO2",
+        "762": "762 06 CT    0.02     3.500     0.066      CT-NO2 nitromethane",
+        "763": "763 01 HC    0.06     2.500     0.015      HC-CT-NO2 alpha-H in nitroalkanes",
+        "764": "764 06 CT    0.08     3.500     0.066      CT-NO2 nitroethane",
+        "765": "765 06 CT    0.14     3.500     0.066      CT-NO2 2-nitropropane",
+        "766": "766 06 CT    0.20     3.500     0.066      CT-NO2 2-methyl-2-nitropropane",
+        "767": "767 07 NO    0.65     3.25      0.12       N in nitro Ar-NO2",
+        "768": "768 06 CA    0.09     3.550     0.070      C(NO2) nitrobenzene",
+        "987": "987 07 N    -0.025     3.250     0.170     N: N-methyl,N-phenylacetamide",
+        "988": "988 06 CA   -0.045     3.550     0.070     ipso C in N-methyl,N-phenylacetamide",
+        "753": "753 07 NZ   -0.560    3.200     0.170      N IN RCN  all-atom nitriles",
+        "754": "754 06 CZ    0.460    3.300     0.066      C IN RCN     \"",
+        "755": "755 06 CT   -0.080    3.300     0.066      C of CH3 in  CH3CN",
+        "756": "756 06 CT   -0.020    3.300     0.066      C of CH2 in RCH2CN",
+        "757": "757 06 CT    0.040    3.300     0.066      C of CH  in R2CHCN",
+        "758": "758 06 CT    0.100    3.300     0.066      C of C   in R3CCN",
+        "759": "759 01 HC    0.06     2.500     0.015      HC-CT-CN alpha-H in nitriles",
+        "718": "718 06 CA    0.220    3.550     0.070      C(F)  fluorobenzene",
+        "719": "719 09 F    -0.220    2.850     0.061      F     fluorobenzene",
+        "720": "720 06 CA    0.130    3.550     0.070      C(F)  hexafluorobenzene",
+        "721": "721 09 F    -0.130    2.850     0.061      F     hexafluorobenzene",
+        "727": "727 06 CA    0.200    3.550     0.070      C(F)  difluorobenzenes",
+        "728": "728 09 F    -0.200    2.850     0.061      F     difluorobenzenes",
+        "729": "729 06 CA    0.200    3.550     0.070      C(Br) bromobenzene",
+        "730": "730 35 Br   -0.200    3.470     0.470      Br    bromobenzene",
+        "251": "251 07 N    -0.490     3.250     0.170     N   in imide",
+        "252": "252 06 C     0.420     3.750     0.105     C(=O) in imide",
+        "253": "253 08 O    -0.420     2.960     0.210     O   in imide",
+        "254": "254 01 H     0.370     0.000     0.000     H(N) in imide",
+        "255": "255 01 HC    0.060     2.500     0.020     H(C) in formimide",
+        "256": "256 06 CT   -0.120     3.500     0.066     C in CH3  imide",
+        "257": "257 06 CT   -0.060     3.500     0.066     C in RCH2 imide",
+        "258": "258 06 CT    0.000     3.500     0.066     C in R2CH imide",
+        "259": "259 06 CT    0.060     3.500     0.066     C in R3C  imide",
+        "520": "520 07 NC   -0.678    3.250     0.170      N   in pyridine 6-31G*",
+        "521": "521 06 CA    0.473    3.550     0.070      C1  in pyridine CHELPG",
+        "522": "522 06 CA   -0.447    3.550     0.070      C2  in pyridine charges",
+        "523": "523 06 CA    0.227    3.550     0.070      C3  in pyridine for",
+        "524": "524 01 HA    0.012    2.420     0.030      H1  in pyridine 520-656",
+        "525": "525 01 HA    0.155    2.420     0.030      H2  in pyridine",
+        "526": "526 01 HA    0.065    2.420     0.030      H3  in pyridine",
+        "186": "186 08 OS   -0.400     2.900     0.140     O: acetal ether O",
+        "189": "189 06 CO    0.200     3.500     0.066     C(H2O2): acetal OCH2O",
+        "190": "190 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCH2O",
+        "193": "193 06 CO    0.300     3.500     0.066     C(HCO2): acetal OCHRO",
+        "194": "194 01 HC    0.100     2.500     0.030     H(CHO2): acetal OCHRO",
+        "197": "197 06 CO    0.400     3.500     0.066     C(C2O2): acetal OCRRO",
+        "260": "260 06 CA    0.035     3.550     0.070     C(CN)  benzonitrile",
+        "261": "261 06 CZ    0.395     3.650     0.150     C(N)   benzonitrile",
+        "262": "262 07 NZ   -0.430     3.200     0.170     N      benzonitrile"
+      },
+      "derivation": {
+        "aryl_tertiary_amide_N": "-0.07 + 0.045 = -0.025 (987)",
+        "aryl_tertiary_amide_ipso_C": "-0.045 (988)",
+        "nitro_aryl_N": "2 * 0.37 - 0.09 = 0.65 (767)",
+        "nitro_alkyl_N": "2 * 0.37 - 0.20 = 0.54 (760)",
+        "nitro_O": "-0.37 (761), both resonance-equivalent O atoms",
+        "nitro_alpha_C": "0.20 - 0.06 * hydrogen_count (762,764-766)",
+        "nitro_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (763)",
+        "nitrile_N": "-0.56 (753)",
+        "nitrile_C": "0.56 - 0.10 = 0.46 (754)",
+        "nitrile_alpha_C": "0.10 - 0.06 * hydrogen_count (755-758); sigma=3.3, epsilon=0.066",
+        "nitrile_alpha_H": "q=0.06, sigma=2.5, epsilon=0.015 (759)",
+        "aromatic_F": "-0.22 (719), -0.20 (728), -0.13 (721) for 1,2,6 F per ring",
+        "aromatic_C_F": "equal and opposite increment; rows 718,727,720",
+        "aromatic_F_LJ": "sigma=2.85, epsilon=0.061 (719,728,721)",
+        "aromatic_ring_torsion": "165: V2=7.25; F-CA-CA-F and F-CA-CA-CT are explicit instances",
+        "bromobenzene": "C/Br: +0.2/-0.2; source 729/730; Br sigma=3.47 epsilon=0.47",
+        "bromobenzene_transfer": "one Br per isolated benzene; other substituents H or saturated C",
+        "bromobenzene_junction": "165: V2=7.25; explicit Br-CA-CA-CT instance",
+        "NH_succinimide": "Native IMID increments/types transferred to a saturated five-membered N-H imide. N=-0.49; H(N)=0.37; C(O)=0.42; O=-0.42; alpha C=0.06-0.06*nH. No new coefficients; N-substituted, aromatic-fused and unsaturated imides excluded.",
+        "pyridine": {
+          "charge_source": "Tabulated pyridine CHELPG/6-31G* rows 520-526; not CM1A or a new QM calculation",
+          "nitrogen": "2*(-0.339)=-0.678",
+          "ortho_C": "0.339+0.146-0.012=0.473",
+          "meta_C": "-0.146-0.146-0.155=-0.447",
+          "para_C": "2*0.146-0.065=0.227",
+          "hydrogens": "ortho=0.012, meta=0.155, para=0.065",
+          "bonded_aliases": "native CA/NC/HA represented by c3a/n2a6/h1a; no new bonded coefficients",
+          "domain": "Unsubstituted neutral isolated pyridine only; no pyridyl polymer or ion model"
+        },
+        "saturated_ring_acetals": {
+          "charge": "C(O2)=0.4-0.1*nH; H(CO2)=0.1; ether O=-0.4",
+          "domain": "Saturated 5-8 member cyclic acetals, H/saturated-C substituents; no new hemiacetal, sugar, aromatic acetal or carbonate model",
+          "transfer": "Native c4o2/o2e increments and bonded terms; remaining missing junctions are errors"
+        }
+      },
+      "bonded_terms_changed": true,
+      "torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring"
+      ],
+      "added_bonded_terms": [
+        "F-CA-CA-F",
+        "F-CA-CA-CT",
+        "Br-CA-CA-CT"
+      ],
+      "rule_depth": {
+        "old": 5,
+        "new": 6
+      },
+      "v8_changes": {
+        "typing_only": true,
+        "scientific_validation": "not_established"
+      },
+      "pyridine_torsion_rows": [
+        "165   0.0       7.250     0.0       0.0        ??-CA-CA-??     in aromatic ring",
+        "165   0.0       7.250     0.0       0.0        ??-NC-CA-??"
+      ],
+      "v9_changes": {
+        "new_bonded_coefficients": false,
+        "physical_validation": "not_established"
+      },
+      "v10_changes": {
+        "numerical_changes_relative_to_v9": false,
+        "typing": "Cyclic acetals/quaternary ether C; restrict unreachable v4 aryl-amine alpha C/H rules",
+        "physical_validation": "not_established"
+      },
+      "inherited_j125_extension": {
+        "identity": "opls-nitrile-fit-v1",
+        "status": "experimental_qm_fit_not_standard_opls",
+        "transfers": [
+          {
+            "id": "diaryl_ketone",
+            "target": [
+              "c3a",
+              "c3a",
+              "c3o",
+              "c3a"
+            ],
+            "donor": "206   0.0       0.2       0.0       0.0        CA-CA-C -CT     aryl ketone",
+            "coefficients": [
+              0.0,
+              0.2,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain aryl-carbonyl V2 when the other carbonyl substituent changes CT to CA; coupled conjugation is not refitted"
+          },
+          {
+            "id": "aryl_benzoate",
+            "target": [
+              "c3a",
+              "c3o",
+              "o2",
+              "c3a"
+            ],
+            "donor": "211   4.000     5.000     0.00      0.0        CA-C -OS-CT     benzoic esters",
+            "coefficients": [
+              4.0,
+              5.0,
+              0.0,
+              0.0
+            ],
+            "rationale": "Retain benzoate C-O coefficients on replacing the O-alkyl substituent with aryl; phenyl acetate has a different V1, so this is an explicit hypothesis"
+          }
+        ],
+        "charge_LJ_and_14_model": "unchanged_native_EMC_OPLS",
+        "fitted": true,
+        "physical_validation": "not_established",
+        "limitations": "Conditional small-molecule bend calibration only; no new types. Native aromatic nitrile types receive this angle, but untested substitutions/polymers are extrapolations. Inherited aryl-junction analogies remain experimental; no N-substituted imide extension or bulk validation.",
+        "parent": "opls-junction-research-v2",
+        "terminal_nitrile": {
+          "target": [
+            "c3a",
+            "c3a",
+            "c2n",
+            "n1"
+          ],
+          "coefficients": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_convention": "242   0.0       0.0       0.0       0.0        ??-CT-CZ-NZ     nitriles",
+          "classification": "explicit_terminal_axis_convention_transfer",
+          "exact_aromatic_source_row": false,
+          "bonded_source": {
+            "asset": "opls/2024/src/oplsaa.sb",
+            "sha256": "9bcb1b73c1cc28983063406c6f8be921971ebbe5e24adf00dfa365afcffa6c49",
+            "rows": [
+              "CA-CZ 400.       1.451        wlj 9/98",
+              "CZ-NZ 650.       1.157        wlj 9/98",
+              "CA-CZ-NZ   150.        180.     wlj"
+            ]
+          },
+          "rationale": "Retain explicit terminal-axis proper topology and 1-4 paths; the aromatic bend is separately calibrated by J125, not a recovered source angle",
+          "charge_and_LJ": "Unchanged native benzonitrile 260-262; not the aliphatic nitrile model",
+          "domain": "Existing c3a-c3a-c2na-n1 typing only; no new heteroaromatic, conjugated, charged or imide types"
+        },
+        "bend_fit": {
+          "target": [
+            "c3a",
+            "c2n",
+            "n1"
+          ],
+          "K_kcal_mol_rad2": 27.54867,
+          "theta0_deg": 180.0,
+          "energy_convention": "E=K*(theta-pi)^2, theta in radians, no factor 1/2",
+          "method": "B3LYP-D3BJ/def2-SVP same-geometry single points; residual one-parameter least squares on actual QM angles",
+          "training": "benzonitrile 5/10 degrees, two azimuths each, four points",
+          "holdout": "benzonitrile 20 degrees and all six nonzero methoxybenzonitrile points; inspected during diagnosis, NOT blind",
+          "reference_comparison_sha256": "ac2163fd063456595c6a01411bc33b96207a21413e9f89bb134431d25e748cc7",
+          "reproduction": "scripts/fit_j125_nitrile.py; docs/evidence/phase_4j125/fit.json",
+          "unchanged": "typing, charge, LJ, bonds, other angles, proper/improper, 1-4 scaling and mixing"
+        }
+      },
+      "research_extension": {
+        "status": "experimental_qm_fit_not_standard_opls",
+        "identity": "opls-imide-research-v1",
+        "parent": "opls-nitrile-fit-v1",
+        "bond_charge_increments_e": {
+          "sm": [
+            0.4939,
+            0.0317,
+            -0.0515,
+            0.1934
+          ],
+          "sa": [
+            0.4939,
+            0.0317,
+            -0.0515,
+            0.1045
+          ],
+          "pm": [
+            0.4939,
+            0.0317,
+            -0.0791,
+            0.1934
+          ],
+          "pa": [
+            0.4939,
+            0.0317,
+            -0.0791,
+            0.1045
+          ],
+          "ph": [
+            0.4939,
+            0.0317,
+            -0.0791,
+            0.338
+          ],
+          "dm": [
+            0.4939,
+            0.0317,
+            -0.0436,
+            0.1934
+          ],
+          "da": [
+            0.4939,
+            0.0317,
+            -0.0436,
+            0.1045
+          ]
+        },
+        "proper_transfers": {
+          "c3a c3o n3amI c3o": "2.3 1 0 6.089 2 0",
+          "c3a c3o n3amI c4": "2.3 1 0 6.089 2 0"
+        },
+        "planarity_source_rows": [
+          "160   0.0      21.0       0.0       0.0        O -C -X -Y      improper torsion",
+          "161   0.0       2.0       0.0       0.0        Z -N -X -Y      improper torsion"
+        ],
+        "charge_protocol": "Joint equal-molecule HF/6-31G* gas phase ESP, equivalenced local bond increments, fixed OPLS C-H contributions",
+        "bonded_aliases": {
+          "imide nitrogen": "n3am0",
+          "carbonyl carbon": "c3o"
+        },
+        "lj_rows": [
+          251,
+          252,
+          253
+        ],
+        "physical_validation": "not_established"
+      }
+    },
+    "source_basis": [
+      "BOSS atom rows 760-768,987-988",
+      "DMET",
+      "EMET",
+      "THAN",
+      "DPSO",
+      "DPHS",
+      "PROE",
+      "BOSS aliphatic nitrile atom rows 753-759",
+      "BOSS aromatic fluoride atom rows 718-721,727-728",
+      "BOSS aromatic-ring torsion 165",
+      "BOSS bromobenzene atom rows 729/730 and ring torsion 165",
+      "BOSS imide atom rows 251-259 and native IMID residue",
+      "BOSS neutral pyridine atom rows 520-526",
+      "BOSS acetal atom rows 186,189,190,193,194,197",
+      "BOSS benzonitrile 260-262 and terminal nitrile zero-proper convention 242",
+      "J125 conditional one-parameter aromatic nitrile bend fit",
+      "J126 joint imide ESP increments, native OPLS bonded transfers and planar impropers 160/161"
+    ],
+    "limitations": [
+      "Missing bonded terms remain errors",
+      "Typing transfer and successful MD are not bulk-property validation",
+      "Nitrile extension requires saturated C/H substituents on alpha carbon",
+      "Aliphatic nitrile typing remains saturated-alpha-C/H only; v2 separately extends the terminal proper convention for existing benzonitrile types",
+      "Neighboring functional groups still require all junction terms",
+      "Aromatic fluoride models require isolated six-carbon rings with 1,2,6 F atoms",
+      "Other substituents on these rings must be H or saturated carbon",
+      "No new model for 3-5 aryl F, mixed halogens, heteroaromatics or perfluoroalkanes",
+      "Bromobenzene transfer: one Br per isolated ring, other substituents H/saturated C only",
+      "v9 adds only unsubstituted neutral pyridine; no alkyl/aryl substituted, fused, charged or pyridyl-polymer model",
+      "Cyclic acetal typing transfer is not a validated carbohydrate model",
+      "Inherited aryl junction torsion analogies remain unfitted and not physically validated",
+      "Terminal aromatic nitrile zero proper is an explicit convention transfer, not a recovered aromatic source row or finite-bend validation",
+      "Final-graph imide research model. Substituent transfer and bulk-property accuracy require validation."
+    ],
+    "model_status": "experimental_analogy_not_standard_opls",
+    "research_extensions": [
+      {
+        "profile": "opls-fluoro-bridge-v1",
+        "parent": "opls-imide-research-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "c609deb65de4fe45947d98df00749ae602384e80743af1764ca462ec3cdba05f",
+          "opls/2024/opls-aa.top": "8bda0f8ead412aa05e37b8e7be0fecc4e15851ae1e49814ce30d6ce6b0fff03b"
+        },
+        "evidence": {
+          "target": "benzenoid-C(sp3)-C(F)3-F as specified in bridge typing",
+          "V3_kcal_mol": -0.31621,
+          "physical_validation": "not_established"
+        }
+      },
+      {
+        "profile": "opls-cyclic-aryl-ether-v1",
+        "parent": "opls-fluoro-bridge-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "394c39f7bcfe58a66d5e865f835a1933a3edea699a2674c747c8df500bf5f0d7",
+          "opls/2024/opls-aa.top": "cf71513744d3d20ad21ab83bfeccd3cae37f0e1f8e679f7d664b18200e8cb156"
+        },
+        "evidence": {
+          "transfer": "Native ANIS aromatic-ether and BNME saturated-ether chemistry; explicit five-ring C/O/C environment, H or carbon substituent",
+          "numerical_parameters_changed_relative_to_parent": false,
+          "physical_validation": "not_established"
+        }
+      },
+      {
+        "profile": "opls-polymer-research-j131",
+        "parent": "opls-cyclic-aryl-ether-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "394c39f7bcfe58a66d5e865f835a1933a3edea699a2674c747c8df500bf5f0d7",
+          "opls/2024/opls-aa.top": "870a9da5b363ff7e51fd711b3806be9377b5696017d0b4f88c115e306ab2a503"
+        },
+        "evidence": {
+          "additional_calibration": "opls-imide-fit-v1",
+          "adopted_imide_models": [
+            "dm",
+            "pa"
+          ],
+          "retained_parent_imide_models": {
+            "sm": "J127 ethyl-succinimide relaxed scan RMSE regressed from 0.68 to 3.12 kcal/mol for both tested seeds"
+          },
+          "physical_validation": "not_established"
+        }
+      },
+      {
+        "profile": "opls-para-bromo-aryl-ether-v1",
+        "parent": "opls-polymer-research-j131",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "f33f1495e4314eb4bd54960b0b1548aa4d229aa699f0b610b604878977acc99a",
+          "opls/2024/opls-aa.top": "870a9da5b363ff7e51fd711b3806be9377b5696017d0b4f88c115e306ab2a503"
+        },
+        "evidence": {
+          "model_status": "experimental_typing_transfer_assignment_only",
+          "transfer_source": "J116 OPLS/BOSS bromobenzene 729/730; unchanged atom-centred Br model",
+          "domain": "one Br and one para O-alkyl on an isolated benzene, with at most one additional saturated-carbon substituent",
+          "new_numerical_parameters": false,
+          "physical_validation": "assignment-only research profile; atom-centred Br fails the independent para-bromoanisole/dimethyl ether axial interaction check (J133)"
+        }
+      },
+      {
+        "profile": "opls-epoxy-thiol-v1",
+        "parent": "opls-para-bromo-aryl-ether-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "b8ec3e3e2e28d32334da0b0088913f3fbc4bd55eb17917f1018ee90f34b46b1d",
+          "opls/2024/opls-aa.top": "997b1f383620090a200a69fbbbb6fb4f2530cb2defea2b646d7fc04136b15c17"
+        },
+        "evidence": {
+          "model_status": "research_assignment_and_md_only",
+          "V_kcal_mol": [
+            4.2245126,
+            -0.9270907,
+            1.4692732
+          ],
+          "reaction_library": "DGEBA/PETMP",
+          "target": "alkyl-S-CH2-CH(OH)-CH2-O-(alkyl or benzenoid carbon)",
+          "reference": "B3LYP-D3BJ/def2-SVP S-C-C-O scans; J137",
+          "physical_validation": "Prepared adduct and ethoxy holdouts regress against the zero-amplitude diagnostic; quantitative torsional populations and bulk properties unqualified"
+        }
+      },
+      {
+        "profile": "opls-siloxane-research-v1",
+        "parent": "opls-epoxy-thiol-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "edd50d5963b0399a6dcd07d441aa88fc4930dd0faa0c8b6c370a3dc7ea4df9e8",
+          "opls/2024/opls-aa.top": "657fe494dd5ac271e693bc7aebb8aead3845686d679406f615114bce874eedeb"
+        },
+        "evidence": {
+          "model_status": "research_assignment_and_md_only",
+          "source": "PolyJarvis c9fbfcccf617e59a89bda75bc4b166c6426ed4e8 native OPLS additions; terminal trimethylsiloxy rule extended in ISLAND",
+          "validation": "J140 gas-phase two-coordinate comparison; no condensed-phase qualification"
+        }
+      },
+      {
+        "profile": "opls-aryl-formamide-research-v1",
+        "parent": "opls-siloxane-research-v1",
+        "parent_installed": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+          "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+        },
+        "evidence": {
+          "model_status": "experimental_analogy_not_standard_opls",
+          "source": "Native EMC OPLS c4-n3am0-c3o-h1 and c3a-n3am0-c3o-c4 proper rows",
+          "target": "c3a-n3am0-c3o-h1",
+          "transfer": "Outer N-alkyl C to aryl C; source aryl/alkyl acetamide uses same coefficients",
+          "physical_validation": "unqualified; conjugation and torsional population require validation",
+          "charge_LJ_and_14_model": "unchanged from parent"
+        }
+      }
+    ],
+    "parent_profile": "opls-siloxane-research-v1",
+    "parent_installed": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "8d7ea5248e39bd27386ca7644128765e8193375f6c4b4c5b3eb9cd1498c0127f",
+      "opls/2024/opls-aa.top": "9c7685b81c38e1a437d30eaf11b4d91e763b4151538cf7768930d4ff2141f3e6"
+    },
+    "extension": {
+      "model_status": "experimental_analogy_not_standard_opls",
+      "source": "Native EMC OPLS c4-n3am0-c3o-h1 and c3a-n3am0-c3o-c4 proper rows",
+      "target": "c3a-n3am0-c3o-h1",
+      "transfer": "Outer N-alkyl C to aryl C; source aryl/alkyl acetamide uses same coefficients",
+      "physical_validation": "unqualified; conjugation and torsional population require validation",
+      "charge_LJ_and_14_model": "unchanged from parent"
+    }
+  },
+  "points": [
+    {
+      "point": 0,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": -120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide--120.mol",
+          "sha256": "6e229875372393624318ba242a5da005d69544991a8dda74e8327e25f7298884"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.66958580159405,
+      "qm_result_sha256": "4d2a05c01b2cd7bdae988262d08ed599d7eaae2a6e3429e4f428679d4da7d34b",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.52533869918548,
+      "component_energies": [
+        1.244409521627475,
+        1.695876705773435,
+        12.02394060856978,
+        0.0,
+        6.652755447906229,
+        -9.09164358469144
+      ],
+      "qm_relative_kcal_mol": 9.541340674448293,
+      "mm_relative_kcal_mol": 10.454118527492103
+    },
+    {
+      "point": 1,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": -60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide--60.mol",
+          "sha256": "9cd5dd8afd48d19e29c669aac544c428f7625761bed639055f726184ee0e98c0"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.66835082466287,
+      "qm_result_sha256": "e12362b28b299840703f0eb6fe87c17d24a93830ffb6b8dba69661ef15df0ef7",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.94283364226807,
+      "component_energies": [
+        1.537919788788577,
+        1.529018770511703,
+        10.19866398081989,
+        0.0,
+        7.47798147390604,
+        -7.800750371758131
+      ],
+      "qm_relative_kcal_mol": 10.316300399019383,
+      "mm_relative_kcal_mol": 10.871613470574692
+    },
+    {
+      "point": 2,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide-0.mol",
+          "sha256": "c616b6c6d5f72bb5845831bfa844a6be2f111fbd698c264755e65b0703808b45"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.6847908958099,
+      "qm_result_sha256": "bfe3afb64e2020535008888cd5dd3fbec129521cd90624269bcc58257990f291",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 4.122735392358102,
+      "component_energies": [
+        1.37556437120346,
+        2.630498566208863,
+        6.430589500894257e-07,
+        0.0,
+        8.045891041057928,
+        -7.9292192291711
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 2.051515220664724
+    },
+    {
+      "point": 3,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide-60.mol",
+          "sha256": "9ec2377f6430b0e8c6ee34018abba07c7f13fd4d84437d610d3d084178a2034f"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.6683560451174,
+      "qm_result_sha256": "7c269c34c1ec50bc1cc86c07f41f3b0d03a0ea056788ae72d8ed19c34e7b4197",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.93874701063869,
+      "component_energies": [
+        1.535427735649117,
+        1.528880512397119,
+        10.19702782402322,
+        0.0,
+        7.477991966449918,
+        -7.800581027880686
+      ],
+      "qm_relative_kcal_mol": 10.313024514354765,
+      "mm_relative_kcal_mol": 10.867526838945311
+    },
+    {
+      "point": 4,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide-120.mol",
+          "sha256": "70652d29a685afad996cc4ba9fdd95e542747d5fd1b53b82490ca36ad7aa49aa"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.66958190183965,
+      "qm_result_sha256": "a6750d7e6e834ed3d2d069267a8754c7080291160914c8e2b28702ed68d9d845",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.52412897596925,
+      "component_energies": [
+        1.242093535286753,
+        1.697671374875773,
+        12.02449084351824,
+        0.0,
+        6.651663839124129,
+        -9.091790616835643
+      ],
+      "qm_relative_kcal_mol": 9.543787807284389,
+      "mm_relative_kcal_mol": 10.452908804275872
+    },
+    {
+      "point": 5,
+      "request": {
+        "name": "formanilide",
+        "smiles": "O=CNc1ccccc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/formanilide-180.mol",
+          "sha256": "5c8bc58884076cd125b0009fc295019f5f0e252082798bd34709a889f7cb2172"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -400.6826906375932,
+      "qm_result_sha256": "cb082bcdde3dfc47e6b0d94a2ba27b59450a0969378dc45b0a20eeb8498954c0",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 2.071220171693378,
+      "component_energies": [
+        0.7978524934515381,
+        1.712324412499245,
+        2.300000289335068,
+        0.0,
+        6.466519819114016,
+        -9.205476842706489
+      ],
+      "qm_relative_kcal_mol": 1.317931928933831,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 6,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": -120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl--120.mol",
+          "sha256": "558ec69131f136596707e0b2b9709fc916e005990cff7e2b853fbad31fad3bcb"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.96278639458444,
+      "qm_result_sha256": "5028181fe9d042182060ceb5256bb1a7b5dfffa8c171f0bd03d28fc762a9bd45",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 10.43927464596901,
+      "component_energies": [
+        1.242190063869332,
+        1.830054854000031,
+        12.06047533666133,
+        0.0,
+        6.642317845278389,
+        -11.33576345384007
+      ],
+      "qm_relative_kcal_mol": 9.62565698765684,
+      "mm_relative_kcal_mol": 10.458508692786822
+    },
+    {
+      "point": 7,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": -60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl--60.mol",
+          "sha256": "f033b59e14052abd07a1c7df4a9ccabebffd37740d6158cce0447093c3f420ca"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.9614902386618,
+      "qm_result_sha256": "a1f5c3da2fa8d70c1c800255a4b63f813b30fe108dbf68ec366434cc0be7e0bc",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 10.90922733044827,
+      "component_energies": [
+        1.538809913803503,
+        1.67459455031859,
+        10.24105188892254,
+        0.0,
+        7.456522606388085,
+        -10.00175162898445
+      ],
+      "qm_relative_kcal_mol": 10.439007108972874,
+      "mm_relative_kcal_mol": 10.928461377266082
+    },
+    {
+      "point": 8,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl-0.mol",
+          "sha256": "7f2f73cfc12a5b5a52a0b0e95aa80ddcb3788a61f3ec5fa57d4efd1eee27a7b7"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.97812585539816,
+      "qm_result_sha256": "877dc73e3145ea51deb3cb2c31383201d0fedca86781a3bcca617fed1669536d",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 2.12710421632078,
+      "component_energies": [
+        1.376733461941366,
+        2.785780340809807,
+        0.0367746058544558,
+        0.0,
+        8.022845810443185,
+        -10.09503000272803
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 2.1463382631385923
+    },
+    {
+      "point": 9,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl-60.mol",
+          "sha256": "7e516d23e114c77e9b248d2e89feeb9c3c9e6af9fab2b0b001c3ab753fe37731"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.96150146506733,
+      "qm_result_sha256": "3ebaa5a734a51d36840188344c9862dde170f26125b87806a731d9cd3b8a20b2",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 10.91629559087988,
+      "component_energies": [
+        1.540963266451663,
+        1.673240263539463,
+        10.22702931753741,
+        0.0,
+        7.458224353724513,
+        -9.983161610373166
+      ],
+      "qm_relative_kcal_mol": 10.431962433154695,
+      "mm_relative_kcal_mol": 10.935529637697693
+    },
+    {
+      "point": 10,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl-120.mol",
+          "sha256": "30c5eaec5da99646c409feeee0fa358e73eba709ab2cd7532d5547b778066b7f"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.9627361732229,
+      "qm_result_sha256": "1ec3e2651dde8709d292b7723a3e2a0731e14129d4c0989c6e2339b6d6e0b974",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 10.43969127857177,
+      "component_energies": [
+        1.246747346493146,
+        1.836438539896115,
+        12.06049599854666,
+        0.0,
+        6.634092352596133,
+        -11.33808295896028
+      ],
+      "qm_relative_kcal_mol": 9.657171367842238,
+      "mm_relative_kcal_mol": 10.458925325389583
+    },
+    {
+      "point": 11,
+      "request": {
+        "name": "para-methyl",
+        "smiles": "O=CNc1ccc(C)cc1",
+        "torsion": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/para-methyl-180.mol",
+          "sha256": "3a0c180de538ca542b13e211fc6c930b874d79d702a9f4ea5b116c138e64e9ec"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -439.97594826006593,
+      "qm_result_sha256": "d667ad44c08d0e403fa4e302649afbb14aff329c10ec85310341fb957544719e",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -0.01923404681781227,
+      "component_energies": [
+        0.7972510450824664,
+        1.852566832686114,
+        2.337116134174351,
+        0.0,
+        6.454640507058023,
+        -11.46080856581877
+      ],
+      "qm_relative_kcal_mol": 1.3664617016911507,
+      "mm_relative_kcal_mol": 0.0
+    }
+  ],
+  "groups": [
+    {
+      "name": "formanilide",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "initialization": "prepared",
+      "smiles": "O=CNc1ccccc1",
+      "torsion": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "expected_points": 6,
+      "compared_points": 6,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 1.170553224015383,
+      "qm_sampled_range_kcal_mol": 10.316300399019383,
+      "mm_sampled_range_kcal_mol": 10.871613470574692,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    },
+    {
+      "name": "para-methyl",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "initialization": "prepared",
+      "smiles": "O=CNc1ccc(C)cc1",
+      "torsion": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "expected_points": 6,
+      "compared_points": 6,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 1.1764057054876875,
+      "qm_sampled_range_kcal_mol": 10.439007108972874,
+      "mm_sampled_range_kcal_mol": 10.935529637697693,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    }
+  ],
+  "physical_validation": false,
+  "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open."
+}

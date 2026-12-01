@@ -1,0 +1,557 @@
+{
+  "profile": {
+    "profile": "pcff-benzyl-ester-research-v1",
+    "base": {
+      "cff/pcff/pcff.frc": "22974f591c98016c62e6986d8ca831713dbde38a203ed0e5805409b17fb00013",
+      "cff/pcff/pcff_templates.dat": "c43b923bab8e68cf534902c79e54de01b502e6e25dd653910ba2aa41f06c45e6"
+    },
+    "installed": {
+      "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "parent_profile": "pcff-vinyl-siloxane-v1",
+    "numerical_parameters_changed": true,
+    "model_status": "experimental_analogy_not_standard_pcff",
+    "oxygen_increment_e": -0.228621,
+    "reference": "J139 HF/6-31G* ESP; osk/sio directed increment",
+    "limitations": [
+      "Class-II equivalences inherited from native ether oxygen; bulk validation chemistry-specific"
+    ],
+    "research_extensions": [
+      {
+        "profile": "pcff-vinyl-siloxane-v1",
+        "parent": "pcff-silyl-ether-v1",
+        "parent_installed": {
+          "cff/pcff/pcff.frc": "df3abbf6da77ce9feb9d60f4166ac13234057e12bee07575979bc04cc1ce9872",
+          "cff/pcff/pcff_templates.dat": "b77f86c513d9f2d23507dd7bda6a45832499fde043cd75df4986e60787a2a816"
+        },
+        "evidence": {
+          "model_status": "research",
+          "method": "HF/6-31G* fragment electrostatic potential",
+          "vinyl_carbon_increment_e": -0.135242,
+          "field_precision_decimals": 4
+        }
+      },
+      {
+        "profile": "pcff-benzyl-ester-research-v1",
+        "parent": "pcff-vinyl-siloxane-v1",
+        "parent_installed": {
+          "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+          "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+        },
+        "evidence": {
+          "model_status": "experimental_analogy_not_standard_pcff",
+          "source": "Native PCFF c-c-o_2-c_1 proper and middle-bond/torsion cross term, version 2.1 reference 6",
+          "target": "cp-c-o_2-c_1",
+          "transfer": "Outer aliphatic C to benzenoid cp; central ester O-alkyl bond unchanged",
+          "physical_validation": "unqualified; conformational and liquid validation required",
+          "charge_LJ_and_14_model": "unchanged from parent"
+        }
+      }
+    ],
+    "parent_installed": {
+      "cff/pcff/pcff.frc": "3257db6bcd5a3c8f00ef039387dcd77a70adc2b465192a1bfadbbb1185a93d3d",
+      "cff/pcff/pcff_templates.dat": "b4a0113997d2cdbc91253609005526964b60453ff3bb524c928ff08649452678"
+    },
+    "extension": {
+      "model_status": "experimental_analogy_not_standard_pcff",
+      "source": "Native PCFF c-c-o_2-c_1 proper and middle-bond/torsion cross term, version 2.1 reference 6",
+      "target": "cp-c-o_2-c_1",
+      "transfer": "Outer aliphatic C to benzenoid cp; central ester O-alkyl bond unchanged",
+      "physical_validation": "unqualified; conformational and liquid validation required",
+      "charge_LJ_and_14_model": "unchanged from parent"
+    }
+  },
+  "points": [
+    {
+      "point": 0,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate--120.mol",
+          "sha256": "f088d878a63a936ef6f781d5f947797e0f1a2b08e0072bb7e05522135d476cae"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.111427845755,
+      "qm_result_sha256": "28aef921700b9bb3fcd17249d3c63737a3bdcd16d82895c07ad154b6ded4e8c6",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -9.708209077449578,
+      "component_energies": [
+        2.010204733260234,
+        3.416250325027212,
+        -5.025552661346352,
+        -0.02306548279098722,
+        7.931154745824124,
+        -18.01720073742381
+      ],
+      "qm_relative_kcal_mol": 0.17536247608950362,
+      "mm_relative_kcal_mol": 1.5872196488646821
+    },
+    {
+      "point": 1,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": -60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate--60.mol",
+          "sha256": "1acfe2e3b244187ad4dfdff17ab48cfc5e9ab77d699da7f82ab8831d9329bf64"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.11145637356645,
+      "qm_result_sha256": "ecb8f3bd6cbfa9756fd4421b82d373260d6e051569bf243d8b4c0ac381e5b288",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -11.07080750686912,
+      "component_energies": [
+        2.030857603579437,
+        3.115498342652921,
+        -5.815645383115243,
+        0.05493097698258048,
+        7.159080042957759,
+        -17.61552908992657
+      ],
+      "qm_relative_kcal_mol": 0.1574610040988773,
+      "mm_relative_kcal_mol": 0.22462121944514024
+    },
+    {
+      "point": 2,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate-0.mol",
+          "sha256": "f027990a701ec78ad51a543f4666f05dcc3bf83dc882c10af355d9e228f99f5d"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.10155015898795,
+      "qm_result_sha256": "d33ebf5cb3d50ddd93880a0c34b3a1c904626bec919602abe59b0a87b4509a6e",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -4.410905569011523,
+      "component_energies": [
+        2.0015427865714,
+        7.56095282754483,
+        -5.11492519833342,
+        -0.01714831883835667,
+        6.748035530858003,
+        -15.58936319681398
+      ],
+      "qm_relative_kcal_mol": 6.373704504221678,
+      "mm_relative_kcal_mol": 6.884523157302737
+    },
+    {
+      "point": 3,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate-60.mol",
+          "sha256": "fa2e95c75f226f29cfe1ef855ba3f4cfeba286119667cb56c6db1ac53dac2b15"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.11145490295047,
+      "qm_result_sha256": "e30e42d3981e2b6185cde498ffc46bead0e7f72db5e3ba44229d2c0e262099e2",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -11.07033671710068,
+      "component_energies": [
+        2.029641280364078,
+        3.115102528876415,
+        -5.812990327721006,
+        0.05526570988244866,
+        7.158391305634881,
+        -17.6157472141375
+      ],
+      "qm_relative_kcal_mol": 0.1583838295773603,
+      "mm_relative_kcal_mol": 0.2250920092135793
+    },
+    {
+      "point": 4,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate-120.mol",
+          "sha256": "b1a3a21b0680650ee25f058ccd2ee3f32208dd8d4d8897b20b86abd17286dd67"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.11143306410247,
+      "qm_result_sha256": "fa5d1e530a496e2fc8dbf009ecf6ce9e44ae26cae2b78a35a4d3f9ce132a35a7",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -9.712194552922762,
+      "component_energies": [
+        2.00786118437678,
+        3.415635645276468,
+        -5.025623602399452,
+        -0.02308266387092495,
+        7.930409104442836,
+        -18.01739422074847
+      ],
+      "qm_relative_kcal_mol": 0.1720879136119038,
+      "mm_relative_kcal_mol": 1.5832341733914976
+    },
+    {
+      "point": 5,
+      "request": {
+        "name": "benzyl-acetate",
+        "smiles": "CC(=O)OCc1ccccc1",
+        "torsion": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-acetate-180.mol",
+          "sha256": "0b2612ea6b09aa9fa3afa4ad1ec2f8592242be4034a5f4cd55c54c99950413db"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -499.111707303649,
+      "qm_result_sha256": "7b9e9aee26509bfa4884723a876574405f28e325d6dafae765ff822f855f3bc6",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": -11.29542872631426,
+      "component_energies": [
+        2.007727637249958,
+        2.680321046600707,
+        -6.170007029072122,
+        -0.02628653424165136,
+        7.926272780852312,
+        -17.71345662770347
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 6,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": -120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate--120.mol",
+          "sha256": "29a1a14a5e0bfffb285761817b0deabecb0fe282e50d4d2e05ef716f90d9be2f"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.4010963840933,
+      "qm_result_sha256": "99ab012ff3d7bf4b9d32f25a7ebe57d39af4e26e2e938ed93ea73392dcd0d5d4",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 13.11096049577623,
+      "component_energies": [
+        2.015773499265725,
+        3.39146388832758,
+        -4.336265643521687,
+        0.01900422745683935,
+        8.299954131352704,
+        3.72103039289507
+      ],
+      "qm_relative_kcal_mol": 0.57823661895236,
+      "mm_relative_kcal_mol": 1.8757891182742696
+    },
+    {
+      "point": 7,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": -60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate--60.mol",
+          "sha256": "592ea6a6b01304cee31119df78dbe252ef299e451295f86047026237a492c925"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.4009277490662,
+      "qm_result_sha256": "8cd318b8d0d82c030c9b28777b35873a03afc4015653609db349385180c3e4c9",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.99321426968007,
+      "component_energies": [
+        2.036945031949137,
+        3.066299254803098,
+        -4.884794907755309,
+        0.1219650713761301,
+        7.509908476671611,
+        4.1428913426354
+      ],
+      "qm_relative_kcal_mol": 0.6840566961327568,
+      "mm_relative_kcal_mol": 0.7580428921781106
+    },
+    {
+      "point": 8,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": 0,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate-0.mol",
+          "sha256": "5c67ff9194649e0ad274e95c4d0ba36d03573d151f52d89b6991d69278aba84b"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.3912996334938,
+      "qm_result_sha256": "e64859459eb0197536e9374d57348550ae43d2323162fd274ebfab45861ae0f3",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 18.56037411862946,
+      "component_energies": [
+        2.01180008884938,
+        7.526580598393551,
+        -4.309987268558944,
+        0.02884102423843447,
+        7.095120993799636,
+        6.208018681907403
+      ],
+      "qm_relative_kcal_mol": 6.725790435215458,
+      "mm_relative_kcal_mol": 7.325202741127502
+    },
+    {
+      "point": 9,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": 60,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate-60.mol",
+          "sha256": "0ca3f479e558a9c2302d30bcd4d8399d57aad2d90194248a10ac92b2618efc70"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.4020178628006,
+      "qm_result_sha256": "394b28d45a793733a3b78627a565bb780dcaa66cf6c049773cf9467e5752660a",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.23517137750196,
+      "component_energies": [
+        2.031509351608697,
+        3.035367296838466,
+        -5.319300617797644,
+        0.0401954262474136,
+        7.332750949950499,
+        4.114648970654526
+      ],
+      "qm_relative_kcal_mol": 0.0,
+      "mm_relative_kcal_mol": 0.0
+    },
+    {
+      "point": 10,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": 120,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate-120.mol",
+          "sha256": "5d6b424800906e319e86d886f650e6c7449e62e65b9119381ee8082144adef60"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.4015176765837,
+      "qm_result_sha256": "d3839111448d07e2a7c5e0b9704e3bb820c78dfc6749ad5facff163b0e02076d",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 12.91713311456547,
+      "component_energies": [
+        2.013453105331444,
+        3.394032586679476,
+        -4.411665020567119,
+        0.02051977134988174,
+        8.154544169331597,
+        3.746248502440191
+      ],
+      "qm_relative_kcal_mol": 0.3138715898967348,
+      "mm_relative_kcal_mol": 1.68196173706351
+    },
+    {
+      "point": 11,
+      "request": {
+        "name": "benzyl-propionate",
+        "smiles": "CCC(=O)OCc1ccccc1",
+        "torsion": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "angle_deg": 180,
+        "method": "b3lyp-d3bj/def2-svp",
+        "calculation": "prepared_single_point",
+        "reference_geometry": {
+          "path": "/tmp/island-j144/prepared/benzyl-propionate-180.mol",
+          "sha256": "5c1f3adbf7e0454cc93d2009c68ae2a50d7ccecae9ed2af411a37bed3fc6c502"
+        }
+      },
+      "status": "compared",
+      "qm_energy_hartree": -538.4015494588608,
+      "qm_result_sha256": "a185905f0e00926215c75e1470fbd10a5db2b5dde1461088500378bf23322431",
+      "relaxed_mm": {
+        "status": "not_repeated_for_single_point_QM"
+      },
+      "mm_energy_kcal_mol": 11.38155235484816,
+      "component_energies": [
+        2.017850837232247,
+        2.655328794564233,
+        -5.589641012076621,
+        0.01391525339327523,
+        8.263026775124521,
+        4.021071706610504
+      ],
+      "qm_relative_kcal_mol": 0.29392790992278606,
+      "mm_relative_kcal_mol": 0.14638097734620104
+    }
+  ],
+  "groups": [
+    {
+      "name": "benzyl-acetate",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "initialization": "prepared",
+      "smiles": "CC(=O)OCc1ccccc1",
+      "torsion": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expected_points": 6,
+      "compared_points": 6,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 0.8420778482319731,
+      "qm_sampled_range_kcal_mol": 6.373704504221678,
+      "mm_sampled_range_kcal_mol": 6.884523157302737,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    },
+    {
+      "name": "benzyl-propionate",
+      "calculation": "prepared_single_point",
+      "method": "b3lyp-d3bj/def2-svp",
+      "initialization": "prepared",
+      "smiles": "CCC(=O)OCc1ccccc1",
+      "torsion": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "expected_points": 6,
+      "compared_points": 6,
+      "complete": true,
+      "relative_energy_rmse_kcal_mol": 0.8105401806067519,
+      "qm_sampled_range_kcal_mol": 6.725790435215458,
+      "mm_sampled_range_kcal_mol": 7.325202741127502,
+      "relaxed_points": 0,
+      "relaxed_complete": false
+    }
+  ],
+  "physical_validation": false,
+  "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open."
+}
