@@ -6,11 +6,11 @@ or a directly measured vaporization enthalpy at these temperatures.
 """
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
-from pathlib import Path
 import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
@@ -74,30 +74,30 @@ run 10000
 def run(out, field, T, P, seed):
     work = out / f"{T:.3f}-{seed}"
     work.mkdir()
-    md = dict(
-        temperature_k=float(T),
-        pressure_atm=float(P),
-        timestep_fs=1.0,
-        nvt_steps=2000,
-        npt_steps=5000,
-        production_steps=10000,
-        sample_every=10,
-        segment_steps=10000,
-    )
-    recipe = dict(
-        schema=2,
-        components=[
-            dict(
-                name="N-methylsuccinimide",
-                count=N,
-                smiles=SMILES,
-            )
+    md = {
+        "temperature_k": float(T),
+        "pressure_atm": float(P),
+        "timestep_fs": 1.0,
+        "nvt_steps": 2000,
+        "npt_steps": 5000,
+        "production_steps": 10000,
+        "sample_every": 10,
+        "segment_steps": 10000,
+    }
+    recipe = {
+        "schema": 2,
+        "components": [
+            {
+                "name": "N-methylsuccinimide",
+                "count": N,
+                "smiles": SMILES,
+            }
         ],
-        density_g_cm3=0.75,
-        seed=seed,
-        forcefield=dict(name="opls", profile=PROFILE),
-        md=md,
-    )
+        "density_g_cm3": 0.75,
+        "seed": seed,
+        "forcefield": {"name": "opls", "profile": PROFILE},
+        "md": md,
+    }
     lmp = os.environ["ISLAND_ASSIGNMENT_LAMMPS"]
     liquid = run_recipe(
         recipe, work / "liquid", packmol=os.environ["ISLAND_PACKMOL"], lammps=lmp
@@ -122,13 +122,13 @@ def run(out, field, T, P, seed):
         diagnostics[k] = {
             a: b for a, b in d.items() if a not in ("autocorrelation", "rolling_mean")
         }
-    return dict(
-        T_K=T,
-        P_atm=P,
-        seed=seed,
-        field_sha256=liquid["assignment"]["field_sha256"],
-        diagnostics=diagnostics,
-    )
+    return {
+        "T_K": T,
+        "P_atm": P,
+        "seed": seed,
+        "field_sha256": liquid["assignment"]["field_sha256"],
+        "diagnostics": diagnostics,
+    }
 
 
 def main():
@@ -149,20 +149,20 @@ def main():
         rows = list(pool.map(lambda j: run(out, field, *j), jobs))
     h = np.array([r["diagnostics"]["Hvap"]["mean"] for r in rows]).reshape(3, 3)
     estimates = np.average(h, weights=[1, 4, 1], axis=0)
-    result = dict(
-        reference="NIST WebBook CAS 1121-07-9; Frinton (1986), Weast & Grasselli (1989)",
-        reference_T_K=[[398, 401], HIGH],
-        reference_P_bar=[0.027, 1.01325],
-        reference_effective_H_kJ_mol=4.184 * boiling_slope(),
-        reference_T_range_effective_H_kJ_mol=[
+    result = {
+        "reference": "NIST WebBook CAS 1121-07-9; Frinton (1986), Weast & Grasselli (1989)",
+        "reference_T_K": [[398, 401], HIGH],
+        "reference_P_bar": [0.027, 1.01325],
+        "reference_effective_H_kJ_mol": 4.184 * boiling_slope(),
+        "reference_T_range_effective_H_kJ_mol": [
             4.184 * boiling_slope(t) for t in (398, 401)
         ],
-        model_effective_H_kJ_mol=4.184 * estimates.mean(),
-        replica_SE_kJ_mol=4.184 * estimates.std(ddof=1) / np.sqrt(len(SEEDS)),
-        integrated_log_pressure_ratio=(1 / LOW - 1 / HIGH) * estimates.mean() / R,
-        observed_log_pressure_ratio=np.log(1.01325 / 0.027),
-        replicas=rows,
-    )
+        "model_effective_H_kJ_mol": 4.184 * estimates.mean(),
+        "replica_SE_kJ_mol": 4.184 * estimates.std(ddof=1) / np.sqrt(len(SEEDS)),
+        "integrated_log_pressure_ratio": (1 / LOW - 1 / HIGH) * estimates.mean() / R,
+        "observed_log_pressure_ratio": np.log(1.01325 / 0.027),
+        "replicas": rows,
+    }
     (out / "summary.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )
