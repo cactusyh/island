@@ -142,3 +142,34 @@ def test_unchanged_parent_chemistry_and_opt_in(fields):
         assign_polymer_parameters(
             "*CC*", "opls", dp=2, emc_mode="repeat", field_dir=fields / PROFILE
         )
+
+
+def test_archived_joint_esp_fit_reproduces_installed_increments(tmp_path):
+    import json
+    import tarfile
+    from pathlib import Path
+
+    from scripts.fit_j126_charges import joint_fit
+
+    evidence = Path("docs/evidence/phase_4j126")
+    with tarfile.open(evidence / "esp.tar.gz") as archive:
+        for model in MODELS:
+            directory = tmp_path / model
+            directory.mkdir()
+            for name in ("fit.json", "esp.npz"):
+                (directory / name).write_bytes(
+                    archive.extractfile(f"{model}/{name}").read()
+                )
+    fit = joint_fit(tmp_path)
+    reference = json.loads((evidence / "charge-fit.json").read_text())
+    assert fit["increments"] == reference["increments"]
+    assert fit["per_molecule_esp_rmse_au"] == pytest.approx(
+        reference["per_molecule_esp_rmse_au"]
+    )
+    for model, values in INCREMENTS.items():
+        keys = ("oxygen", "nitrogen", *model)
+        assert tuple(fit["increments"][k] for k in keys) == values
+    metadata = tmp_path / "ph/fit.json"
+    metadata.write_text((tmp_path / "pa/fit.json").read_text())
+    with pytest.raises(ValueError, match="Unexpected ESP reference"):
+        joint_fit(tmp_path)

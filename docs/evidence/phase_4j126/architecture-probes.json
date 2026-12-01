@@ -1,0 +1,115 @@
+[
+  {
+    "id": "imide_block",
+    "role": "holdout",
+    "polymer": {
+      "repeat_units": [
+        [
+          "A",
+          "*CC*"
+        ],
+        [
+          "B",
+          "*CC(N1C(=O)CCC1=O)*"
+        ]
+      ],
+      "degree_of_polymerization": 4,
+      "sequence": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    "assigned": true,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "c609deb65de4fe45947d98df00749ae602384e80743af1764ca462ec3cdba05f",
+      "opls/2024/opls-aa.top": "8bda0f8ead412aa05e37b8e7be0fecc4e15851ae1e49814ce30d6ce6b0fff03b"
+    },
+    "improper_count": 6,
+    "types": {
+      "c4": 12,
+      "nism": 2,
+      "cism": 4,
+      "o1=": 4,
+      "h1": 24
+    }
+  },
+  {
+    "id": "imide_branch",
+    "role": "holdout",
+    "polymer": {
+      "repeat_units": [
+        [
+          "A",
+          "*CC*"
+        ]
+      ],
+      "degree_of_polymerization": 5,
+      "branches": [
+        {
+          "anchor_site": 4,
+          "psmiles": "*c1ccc(N2C(=O)CCC2=O)cc1"
+        }
+      ]
+    },
+    "assigned": true,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "c609deb65de4fe45947d98df00749ae602384e80743af1764ca462ec3cdba05f",
+      "opls/2024/opls-aa.top": "8bda0f8ead412aa05e37b8e7be0fecc4e15851ae1e49814ce30d6ce6b0fff03b"
+    },
+    "improper_count": 3,
+    "types": {
+      "c4": 12,
+      "h1": 25,
+      "c3a": 6,
+      "h1a": 4,
+      "nisa": 1,
+      "cisa": 2,
+      "o1=": 2
+    }
+  },
+  {
+    "id": "imide_finite_crosslink",
+    "role": "holdout",
+    "polymer": {
+      "repeat_units": [
+        [
+          "A",
+          "*CC*"
+        ]
+      ],
+      "degree_of_polymerization": 5,
+      "branches": [
+        {
+          "anchor_site": 4,
+          "psmiles": "*c1ccc(N2C(=O)CCC2=O)cc1"
+        }
+      ],
+      "crosslinks": [
+        {
+          "site1": 1,
+          "site2": 6
+        }
+      ]
+    },
+    "assigned": true,
+    "field_sha256": {
+      "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+      "opls/2024/opls-aa.prm": "c609deb65de4fe45947d98df00749ae602384e80743af1764ca462ec3cdba05f",
+      "opls/2024/opls-aa.top": "8bda0f8ead412aa05e37b8e7be0fecc4e15851ae1e49814ce30d6ce6b0fff03b"
+    },
+    "improper_count": 3,
+    "types": {
+      "c4": 12,
+      "h1": 23,
+      "c3a": 6,
+      "h1a": 4,
+      "nisa": 1,
+      "cisa": 2,
+      "o1=": 2
+    }
+  }
+]
