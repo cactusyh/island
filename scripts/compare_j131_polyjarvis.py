@@ -17,6 +17,9 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--checkout", type=Path, required=True)
     p.add_argument("--emc-root", type=Path, required=True)
+    p.add_argument(
+        "--cases", type=Path, help="Optional JSON object of case IDs and repeat PSMILES"
+    )
     args = p.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -43,6 +46,15 @@ def main():
         )
         comp = recipe["components"][0]
         cases[comp["name"]] = comp["polymer"]["repeat_units"]["A"]
+    if args.cases:
+        cases = json.loads(args.cases.read_text())
+        if not isinstance(cases, dict) or not cases:
+            raise ValueError("Expected named PSMILES cases")
+        if any(
+            Path(k).name != k or k in ("", ".", "..") or not isinstance(v, str)
+            for k, v in cases.items()
+        ):
+            raise ValueError("Invalid panel identifier or PSMILES")
     for name, repeat in cases.items():
         for family in ("pcff", "opls/2024/opls-aa"):
             work = out / name / family

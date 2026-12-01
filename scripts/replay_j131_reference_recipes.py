@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("reference", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--opls-profile", default=PROFILES["opls"])
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     table = []
@@ -30,7 +31,10 @@ def main():
             "chains": row["nchains"],
             "density_g_cm3": row["density"],
             "seed": row["seed"],
-            "forcefield": {"name": field, "profile": PROFILES[field]},
+            "forcefield": {
+                "name": field,
+                "profile": args.opls_profile if field == "opls" else PROFILES[field],
+            },
         }
         try:
             run_recipe(
