@@ -11,8 +11,9 @@ FITS = {
 }
 
 
-def parameters(text):
-    for model, (alias, length, target, coeff) in FITS.items():
+def parameters(text, *, models=tuple(FITS)):
+    for model in models:
+        alias, length, target, coeff = FITS[model]
         n = "ni" + model
         original = [n, n, n, "n3am0", "n3am0", "n3amI", "n3am0"]
         old = "\t".join(original) + "\n"

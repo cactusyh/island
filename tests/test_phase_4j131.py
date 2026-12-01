@@ -25,7 +25,7 @@ def test_cumulative_field_is_exact_composition(tmp_path):
         ).read_bytes()
     prm = prefix / "opls-aa.prm"
     assert (combined / prm).read_text() == opls_imide_fit.parameters(
-        (parent / prm).read_text()
+        (parent / prm).read_text(), models=("dm", "pa")
     )
 
 
