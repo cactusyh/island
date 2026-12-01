@@ -161,9 +161,15 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     field = args.out / "field"
     manifest = install(args.profile, field)
+    groups = compare(args.qm, args.out, field, manifest)
+    print(json.dumps(groups, indent=2))
+
+
+def compare(qm_dir, outdir, field, manifest):
+    """Evaluate a previously installed native field on a frozen reference campaign."""
     rows = []
-    for n, request in enumerate(json.loads((args.qm / "manifest.json").read_text())):
-        source = args.qm / f"point-{n:03d}"
+    for n, request in enumerate(json.loads((qm_dir / "manifest.json").read_text())):
+        source = qm_dir / f"point-{n:03d}"
         row = {"point": n, "request": request, "status": "qm_not_converged"}
         if (source / "result.json").exists():
             qm = json.loads((source / "result.json").read_text())
@@ -193,7 +199,7 @@ def main():
                 assignment = assign_polymer_parameters(
                     mol, "opls", field_dir=field, backend_timeout=30
                 )
-                out = args.out / f"point-{n:03d}"
+                out = outdir / f"point-{n:03d}"
                 out.mkdir()
                 (out / "assignment.json").write_text(
                     json.dumps(asdict(assignment), indent=2)
@@ -294,10 +300,10 @@ def main():
         "physical_validation": False,
         "interpretation": "Gas-phase same-geometry comparisons; restrained MM relaxation only for QM-optimized scans, never for rigid scans; minima shifted independently, no refitting. Restraint energy excluded; finite restraint is checked to <0.2 degrees and residual force <1e-3. Sampled range is not a converged free-energy barrier. Incomplete or unassignable models remain open.",
     }
-    (args.out / "comparison.json").write_text(
+    (outdir / "comparison.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )
-    print(json.dumps(groups, indent=2))
+    return groups
 
 
 if __name__ == "__main__":
