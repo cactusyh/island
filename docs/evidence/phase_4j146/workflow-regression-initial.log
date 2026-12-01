@@ -1,0 +1,31 @@
+....................F..............................                                                                                               [100%]
+======================================================================= FAILURES ========================================================================
+____________________________________________________ test_custom_functionality_and_ineligible_amide _____________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-218/test_custom_functionality_and_0')
+
+    def test_custom_functionality_and_ineligible_amide(tmp_path):
+        cfg = small_config(
+            epoxy_smiles="CC1CO1", hardener_smiles="NCCN", reaction_template="epoxy_amine"
+        )
+        monomers, mol = mixture(cfg)
+        assert len(epoxides(mol)) == 2  # not the old hard-coded four
+        assert sum(map(len, cfg.template.donors(monomers[1]).values())) == 4
+        with pytest.raises(ValueError, match="donor"):
+            small_config(hardener_smiles="CC(=O)N")
+>       with pytest.raises(ValueError, match="epoxide"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'epoxide'
+E         Actual message: 'Substrate has no supported terminal reaction site'
+
+tests/test_phase_4j108.py:88: AssertionError
+=================================================================== warnings summary ====================================================================
+tests/test_phase_4j103.py::test_recipe_resume_uses_identical_restart_and_rejects_changed_input
+tests/test_phase_4j103.py::test_recipe_resume_uses_identical_restart_and_rejects_changed_input
+  /tmp/island-radonpy-latest/radonpy/sim/psi4_wrapper.py:26: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(psi4.__version__) >= LooseVersion('1.4'):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j108.py::test_custom_functionality_and_ineligible_amide - AssertionError: Regex pattern did not match.
+1 failed, 50 passed, 2 warnings in 28.06s
