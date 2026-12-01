@@ -1,7 +1,9 @@
 """Report sampled minima and a fixed 3 kcal/mol QM window for each complete scan."""
 
+import argparse
+import json
 from pathlib import Path
-import argparse, json
+
 import numpy as np
 
 
@@ -37,13 +39,13 @@ def summarize(path):
             for label, m in curves.items():
                 idx = q <= 3
                 # Relative energies against each curve's own globally sampled minimum.
-                result[label] = dict(
-                    minimum_angle_deg=int(angles[m.argmin()]),
-                    rmse=float(np.sqrt(np.mean((q - m) ** 2))),
-                    rmse_in_QM_window=float(np.sqrt(np.mean((q[idx] - m[idx]) ** 2)))
+                result[label] = {
+                    "minimum_angle_deg": int(angles[m.argmin()]),
+                    "rmse": float(np.sqrt(np.mean((q - m) ** 2))),
+                    "rmse_in_QM_window": float(np.sqrt(np.mean((q[idx] - m[idx]) ** 2)))
                     if sum(idx) >= 2
                     else None,
-                )
+                }
         output.append(result)
     return output
 
