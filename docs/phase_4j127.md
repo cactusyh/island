@@ -20,3 +20,5 @@ python scripts/fit_j127_imides.py qm final-qm holdout holdout-mm --relaxed-step 
 拟合输出应与 `refined.json` 相同。未独立充分验证的低能窗和取代基保留在研究范围内。[逐点能量、几何、低能区间和独立起始结构](evidence/phase_4j127/)
 
 作为超时后的独立复测，先用 MMFF 约束准备 0° 和 90° 的起始构象，然后从两份哈希绑定的几何开始约束 QM 优化。两个点都收敛。J126 与 J127 对这对端点的同几何 RMSE 分别为 7.04 和 0.50 kcal/mol，松弛 RMSE 分别为 4.48 和 0.29 kcal/mol。原先超时记录继续保留，单独增加的两个点无法确定整条扫描的势垒形状。[复测几何](evidence/phase_4j127/nme-starts.tar.gz) · [复测能量](evidence/phase_4j127/nme-start-fit.json)
+
+对 N-丙基丁二酰亚胺也完成了四角度的约束优化。原始 0° 起点超时，30°、60° 和 90° 均收敛。从哈希绑定的 30° QM 构象启动 0° 重试后收敛。在这四个相同的 QM 构象上，J126 与 J127 的同几何 RMSE 分别为 1.36 和 3.12 kcal/mol，松弛 RMSE 分别为 **0.64 和 3.45 kcal/mol**，进一步支持 J131 的取舍。比较表逐点标注初态；它描述采样到的局部最低构象。[四点对照、初态及能量](evidence/phase_4j127/propyl-relaxed-summary.json) · [原始 QM 与超时记录](evidence/phase_4j127/propyl-relaxed.tar.gz)
