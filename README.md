@@ -3,7 +3,7 @@
 **ISLAND** (Integrated Simulation Library for Atomistic and Network Dynamics) is
 intended to become a multiscale polymer molecular simulation framework.
 
-ISLAND builds sequence-defined homopolymers and copolymers, assigns GAFF/GAFF2 through RadonPy and PCFF/OPLS through EMC, and runs LAMMPS on supported finite polymer graphs. The batch curing workflow builds winding periodic networks for DGEBA/PACM with PCFF or the OPLS-AA epoxy profile, and for DGEBA/PETMP with PCFF. Quantitative material-property validation depends on chemistry, conversion and sampling. [Assignment benchmarks](docs/reference_assignment_zh.md) · [Block and branch MD](docs/phase_4j94.md) · [Periodic epoxy curing](docs/phase_4j95_j97.md)
+ISLAND builds sequence-defined homopolymers and copolymers, assigns GAFF/GAFF2 through RadonPy and PCFF/OPLS through EMC, and runs LAMMPS on supported finite polymer graphs. The batch curing workflow builds winding periodic networks for DGEBA/PACM with PCFF or the OPLS-AA epoxy profile, and for DGEBA/PETMP with PCFF or the opt-in OPLS epoxy–thiol research profile. Quantitative material-property validation depends on chemistry, conversion and sampling. [Assignment benchmarks](docs/reference_assignment_zh.md) · [Block and branch MD](docs/phase_4j94.md) · [Periodic epoxy curing](docs/phase_4j95_j97.md)
 
 Query a live assignment or summarize the archived benchmark from the repository root. [Repeat and molecular graph inputs](docs/phase_4j98.md)
 
@@ -23,6 +23,8 @@ python -m island.workflows.recipe examples/recipes/pe-gaff2.json work/pe --lammp
 The opt-in `opls-polymer-research-j131` profile adds scoped imide, fluorinated bridge and fused ether models. The fixed H-capped DP4 panel gave 688/982 strict assignments on the first pass, with one additional success on an identical-input timeout retry. A three-block example exercises all three extensions in one periodic simulation. [Runnable recipe](examples/validation/opls_three_block_j131.json) · [Coverage, four-field MD matrix and physical limits](docs/phase_4j131.md)
 
 The opt-in `opls-para-bromo-aryl-ether-v1` profile covers seven additional para-alkoxy bromostyrenes and completes 696/982 strict H-capped DP4 assignments. Fixed dimer calculations found the wrong sign for all four tested Br···O contact energies. The PI200 recipe exercises the assignment and MD workflow. [Runnable PI200 recipe](examples/validation/pi200_bromo_ether_j133.json) · [Coverage and interaction energies](docs/phase_4j133.md) · [Crosslinked thiol and pure-field comparisons](docs/phase_4j136.md)
+
+The opt-in `opls-epoxy-thiol-v1` profile parameterizes the β-hydroxy thioether formed by DGEBA/PETMP curing. Its schema-2 example builds the precursors, updates parameters after each reaction batch and runs periodic MD. Independent conformer scans limit its use for quantitative torsional populations. [Runnable DGEBA/PETMP recipe](examples/validation/dgeba_petmp_opls_j137.json) · [Conformer tests and network validation](docs/phase_4j137.md)
 
 The explicit `opls-polymer-v1` profile extends ether, ester and N-alkyl amide typing using the pinned native parameter library. In the historical EMC repeat-unit benchmark it assigns 406/982 entries (398 with strict double-bond stereochemistry), compared with 270/982 for the stock library. [OPLS polymer profile and validation](docs/phase_4j104.md)
 

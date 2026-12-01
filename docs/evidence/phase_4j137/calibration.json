@@ -1,0 +1,658 @@
+{
+  "method": "B3LYP-D3BJ/def2-SVP",
+  "zero_amplitude": "Diagnostic completed topology; only the new S-C-C-O amplitudes are zero",
+  "campaigns": {
+    "qm": {
+      "converged": 30,
+      "calculation": "prepared_single_point"
+    },
+    "relaxed": {
+      "converged": 6,
+      "calculation": "constrained_optimization"
+    },
+    "confirm": {
+      "converged": 16,
+      "calculation": "prepared_single_point"
+    },
+    "confirm-relaxed-recovered": {
+      "converged": 3,
+      "calculation": "constrained_optimization"
+    }
+  },
+  "comparisons": {
+    "prepared-fit": {
+      "V_kcal_mol": [
+        10.6284322,
+        -2.4894301,
+        1.469389
+      ],
+      "max_increment_error_kcal_mol": 1.5750644299927785e-06,
+      "zero": [
+        {
+          "name": "ester-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COC",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.870769934825599,
+          "qm_sampled_range_kcal_mol": 4.637897907407023,
+          "mm_sampled_range_kcal_mol": 4.058318299702065,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "phenoxy-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.864799606861099,
+          "qm_sampled_range_kcal_mol": 4.768944598152302,
+          "mm_sampled_range_kcal_mol": 6.507289586572062,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-173",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 12,
+          "compared_points": 12,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 4.55458335282254,
+          "qm_sampled_range_kcal_mol": 9.970740748976823,
+          "mm_sampled_range_kcal_mol": 15.834350765450122,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.4383886211968817,
+          "qm_sampled_range_kcal_mol": 3.827800166211091,
+          "mm_sampled_range_kcal_mol": 7.041881667764439,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ],
+      "fit": [
+        {
+          "name": "ester-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COC",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 4.222637675495277,
+          "qm_sampled_range_kcal_mol": 4.637897907407023,
+          "mm_sampled_range_kcal_mol": 9.370876374807086,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "phenoxy-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 4.395430916387652,
+          "qm_sampled_range_kcal_mol": 4.768944598152302,
+          "mm_sampled_range_kcal_mol": 9.72598137985899,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-173",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 12,
+          "compared_points": 12,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.4694877621977513,
+          "qm_sampled_range_kcal_mol": 9.970740748976823,
+          "mm_sampled_range_kcal_mol": 11.989756675144129,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 4.949157610569265,
+          "qm_sampled_range_kcal_mol": 3.827800166211091,
+          "mm_sampled_range_kcal_mol": 11.584676708807839,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ]
+    },
+    "joint": {
+      "V_kcal_mol": [
+        4.2245126,
+        -0.9270907,
+        1.4692732
+      ],
+      "coefficient_source": "four development curves",
+      "max_increment_error_kcal_mol": 9.999999955572677e-06,
+      "zero": [
+        {
+          "name": "ester-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COC",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.870769934825599,
+          "qm_sampled_range_kcal_mol": 4.637897907407023,
+          "mm_sampled_range_kcal_mol": 4.058318299702065,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "phenoxy-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.864799606861099,
+          "qm_sampled_range_kcal_mol": 4.768944598152302,
+          "mm_sampled_range_kcal_mol": 6.507289586572062,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-173",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 12,
+          "compared_points": 12,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 4.55458335282254,
+          "qm_sampled_range_kcal_mol": 9.970740748976823,
+          "mm_sampled_range_kcal_mol": 15.834350765450122,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.4383886211968817,
+          "qm_sampled_range_kcal_mol": 3.827800166211091,
+          "mm_sampled_range_kcal_mol": 7.041881667764439,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ],
+      "fit": [
+        {
+          "name": "ester-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COC",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.647691050266301,
+          "qm_sampled_range_kcal_mol": 4.637897907407023,
+          "mm_sampled_range_kcal_mol": 3.824796277183374,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "phenoxy-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.0004017332379407,
+          "qm_sampled_range_kcal_mol": 4.768944598152302,
+          "mm_sampled_range_kcal_mol": 6.507286404511731,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-173",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 12,
+          "compared_points": 12,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 3.2659186650868333,
+          "qm_sampled_range_kcal_mol": 9.970740748976823,
+          "mm_sampled_range_kcal_mol": 15.19145512658608,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "train-719",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 6,
+          "compared_points": 6,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.7315671579110794,
+          "qm_sampled_range_kcal_mol": 3.827800166211091,
+          "mm_sampled_range_kcal_mol": 7.041879008275091,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ]
+    },
+    "confirmation-fit": {
+      "V_kcal_mol": [
+        4.2245126,
+        -0.9270907,
+        1.4692732
+      ],
+      "coefficient_source": "frozen",
+      "max_increment_error_kcal_mol": 9.999999999761464e-06,
+      "zero": [
+        {
+          "name": "adduct-541",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 8,
+          "compared_points": 8,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.2763898915378151,
+          "qm_sampled_range_kcal_mol": 7.587256729020737,
+          "mm_sampled_range_kcal_mol": 7.242640692804657,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "ethoxy-541",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@@H](O)COCC",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 8,
+          "compared_points": 8,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.1226588659504326,
+          "qm_sampled_range_kcal_mol": 3.4553662929683924,
+          "mm_sampled_range_kcal_mol": 6.907727007044592,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ],
+      "fit": [
+        {
+          "name": "adduct-541",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 8,
+          "compared_points": 8,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.8409891239873837,
+          "qm_sampled_range_kcal_mol": 7.587256729020737,
+          "mm_sampled_range_kcal_mol": 7.326742056550639,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        },
+        {
+          "name": "ethoxy-541",
+          "calculation": "prepared_single_point",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@@H](O)COCC",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 8,
+          "compared_points": 8,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.5195487068145637,
+          "qm_sampled_range_kcal_mol": 3.4553662929683924,
+          "mm_sampled_range_kcal_mol": 6.708530799780069,
+          "relaxed_points": 0,
+          "relaxed_complete": false
+        }
+      ]
+    },
+    "relaxed-fit": {
+      "V_kcal_mol": [
+        4.2245126,
+        -0.9270907,
+        1.4692732
+      ],
+      "coefficient_source": "frozen",
+      "max_increment_error_kcal_mol": 8.094357507926198e-06,
+      "zero": [
+        {
+          "name": "phenoxy-719",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.061002793039996,
+          "qm_sampled_range_kcal_mol": 2.5848285801475868,
+          "mm_sampled_range_kcal_mol": 4.303742023992941,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 2.1294620276194327,
+          "relaxed_mm_sampled_range_kcal_mol": 4.4687886233560565
+        },
+        {
+          "name": "train-719",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 1.9039825159098434,
+          "qm_sampled_range_kcal_mol": 4.014028613863047,
+          "mm_sampled_range_kcal_mol": 4.831081273926641,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 1.9621776711353542,
+          "relaxed_mm_sampled_range_kcal_mol": 4.9186830509499035
+        }
+      ],
+      "fit": [
+        {
+          "name": "phenoxy-719",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.261755788871038,
+          "qm_sampled_range_kcal_mol": 2.5848285801475868,
+          "mm_sampled_range_kcal_mol": 5.6901217132739,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 2.034122674742383,
+          "relaxed_mm_sampled_range_kcal_mol": 5.0171443960402655
+        },
+        {
+          "name": "train-719",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "CSC[C@H](O)COC",
+          "torsion": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.2510826934602832,
+          "qm_sampled_range_kcal_mol": 4.014028613863047,
+          "mm_sampled_range_kcal_mol": 7.31786778904368,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 2.3084491641472695,
+          "relaxed_mm_sampled_range_kcal_mol": 7.382944086761386
+        }
+      ]
+    },
+    "recovered-fit": {
+      "V_kcal_mol": [
+        4.2245126,
+        -0.9270907,
+        1.4692732
+      ],
+      "coefficient_source": "frozen",
+      "max_increment_error_kcal_mol": 9.999999995776002e-06,
+      "zero": [
+        {
+          "name": "adduct-541",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.1015899610175732,
+          "qm_sampled_range_kcal_mol": 5.609514249605127,
+          "mm_sampled_range_kcal_mol": 3.008387686115759,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 1.596963120147033,
+          "relaxed_mm_sampled_range_kcal_mol": 3.5458415477849976
+        }
+      ],
+      "fit": [
+        {
+          "name": "adduct-541",
+          "calculation": "constrained_optimization",
+          "method": "b3lyp-d3bj/def2-svp",
+          "initialization": "prepared",
+          "smiles": "COC(=O)CCSC[C@H](O)COc1ccccc1",
+          "torsion": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "expected_points": 3,
+          "compared_points": 3,
+          "complete": true,
+          "relative_energy_rmse_kcal_mol": 2.503007274001014,
+          "qm_sampled_range_kcal_mol": 5.609514249605127,
+          "mm_sampled_range_kcal_mol": 4.92819768547902,
+          "relaxed_points": 3,
+          "relaxed_complete": true,
+          "relaxed_relative_energy_rmse_kcal_mol": 2.1765174550035558,
+          "relaxed_mm_sampled_range_kcal_mol": 4.762303664382703
+        }
+      ]
+    }
+  },
+  "recovery": {
+    "campaign": "confirm-relaxed-recovered",
+    "point": 1,
+    "angle_deg": 45,
+    "checkpoint": "restart-start/adduct-541-45-step16.mol",
+    "partial_attempts": [
+      "confirm-relaxed/point-001",
+      "restart-relaxed/point-000"
+    ],
+    "accepted": "recovery-sd/point-000",
+    "reason": "RFO oscillated. SD with the same QM method, torsion constraint and default convergence thresholds converged at the saved step-16 geometry. The incomplete RFO attempts were stopped after restrained native MM had converged for all three accepted angles."
+  }
+}
