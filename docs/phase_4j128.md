@@ -14,3 +14,15 @@ python scripts/validate_j128_oligomer.py /tmp/j128-oligomer
 ```
 
 [晶体与低聚物原始采样及诊断](evidence/phase_4j128/)
+
+## 小分子液体和蒸气
+
+NIST 给出 N-甲基丁二酰亚胺的常压沸点 507.2 K，以及 0.027 bar 时的沸程 398–401 K。按理想蒸气、液相摩尔体积可忽略的 Clausius–Clapeyron 近似，两个压力点间的有效汽化焓为 **56.71 kJ/mol**。仅传播低压沸程端点得到 55.72–57.72 kJ/mol，该区间没有包含完整实验不确定度。数据分别来自 Weast 与 Grasselli (1989) 及 Frinton Laboratories (1986)。[NIST 相变数据](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1121079&Mask=4)
+
+在 399.5、446.95、507.2 K 各做三组独立的 48 分子液相 NPT 与单分子气相动力学。液相每组 2 ps NVT、5 ps NPT、10 ps 采样；气相每组 5 ps 热化、10 ps 采样。计算每分子的气液势能差并加入 RT 和液相 pV 修正，再在逆温度坐标上用 Simpson 权重积分。三个种子的结果为 **83.67 ± 0.97 kJ/mol**（副本均值标准误），高出约 27.0 kJ/mol。预测的对数压力比为 5.35，参考值为 3.63。九组液相密度均未达到默认平衡门槛，九组汽化焓序列中一组通过。该结果显示需进一步检查采样、气液构象和非键作用。它不能为汽化焓、蒸气压或聚合物内聚能提供定量资格。
+
+```sh
+python scripts/validate_j128_liquid.py /tmp/j128-liquid --workers 3
+```
+
+[逐温度统计](evidence/phase_4j128/liquid.json) · [原始液相及气相时间序列](evidence/phase_4j128/liquid-series.tar.gz)
