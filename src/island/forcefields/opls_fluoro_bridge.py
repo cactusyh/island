@@ -22,25 +22,32 @@ def typing(text):
     return text.replace(rules, "\n".join(rows) + "\n" + rules)
 
 
-def fluorine_parameters(text, kind, label, torsion):
-    additions = {
-        "MASS": [f"{kind} 18.998 F 1 0 164 {label}"],
-        "EQUIVALENCE": [f"{kind} f1 f1 f1 f1 {kind} f1"],
-    }
+def copy_proper_rows(text, parent_type, new_type):
+    """Copy every subset of exact parent labels, preserving the source row order."""
+    additions = {}
     for section in ("TORSION", "TORSION_AUTO"):
         table = text.split("ITEM\t" + section + "\n", 1)[1].split("ITEM\tEND", 1)[0]
         rows = []
         for line in table.splitlines():
             fields = line.split()
-            positions = [i for i, t in enumerate(fields[:4]) if t == "f1"]
+            positions = [i for i, t in enumerate(fields[:4]) if t == parent_type]
             for size in range(1, len(positions) + 1):
                 for subset in combinations(positions, size):
                     rows.append(
                         " ".join(
-                            kind if i in subset else t for i, t in enumerate(fields)
+                            new_type if i in subset else t for i, t in enumerate(fields)
                         )
                     )
         additions[section] = rows
+    return additions
+
+
+def fluorine_parameters(text, kind, label, torsion):
+    additions = {
+        "MASS": [f"{kind} 18.998 F 1 0 164 {label}"],
+        "EQUIVALENCE": [f"{kind} f1 f1 f1 f1 {kind} f1"],
+    }
+    additions.update(copy_proper_rows(text, "f1", kind))
     additions["TORSION"].append(torsion)
     for section, rows in additions.items():
         marker = f"ITEM\tEND\t# {section}\n"

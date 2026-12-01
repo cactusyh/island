@@ -93,7 +93,7 @@ def main():
             except ValueError as exc:
                 if (
                     family != "opls"
-                    or str(exc) != "The PETMP library has been qualified with PCFF"
+                    or str(exc) != "OPLS PETMP requires the opls-epoxy-thiol-v1 parameter files"
                 ):
                     raise
                 row.update(assigned=False, md=False, diagnostic=str(exc))

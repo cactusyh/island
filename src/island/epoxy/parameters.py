@@ -1,4 +1,4 @@
-"""Transport native PCFF terms from mapped reaction products to periodic sites."""
+"""Transport native PCFF/OPLS terms from mapped reaction products to periodic sites."""
 
 import json
 from collections import defaultdict
@@ -75,10 +75,17 @@ def compile_library(
     from dataclasses import asdict
 
     out = Path(directory)
-    out.mkdir(parents=True, exist_ok=False)
     template = TEMPLATES[chemistry]
     if chemistry == "petmp" and field != "pcff":
-        raise ValueError("The PETMP library has been qualified with PCFF")
+        from island.forcefields.emc import _field_sources
+        from island.forcefields.opls_epoxy_thiol import FIELD_HASHES, PROFILE
+
+        if (
+            field_dir is None
+            or _field_sources(field, None, field_dir)[3] != FIELD_HASHES
+        ):
+            raise ValueError(f"OPLS PETMP requires the {PROFILE} parameter files")
+    out.mkdir(parents=True, exist_ok=False)
     samples = reference_models(seed, template)
     coeffs = {k: {} for k in KINDS}
     pair = {}

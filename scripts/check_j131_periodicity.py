@@ -12,6 +12,33 @@ from island.forcefields.emc_graph import _section
 from scripts.validate_j131_matrix import network
 
 
+def translation_error(data, params, box, out, lammps):
+    block = _section(data, "Atoms")
+    rows = [line.split() for line in block.splitlines()]
+    for row in rows:
+        translated = (
+            np.array(row[4:7], dtype=float) + box * [0.294, 0.482, 0.717]
+        ) % box
+        row[4:7] = [format(x, ".16g") for x in translated]
+    shifted = data.replace(block, "\n".join(" ".join(r) for r in rows), 1)
+    probes = []
+    for label, structure in [("original", data), ("translated", shifted)]:
+        _, _, force, energy = evaluate(
+            out / label,
+            structure,
+            params,
+            lammps,
+            direct_ewald=True,
+            ewald_accuracy=1e-9,
+            coulomb_table=False,
+        )
+        probes.append((force, energy))
+    f, e = (float(np.max(np.abs(a - b))) for a, b in zip(*probes, strict=True))
+    if not (f < 1e-5 and e < 1e-6):
+        raise ValueError(f"Periodic translation failed for {out}: {f}, {e}")
+    return f, e
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("matrix", type=Path)
@@ -25,31 +52,13 @@ def main():
             source = args.matrix / arch / field / "initial"
             data = (source / "system.data").read_text()
             params = (source / "system.params").read_text()
-            block = _section(data, "Atoms")
-            rows = [line.split() for line in block.splitlines()]
-            for row in rows:
-                translated = (
-                    np.array(row[4:7], dtype=float) + box * [0.294, 0.482, 0.717]
-                ) % box
-                row[4:7] = [format(x, ".16g") for x in translated]
-            shifted = data.replace(block, "\n".join(" ".join(r) for r in rows), 1)
-            probes = []
-            for label, structure in [("original", data), ("translated", shifted)]:
-                _, _, force, energy = evaluate(
-                    args.out / arch / field / label,
-                    structure,
-                    params,
-                    os.environ["ISLAND_ASSIGNMENT_LAMMPS"],
-                    direct_ewald=True,
-                    ewald_accuracy=1e-9,
-                    coulomb_table=False,
-                )
-                probes.append((force, energy))
-            f, e = (float(np.max(np.abs(a - b))) for a, b in zip(*probes, strict=True))
-            if not (f < 1e-5 and e < 1e-6):
-                raise ValueError(
-                    f"Periodic translation failed for {arch}/{field}: {f}, {e}"
-                )
+            f, e = translation_error(
+                data,
+                params,
+                box,
+                args.out / arch / field,
+                os.environ["ISLAND_ASSIGNMENT_LAMMPS"],
+            )
             result.append(
                 {
                     "architecture": arch,

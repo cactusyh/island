@@ -77,6 +77,7 @@ class RecipeForceField:
             "opls-junction-research-v1": "opls/2024/opls-aa",
             "opls-junction-research-v2": "opls/2024/opls-aa",
             "opls-imide-research-v1": "opls/2024/opls-aa",
+            "opls-epoxy-thiol-v1": "opls/2024/opls-aa",
             "opls-para-bromo-aryl-ether-v1": "opls/2024/opls-aa",
             "opls-polymer-research-j131": "opls/2024/opls-aa",
             "opls-imide-fit-v1": "opls/2024/opls-aa",
@@ -211,8 +212,17 @@ class PolymerRecipe:
                 cfg.petmp
                 and self.forcefield.name not in ("gaff", "gaff2")
                 and FIELDS.get(self.forcefield.name) != "pcff"
+                and not (
+                    FIELDS.get(self.forcefield.name) == "opls/2024/opls-aa"
+                    and (
+                        self.forcefield.profile == "opls-epoxy-thiol-v1"
+                        or self.forcefield.field_dir
+                    )
+                )
             ):
-                raise ValueError("PETMP requires the PCFF reaction library")
+                raise ValueError(
+                    "PETMP requires PCFF, GAFF/GAFF2, or the opls-epoxy-thiol-v1 field"
+                )
         elif self.polymer is None or self.cure is not None:
             raise ValueError("Finite-chain recipes require polymer and omit cure")
         else:
