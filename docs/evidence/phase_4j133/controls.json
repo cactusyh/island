@@ -1,0 +1,91 @@
+[
+  {
+    "name": "para",
+    "smiles": "COc1ccc(Br)cc1",
+    "expected": true,
+    "assigned": true
+  },
+  {
+    "name": "alkyl-isomer",
+    "smiles": "CCOc1cc(C)c(Br)cc1",
+    "expected": true,
+    "assigned": true,
+    "numerical": {
+      "permutation_force_max_error": 2.1316282072803006e-14,
+      "permutation_energy_component_max_error": 1.9984014443252818e-15,
+      "force_gradient_max_error": 3.175017361911614e-06,
+      "gradient_atom_id": 3,
+      "gradient_step_A": 0.0001,
+      "ewald_accuracy": 1e-10,
+      "coulomb_table": false,
+      "field_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "b8ec3e3e2e28d32334da0b0088913f3fbc4bd55eb17917f1018ee90f34b46b1d",
+        "opls/2024/opls-aa.top": "997b1f383620090a200a69fbbbb6fb4f2530cb2defea2b646d7fc04136b15c17"
+      },
+      "energy_kcal_mol": 10.100346782991199
+    }
+  },
+  {
+    "name": "ortho",
+    "smiles": "COc1ccccc1Br",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": " exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1(Br)c(OC([H])([H])[H])c([H])c([H])c([H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 1}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "meta",
+    "smiles": "COc1cc(Br)ccc1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": " exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c([H])c(Br)c([H])c(OC([H])([H])[H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 5}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "phenol",
+    "smiles": "Oc1ccc(Br)cc1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": "\n        debug -> false, exit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry -> \"[H]c1c(O[H])c([H])c([H])c(Br)c1[H]\", depth ->\n          8, charges -> field, charge -> 0, terminator -> false}, ndeletes ->\n        0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 10}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "acetoxy",
+    "smiles": "CC(=O)Oc1ccc(Br)cc1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": " -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1(Br)c([H])c([H])c(OC(=O)C([H])([H])[H])c([H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 1}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "di-bromo",
+    "smiles": "COc1ccc(Br)c(Br)c1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": " opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1(Br)c([H])c(OC([H])([H])[H])c([H])c([H])c1Br\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 1}.\nWarning: no rule found for {group, site} = {g0, 15}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "mixed-halo",
+    "smiles": "COc1ccc(Br)c(F)c1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": "-> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1(F)c([H])c(OC([H])([H])[H])c([H])c([H])c1Br\", depth -> 8, charges\n          -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 1}.\nWarning: no rule found for {group, site} = {g0, 15}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "aryl-ketone",
+    "smiles": "CC(=O)c1ccc(Br)cc1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": "xit -> true, ignore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"Brc1c([H])c([H])c(C(=O)C([H])([H])[H])c([H])c1[H]\", depth -> 8, \n          charges -> field, charge -> 0, terminator -> false}, ndeletes -> 0, \n        npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 0}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "fused",
+    "smiles": "COc1ccc2cc(Br)ccc2c1",
+    "expected": false,
+    "assigned": false,
+    "diagnostic": "gnore -> false}\nInfo: field = {id -> opls/2024/opls-aa, mode -> opls, style -> none, name ->\n        {\"/tmp/island-j133-run/final/opls/2024/opls-aa.prm\", \n          \"/tmp/island-j133-run/final/opls/2024/opls-aa.top\"}, compress ->\n        false, error -> true, debug -> false, check -> {atomistic -> true, \n          charge -> true}}\nInfo: importing '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nInfo: groups = {ngroups -> 1, group -> \n        {id -> g0, chemistry ->\n          \"c1([H])c2c([H])c([H])c(Br)c([H])c2c([H])c([H])c1OC([H])([H])[H]\", \n          depth -> 8, charges -> field, charge -> 0, terminator -> false}, \n        ndeletes -> 0, npolymers -> 0}\nInfo: field = {mode -> apply, style -> none, error -> true, debug -> false, \n        check -> {atomistic -> true, charge -> false}}\nInfo: applying '/tmp/island-j133-run/final/opls/2024/opls-aa.prm'\nWarning: no rule found for {group, site} = {g0, 8}.\nError: core/fields.c:436 FieldsApply:\n       Missing rules.\n       Program aborted.\n\n"
+  },
+  {
+    "name": "PI136-model",
+    "smiles": "CCc1ccc(Br)cc1",
+    "expected": true,
+    "assigned": true
+  }
+]
