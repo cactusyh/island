@@ -20,3 +20,10 @@ def test_crystallographic_cell_composition_and_density():
     for bond in mol.GetBonds():
         length = np.linalg.norm(xyz[bond.GetBeginAtomIdx()] - xyz[bond.GetEndAtomIdx()])
         assert 0.88 < length < 1.65
+
+
+def test_effective_boiling_slope_uses_absolute_pressure_units():
+    from scripts.validate_j128_liquid import boiling_slope
+
+    assert 4.184 * boiling_slope() == pytest.approx(56.7064, abs=0.001)
+    assert boiling_slope(398) < boiling_slope() < boiling_slope(401)
