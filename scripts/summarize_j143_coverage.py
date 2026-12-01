@@ -75,7 +75,13 @@ def summarize(emc, gaff):
             str(p): sha256(p.read_bytes()).hexdigest() for p in (emc, gaff)
         },
         "missing_terms": [
-            dict(field=f, kind=k, types=list(t), cases=sorted(c), count=len(c))
+            {
+                "field": f,
+                "kind": k,
+                "types": list(t),
+                "cases": sorted(c),
+                "count": len(c),
+            }
             for (f, k, t), c in sorted(
                 missing.items(), key=lambda pair: (-len(pair[1]), pair[0])
             )
