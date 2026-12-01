@@ -130,6 +130,11 @@ def scan_identity(request):
         tuple(request["torsion"]),
         request["method"],
         request.get("calculation", "constrained_optimization"),
+        (
+            "prepared"
+            if "initial_geometry" in request or "reference_geometry" in request
+            else f"seed-{request.get('initial_seed', 2026)}"
+        ),
     )
 
 
@@ -240,13 +245,14 @@ def main():
             "name": identity[0],
             "calculation": identity[4],
             "method": identity[3],
+            "initialization": identity[5],
             "smiles": identity[1],
             "torsion": list(identity[2]),
             "expected_points": len(selected),
             "compared_points": len(valid),
             "complete": len(valid) == len(selected),
         }
-        if valid:
+        if len({r["request"]["angle_deg"] for r in valid}) >= 2:
             qm = np.array([r["qm_energy_hartree"] for r in valid]) * 627.5094740631
             mm = np.array([r["mm_energy_kcal_mol"] for r in valid])
             qm -= qm.min()
@@ -263,7 +269,10 @@ def main():
         ]
         group["relaxed_points"] = len(relaxed)
         group["relaxed_complete"] = len(relaxed) == len(selected)
-        if group["relaxed_complete"]:
+        if (
+            group["relaxed_complete"]
+            and len({r["request"]["angle_deg"] for r in relaxed}) >= 2
+        ):
             q = np.array([r["qm_energy_hartree"] for r in relaxed]) * 627.5094740631
             m = np.array([r["relaxed_mm"]["physical_energy_kcal_mol"] for r in relaxed])
             q -= q.min()
