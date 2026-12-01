@@ -147,6 +147,7 @@ def main():
             "opls-nitrile-fit-v1",
             "opls-imide-research-v1",
             "opls-imide-fit-v1",
+            "opls-cyclic-aryl-ether-v1",
             "opls-fluoro-bridge-v1",
         ),
     )

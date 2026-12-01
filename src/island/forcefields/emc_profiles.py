@@ -265,6 +265,10 @@ def install(profile, directory, *, emc_root=None):
         from . import opls_imide_fit
 
         return _install_extension(opls_imide_fit, directory, emc_root)
+    if profile == "opls-cyclic-aryl-ether-v1":
+        from . import opls_cyclic_aryl_ether
+
+        return _install_extension(opls_cyclic_aryl_ether, directory, emc_root)
     if profile == "opls-fluoro-bridge-v1":
         from . import opls_fluoro_bridge
 
