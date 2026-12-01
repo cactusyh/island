@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "PI543",
+      "count": 2,
+      "architecture": "homopolymer",
+      "polymer": {
+        "repeat_units": {
+          "A": "*Oc1ccc(S(=O)(=O)c2ccc(Oc3ccc(C(c4ccc(*)cc4)(C(F)(F)F)C(F)(F)F)cc3)cc2)cc1"
+        },
+        "dp": 2,
+        "end_groups": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "forcefield": {
+    "name": "opls",
+    "profile": "opls-fluoro-bridge-v1"
+  },
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "temperature_k": 300,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}
