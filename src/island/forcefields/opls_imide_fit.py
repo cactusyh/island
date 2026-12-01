@@ -1,6 +1,6 @@
 """J127 conditional local fit to J126 same-geometry imide energies."""
 
-from .opls_imide import PROFILE as PARENT
+PARENT = "opls-imide-research-v1"
 
 PROFILE = "opls-imide-fit-v1"
 # Original classes remain available for every other J126 model.
