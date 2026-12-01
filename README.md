@@ -20,6 +20,8 @@ Run a periodic homopolymer, block, branched or supported epoxy recipe from JSON.
 python -m island.workflows.recipe examples/recipes/pe-gaff2.json work/pe --lammps lmp --packmol packmol
 ```
 
+The opt-in `opls-polymer-research-j131` profile adds scoped imide, fluorinated bridge and fused ether models. The fixed H-capped DP4 panel gave 688/982 strict assignments on the first pass, with one additional success on an identical-input timeout retry. A three-block example exercises all three extensions in one periodic simulation. [Runnable recipe](examples/validation/opls_three_block_j131.json) · [Coverage, four-field MD matrix and physical limits](docs/phase_4j131.md)
+
 The explicit `opls-polymer-v1` profile extends ether, ester and N-alkyl amide typing using the pinned native parameter library. In the historical EMC repeat-unit benchmark it assigns 406/982 entries (398 with strict double-bond stereochemistry), compared with 270/982 for the stock library. [OPLS polymer profile and validation](docs/phase_4j104.md)
 
 The J105 finite-chain workflow retried failed geometric packing with up to four deterministic conformers, retaining every attempt. Its six-chemistry, three-architecture, three-force-field panel completed 54/54 short periodic MD recipes at the same requested initial density, up from 42/54 with one conformer. These 6.5 ps runs do not establish bulk equilibration. [Coverage matrix, packing retries and runnable recipes](docs/phase_4j105.md)
