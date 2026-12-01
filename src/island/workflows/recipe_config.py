@@ -77,6 +77,7 @@ class RecipeForceField:
             "opls-junction-research-v1": "opls/2024/opls-aa",
             "opls-junction-research-v2": "opls/2024/opls-aa",
             "opls-imide-research-v1": "opls/2024/opls-aa",
+            "opls-polymer-research-j131": "opls/2024/opls-aa",
             "opls-imide-fit-v1": "opls/2024/opls-aa",
             "opls-cyclic-aryl-ether-v1": "opls/2024/opls-aa",
             "opls-fluoro-bridge-v1": "opls/2024/opls-aa",

@@ -248,6 +248,15 @@ def _install_extension(extension, directory, emc_root):
             raw = transform(path.read_text()).encode()
             path.write_bytes(raw)
             manifest["installed"][name] = sha256(raw).hexdigest()
+        lineage = manifest.setdefault("research_extensions", [])
+        lineage.append(
+            {
+                "profile": extension.PROFILE,
+                "parent": extension.PARENT,
+                "parent_installed": parent_hashes,
+                "evidence": extension.EVIDENCE,
+            }
+        )
         manifest.update(
             profile=extension.PROFILE,
             parent_profile=extension.PARENT,
@@ -261,6 +270,10 @@ def _install_extension(extension, directory, emc_root):
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-polymer-research-j131":
+        from . import opls_polymer_research
+
+        return _install_extension(opls_polymer_research, directory, emc_root)
     if profile == "opls-imide-fit-v1":
         from . import opls_imide_fit
 

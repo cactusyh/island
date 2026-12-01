@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "ether_fluorinated_aryl_imide",
+      "count": 2,
+      "architecture": "block",
+      "polymer": {
+        "repeat_units": {
+          "E": "*C1Oc2ccccc2C1*",
+          "F": "*c1ccc(C(c2ccc(*)cc2)(C(F)(F)F)C(F)(F)F)cc1",
+          "I": "*c1ccc(N2C(=O)c3cc4C(=O)N(*)C(=O)c4cc3C2=O)cc1"
+        },
+        "blocks": [
+          [
+            "E",
+            2
+          ],
+          [
+            "F",
+            2
+          ],
+          [
+            "I",
+            2
+          ]
+        ],
+        "end_groups": [
+          null,
+          null
+        ]
+      }
+    }
+  ],
+  "forcefield": {
+    "name": "opls",
+    "profile": "opls-polymer-research-j131"
+  },
+  "density_g_cm3": 0.3,
+  "seed": 173,
+  "md": {
+    "temperature_k": 300,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 10,
+    "segment_steps": 100
+  }
+}
