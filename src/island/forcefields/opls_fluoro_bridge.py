@@ -22,10 +22,10 @@ def typing(text):
     return text.replace(rules, "\n".join(rows) + "\n" + rules)
 
 
-def parameters(text):
+def fluorine_parameters(text, kind, label, torsion):
     additions = {
-        "MASS": [f"{KIND} 18.998 F 1 0 164 J129 bridge CF3 fluorine"],
-        "EQUIVALENCE": [f"{KIND} f1 f1 f1 f1 {KIND} f1"],
+        "MASS": [f"{kind} 18.998 F 1 0 164 {label}"],
+        "EQUIVALENCE": [f"{kind} f1 f1 f1 f1 {kind} f1"],
     }
     for section in ("TORSION", "TORSION_AUTO"):
         table = text.split("ITEM\t" + section + "\n", 1)[1].split("ITEM\tEND", 1)[0]
@@ -37,11 +37,11 @@ def parameters(text):
                 for subset in combinations(positions, size):
                     rows.append(
                         " ".join(
-                            KIND if i in subset else t for i, t in enumerate(fields)
+                            kind if i in subset else t for i, t in enumerate(fields)
                         )
                     )
         additions[section] = rows
-    additions["TORSION"].append(f"c3a c4 c4 {KIND} {V3} 3 0")
+    additions["TORSION"].append(torsion)
     for section, rows in additions.items():
         marker = f"ITEM\tEND\t# {section}\n"
         if text.count(marker) != 1:
@@ -50,6 +50,12 @@ def parameters(text):
             marker, "".join("\t".join(r.split()) + "\n" for r in rows) + marker
         )
     return text
+
+
+def parameters(text):
+    return fluorine_parameters(
+        text, KIND, "J129 bridge CF3 fluorine", f"c3a c4 c4 {KIND} {V3} 3 0"
+    )
 
 
 EDITS = {"top": typing, "prm": parameters}
