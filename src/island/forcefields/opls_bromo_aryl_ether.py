@@ -34,6 +34,7 @@ def depth(parameters):
 
 EDITS = {"top": typing, "prm": depth}
 EVIDENCE = {
+    "model_status": "experimental_typing_transfer_assignment_only",
     "transfer_source": "J116 OPLS/BOSS bromobenzene 729/730; unchanged atom-centred Br model",
     "domain": "one Br and one para O-alkyl on an isolated benzene, with at most one additional saturated-carbon substituent",
     "new_numerical_parameters": False,

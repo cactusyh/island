@@ -262,7 +262,9 @@ def _install_extension(extension, directory, emc_root):
             parent_profile=extension.PARENT,
             parent_installed=parent_hashes,
             extension=extension.EVIDENCE,
-            model_status="experimental_qm_fit_not_standard_opls",
+            model_status=extension.EVIDENCE.get(
+                "model_status", "experimental_qm_fit_not_standard_opls"
+            ),
         )
         (stage / "profile.json").write_text(json.dumps(manifest, indent=2) + "\n")
         stage.rename(out)
