@@ -117,6 +117,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("field", choices=["gaff", "gaff2", "pcff", "opls"])
     p.add_argument("--field-dir", type=Path)
+    p.add_argument("--panel", type=Path, default=PANEL)
     args = p.parse_args()
     if bool(args.field_dir) != (args.field in ("pcff", "opls")):
         p.error("EMC fields require --field-dir")
@@ -130,7 +131,15 @@ def main():
     else:
         hashes = sources(args.field)[1]
     results = []
-    for case in json.loads(PANEL.read_text()):
+    cases = json.loads(args.panel.read_text())
+    names = [c["case"] for c in cases]
+    if (
+        not names
+        or len(names) != len(set(names))
+        or any(not re.fullmatch(r"[A-Za-z0-9_-]+", n) for n in names)
+    ):
+        p.error("Panel case names must be unique path-safe identifiers")
+    for case in cases:
         results.append(
             probe(
                 case,
