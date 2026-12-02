@@ -272,6 +272,10 @@ def _install_extension(extension, directory, emc_root, prefix="opls/2024/opls-aa
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-silyl-ether-research-v1":
+        from . import opls_silyl_ether
+
+        return _install_extension(opls_silyl_ether, directory, emc_root)
     if profile == "opls-source-domains-v1":
         from . import opls_source_domains
 

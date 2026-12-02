@@ -11,8 +11,8 @@ from .opls_fluoro_bridge import copy_proper_rows
 PARENT = "opls-source-domains-v1"
 PROFILE = "opls-silyl-ether-research-v1"
 KIND = "o2tms"
-O_INCREMENT = None
-COEFFICIENTS = None
+O_INCREMENT = -0.395740
+COEFFICIENTS = (0.5145812, 0.2964454, -2.9754525, -0.7450448, 0.8193407)
 TARGETS = (
     ("c4", "si4", KIND, "c4"),
     ("h1", "c4", KIND, "si4"),
@@ -28,7 +28,7 @@ def typing(text):
     silicon = f"[Si]({methyl})({methyl})({methyl})"
     alkyl = "C(~*)(~*)(~*)"
     rules = []
-    for n in range(4):
+    for n in range(3):
         tail = f"({alkyl})" * n + "(H)" * (3 - n)
         rules.extend(
             [
@@ -102,7 +102,12 @@ def parameters(text):
 
 EDITS = {"top": typing, "prm": parameters}
 EVIDENCE = {
-    "model_status": "unqualified_calibration_not_available",
-    "chemical_scope": "Alkyl-O-Si(CH3)3 only; no vinyl or siloxane reaction network",
-    "physical_validation": "Not qualified; diagnostic fits must pass independent conformer tests before installation",
+    "model_status": "experimental_esp_torsion_fit_not_standard_opls",
+    "chemical_scope": "Methyl/primary/secondary saturated-carbon-O-Si(CH3)3 only; no tertiary alpha carbon, vinyl or siloxane-backbone reaction junction",
+    "O_Si_increment": O_INCREMENT,
+    "V_kcal_mol": list(COEFFICIENTS),
+    "training": "HF/6-31G* ESP on methyl/ethyl trimethylsilyl ethers; three 12-point prepared-geometry B3LYP-D3BJ/def2-SVP curves",
+    "confirmation": "Three independent 6-point curves: ethyl Si-O, propyl C-O and isopropyl C-O; no QM-relaxed barriers or liquid qualification",
+    "charge_LJ_basis": "Native ether C/H increments and O LJ/bond/angle classes; native silane Si/C/H; only O-Si increment and five proper harmonics fitted",
+    "physical_validation": "Condensed phase and transfer beyond listed confirmation environments unqualified; inherited parent limitations apply",
 }
