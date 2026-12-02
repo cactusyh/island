@@ -1,0 +1,88 @@
+ETCA passed passed passed 
+MECA passed passed passed 
+PMCA passed passed passed 
+acid-primary failed unmeasured unmeasured charge -> false}}
+Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {c3oe, o2h} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+acid-methyl failed unmeasured unmeasured charge -> false}}
+Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {c3oe, o2h} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+acid-phenyl failed unmeasured unmeasured charge -> false}}
+Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {c3oe, o2h} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+acid-tertiary failed unmeasured unmeasured arning: increment pair {c4, n3} not found.
+Warning: increment pair {n3, c3oe} not found.
+Warning: increment pair {c3oe, o2h} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+carbamate-tertiary failed unmeasured unmeasured nd-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {c3oe, n3} not found.
+Warning: increment pair {n3, c4} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+carbamate-alkyl passed passed passed 
+carbamate-cycloalkyl passed passed passed 
+carbamate-Oaryl failed unmeasured unmeasured Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: no torsion coefficients found for [c3a:o2e:c3oe:n3am1].
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+PI656-H failed unmeasured unmeasured charge -> false}}
+Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {o2h, c3oe} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+PI656-methyl passed passed passed 
+PI657-H failed unmeasured unmeasured charge -> false}}
+Info: applying '/tmp/island-j154a/explore/field/opls/2024/opls-aa.prm'
+Warning: increment pair {o2h, c3oe} not found.
+Error: core/script/field/entry.c:651 ScriptFieldEntryApply:
+       Missing force field parameters.
+       Program aborted.
+
+
+Traceback (most recent call last):
+  File "/tmp/island-j154a/explore.py", line 19, in <module>
+    row=probe(case,'opls',field,out/case['case'],os.environ['ISLAND_ASSIGNMENT_LAMMPS'],hashes)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/scripts/benchmark_silicon.py", line 63, in probe
+    mol = molecule(case)
+          ^^^^^^^^^^^^^^
+  File "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/scripts/benchmark_silicon.py", line 37, in molecule
+    system = build_linear_polymer(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/src/island/builders/polymer.py", line 250, in build_linear_polymer
+    system = build_polymer_from_sequence(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/src/island/builders/polymer.py", line 153, in build_polymer_from_sequence
+    coordinate_kind = _generate_coordinates(
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/island/src/island/builders/polymer.py", line 573, in _generate_coordinates
+    raise EmbeddingError("RDKit failed to embed the linear polymer")
+island.exceptions.EmbeddingError: RDKit failed to embed the linear polymer

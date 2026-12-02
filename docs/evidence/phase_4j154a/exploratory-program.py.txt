@@ -1,0 +1,23 @@
+import json, os
+from pathlib import Path
+from island.forcefields.emc_profiles import install
+from island.forcefields.emc import _field_sources
+from scripts.benchmark_silicon import probe
+out=Path('/tmp/island-j154a/explore')
+out.mkdir(exist_ok=True)
+field=out/'field'
+install('opls-source-domains-v1',field)
+hashes=_field_sources('opls/2024/opls-aa',None,field)[3]
+small={'ETCA':'CCOC(=O)N','MECA':'CCOC(=O)NC','PMCA':'COC(=O)Nc1ccccc1','acid-primary':'NC(=O)O','acid-methyl':'CNC(=O)O','acid-phenyl':'O=C(O)Nc1ccccc1','acid-tertiary':'CN(C)C(=O)O','carbamate-tertiary':'COC(=O)N(C)C','carbamate-alkyl':'CCOC(=O)NCCC','carbamate-cycloalkyl':'COC(=O)NC1CCCCC1','carbamate-Oaryl':'CNC(=O)Oc1ccccc1'}
+cases=[{'case':n,'input':s,'set':'small'} for n,s in small.items()]
+for record in json.loads(Path('docs/evidence/phase_4j153/opls-candidates.json').read_text()):
+ if not any(set(t['types'])=={'c3oe','o2h'} for t in record['reported_terms']): continue
+ for cap in ('H','methyl'):
+  cases.append({'case':record['id']+'-'+cap,'input':record['psmiles'],'dp':record['dp'],'end_groups':record['end_groups'] if cap=='H' else ['*C','*C'],'set':'original' if cap=='H' else 'separate_methyl'})
+rows=[]
+for case in cases:
+ row=probe(case,'opls',field,out/case['case'],os.environ['ISLAND_ASSIGNMENT_LAMMPS'],hashes)
+ row['input']=case
+ rows.append(row)
+ (out/'results.json').write_text(json.dumps(rows,indent=2)+'\n')
+ print(case['case'],row['assignment'],row['force'],row['md'],row.get('diagnostic',{}).get('diagnostic','')[-260:],flush=True)
