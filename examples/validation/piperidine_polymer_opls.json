@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "name": "piperidine_polymer",
+      "count": 2,
+      "architecture": "homopolymer",
+      "polymer": {
+        "repeat_units": {"A": "*CC(N1CCCCC1)*"},
+        "dp": 3,
+        "end_groups": [null, null]
+      }
+    }
+  ],
+  "forcefield": {"name": "opls", "profile": "opls-source-domains-v1"},
+  "seed": 173,
+  "density_g_cm3": 0.3,
+  "md": {
+    "temperature_k": 300,
+    "pressure_atm": 1,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 5,
+    "segment_steps": 100
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "components": [
+    {"name": "dimethylphosphate", "smiles": "COP(=O)([O-])OC", "count": 8},
+    {"name": "sodium", "smiles": "[Na+]", "count": 8}
+  ],
+  "forcefield": {"name": "opls", "profile": "opls-phosphate-ions-v1"},
+  "seed": 173,
+  "density_g_cm3": 0.3,
+  "md": {
+    "temperature_k": 300,
+    "pressure_atm": 1,
+    "timestep_fs": 0.5,
+    "nvt_steps": 100,
+    "npt_steps": 100,
+    "production_steps": 100,
+    "sample_every": 5,
+    "segment_steps": 100
+  }
+}

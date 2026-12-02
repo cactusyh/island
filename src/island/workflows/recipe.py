@@ -468,9 +468,19 @@ def main():
     parser.add_argument("--lammps", default="lmp")
     parser.add_argument("--packmol", default="packmol")
     parser.add_argument(
+        "--preflight",
+        action="store_true",
+        help="Assign actual finite graphs/reaction witnesses without packing or MD",
+    )
+    parser.add_argument(
+        "--backend-timeout", type=float, default=30, help="EMC timeout for --preflight"
+    )
+    parser.add_argument(
         "--stop-after", choices=("packing", "assignment", "nvt", "npt", "equilibration")
     )
     args = parser.parse_args()
+    if args.preflight and args.stop_after:
+        parser.error("--preflight and --stop-after cannot be combined")
     payload = json.loads(args.recipe.read_text())
     recipe = PolymerRecipe.from_dict(payload)
     if recipe.forcefield.field_dir:
@@ -485,6 +495,24 @@ def main():
                 ),
             ),
         )
+    if args.preflight:
+        from .recipe_preflight import preflight_recipe
+
+        result = preflight_recipe(
+            recipe, args.directory, backend_timeout=args.backend_timeout
+        )
+        print(
+            json.dumps(
+                {
+                    "status": result["status"],
+                    "report": str(args.directory.resolve() / "report.json"),
+                },
+                indent=2,
+            )
+        )
+        if not result["all_checked_graphs_assigned"]:
+            raise SystemExit(2)
+        return
     result = run_recipe(
         recipe,
         args.directory,
