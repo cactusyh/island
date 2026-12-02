@@ -61,6 +61,7 @@ class RecipeForceField:
                 "PCFF/OPLS use charges from their selected parameter library"
             )
         expected = {
+            "pcff-phosphate-typing-v1": "pcff",
             "opls-phosphate-ions-v1": "opls/2024/opls-aa",
             "opls-silyl-ether-research-v1": "opls/2024/opls-aa",
             "opls-source-domains-v1": "opls/2024/opls-aa",
