@@ -272,6 +272,13 @@ def _install_extension(extension, directory, emc_root, prefix="opls/2024/opls-aa
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-phosphate-ions-v1":
+        from . import opls_phosphate_ions
+
+        opls_phosphate_ions.validate_source(
+            _field_sources("opls/2024/opls-aa", emc_root, None)[2]
+        )
+        return _install_extension(opls_phosphate_ions, directory, emc_root)
     if profile == "opls-source-domains-v1":
         from . import opls_source_domains
 
