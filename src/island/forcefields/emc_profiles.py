@@ -279,6 +279,10 @@ def install(profile, directory, *, emc_root=None):
             _field_sources("opls/2024/opls-aa", emc_root, None)[2]
         )
         return _install_extension(opls_phosphate_ions, directory, emc_root)
+    if profile == "opls-silyl-ether-research-v1":
+        from . import opls_silyl_ether
+
+        return _install_extension(opls_silyl_ether, directory, emc_root)
     if profile == "opls-source-domains-v1":
         from . import opls_source_domains
 
