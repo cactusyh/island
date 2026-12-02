@@ -44,3 +44,35 @@ def test_unvalidated_silicon_junctions_remain_rejected(field, smiles):
 def test_nonfinite_diagnostic_coefficients_rejected():
     with pytest.raises(ValueError, match="Finite"):
         with_parameters("", float("nan"), [0] * 5)
+
+
+def test_training_grid_cannot_drop_holdouts_or_change_quantum_method():
+    from copy import deepcopy
+
+    from scripts.calibrate_j150_silyl_ether import MODELS, validate_scan_identity
+
+    jobs = []
+    for name, (smi, smarts, train) in MODELS.items():
+        path = Chem.AddHs(Chem.MolFromSmiles(smi)).GetSubstructMatch(
+            Chem.MolFromSmarts(smarts)
+        )
+        jobs.extend(
+            {
+                "name": name,
+                "smiles": smi,
+                "torsion": path,
+                "angle_deg": angle,
+                "method": "b3lyp-d3bj/def2-svp",
+                "calculation": "prepared_single_point",
+            }
+            for angle in range(-150, 181, 30 if train else 60)
+        )
+    validate_scan_identity(jobs)
+    with pytest.raises(ValueError, match="Complete"):
+        validate_scan_identity(jobs[:-1])
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_scan_identity(jobs + [jobs[0]])
+    changed = deepcopy(jobs)
+    changed[0]["method"] = "hf/sto-3g"
+    with pytest.raises(ValueError, match="protocol"):
+        validate_scan_identity(changed)
