@@ -27,6 +27,36 @@ MODELS = {
 }
 
 
+def validate_scan_identity(jobs):
+    """Keep the frozen chemistry, split and scan grid independent of fit values."""
+    expected = {
+        (name, angle)
+        for name, (_, _, train) in MODELS.items()
+        for angle in range(-150, 181, 30 if train else 60)
+    }
+    seen = set()
+    for request in jobs:
+        key = request["name"], request["angle_deg"]
+        if key not in expected or key in seen:
+            raise ValueError("Unexpected or duplicate calibration point")
+        smiles, smarts, _ = MODELS[key[0]]
+        path = Chem.AddHs(Chem.MolFromSmiles(smiles)).GetSubstructMatch(
+            Chem.MolFromSmarts(smarts)
+        )
+        if (
+            request["smiles"] != smiles
+            or tuple(request["torsion"]) != path
+            or request["method"] != "b3lyp-d3bj/def2-svp"
+            or request["calculation"] != "prepared_single_point"
+        ):
+            raise ValueError("Calibration chemistry, path or quantum protocol changed")
+        seen.add(key)
+    if seen != expected:
+        raise ValueError(
+            "Complete training and independent confirmation curves required"
+        )
+
+
 def fixture(out, increment, coeff):
     manifest = install(model.PARENT, out)
     for ext, transform in (
@@ -188,8 +218,14 @@ def prepare(out):
 
 
 def fit(qm, charge, out):
+    validate_scan_identity(json.loads((qm / "manifest.json").read_text()))
+    charge_fit = json.loads(charge.read_text())
+    if charge_fit["method"] != "HF/6-31G*" or not np.isfinite(
+        charge_fit["O_increment"]
+    ):
+        raise ValueError("Unexpected charge-fit reference")
     out.mkdir(parents=True, exist_ok=False)
-    increment = json.loads(charge.read_text())["O_increment"]
+    increment = charge_fit["O_increment"]
 
     def evaluate(name, coeff):
         work = out / name
@@ -245,6 +281,10 @@ def fit(qm, charge, out):
     if err > 0.002:
         raise ValueError("Native Fourier basis reconstruction failed")
     report = {
+        "input_sha256": {
+            str(p): sha256(p.read_bytes()).hexdigest()
+            for p in (charge, qm / "manifest.json")
+        },
         "O_increment": increment,
         "coefficients": coeff,
         "rank": int(rank),
