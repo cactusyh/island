@@ -272,6 +272,13 @@ def _install_extension(extension, directory, emc_root, prefix="opls/2024/opls-aa
 
 
 def install(profile, directory, *, emc_root=None):
+    if profile == "opls-tertiary-carbamate-research-v1":
+        from . import opls_tertiary_carbamate
+
+        opls_tertiary_carbamate.validate_source(
+            _field_sources("opls/2024/opls-aa", emc_root, None)[2]
+        )
+        return _install_extension(opls_tertiary_carbamate, directory, emc_root)
     if profile == "pcff-phosphate-typing-v1":
         from . import pcff_phosphate_typing
 
