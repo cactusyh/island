@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 
     from island.core import MolecularSystem
     from island.forcefields.assignment_core.schema import ChemicalGraph
+    from island.forcefields.pfpe import PFPEAssignment
     from island.graph.final import FinalChemicalGraph
 
 __all__ = [
@@ -51,7 +52,7 @@ def assign_polymer_parameters(
     cache_dir: str | Path | None = None,
     backend: str | None = None,
     **backend_options,
-) -> RadonPyAssignment | EMCAssignment | EMCGraphAssignment:
+) -> RadonPyAssignment | EMCAssignment | EMCGraphAssignment | PFPEAssignment:
     """Assign a finite capped chain or a complete graph with the same semantics.
 
     EMC defaults to complete-graph typing and returns EMCGraphAssignment.
@@ -60,8 +61,34 @@ def assign_polymer_parameters(
     cache_dir opts into successful EMC graph result reuse, bound to the actual
     input coordinates, site IDs, parameter files, executable and adapter code.
     """
-    if backend not in (None, "ligpargen", "opls-fragments"):
+    if backend not in (None, "ligpargen", "opls-fragments", "pfpe"):
         raise ValueError("Unknown explicit assignment backend")
+    if backend == "pfpe":
+        if (
+            forcefield != "opls"
+            or emc_mode != "graph"
+            or any(v is not None for v in (charge, emc_root, cache_dir, atom_order))
+            or backend_options
+        ):
+            raise ValueError(
+                "PFPE requires standalone OPLS graph assignment without overrides"
+            )
+        from island.forcefields.pfpe import assign_pfpe
+
+        if isinstance(psmiles, str):
+            from island.builders import build_linear_polymer
+
+            psmiles = build_linear_polymer(
+                psmiles,
+                dp=dp,
+                generate_3d=False,
+                random_seed=seed,
+                head_end_group=head_end_group,
+                tail_end_group=tail_end_group,
+            )
+        elif any(v is not None for v in (dp, head_end_group, tail_end_group)):
+            raise ValueError("An already-built graph fixes connectivity and end groups")
+        return assign_pfpe(psmiles, seed=seed)
     if backend == "opls-fragments":
         if (
             forcefield != "opls"

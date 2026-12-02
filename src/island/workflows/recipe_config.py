@@ -32,8 +32,23 @@ class RecipeForceField:
     fragment_radius: int | None = None
 
     def __post_init__(self):
-        if self.backend not in (None, "fragments"):
-            raise ValueError("Recipe backend must be native (null) or fragments")
+        if self.backend not in (None, "fragments", "pfpe"):
+            raise ValueError("Recipe backend must be native (null), fragments or pfpe")
+        if self.backend == "pfpe" and (
+            self.name != "opls"
+            or any(
+                v is not None
+                for v in (
+                    self.profile,
+                    self.field_dir,
+                    self.charge,
+                    self.fragment_radius,
+                )
+            )
+        ):
+            raise ValueError(
+                "PFPE recipes require opls without profile/charge/field overrides"
+            )
         if self.backend == "fragments":
             if self.name != "opls" or self.profile not in (
                 "opls-polymer-v6",
@@ -151,6 +166,8 @@ class PolymerRecipe:
     schema: int = 1
 
     def __post_init__(self):
+        if self.forcefield.backend == "pfpe" and self.architecture == "crosslinked":
+            raise ValueError("PFPE source does not cover reactive crosslinked recipes")
         if (
             self.forcefield.backend == "fragments"
             and self.architecture == "crosslinked"

@@ -121,3 +121,10 @@ nm→Å 和相应键常数的十进制换算也使用精确有理数后再转为
 `opls-junction-research-v2` 为既有苯甲腈类型增加显式末端 proper 约定；J124 完整面板为 504/982，含 10 个新增案例。原生弯曲常数的 QM 偏差随后在独立 `opls-nitrile-fit-v1` 中校准，J125 又执行冻结后的两个取代物检验。两者均须显式选择，均不是标准 OPLS 的通用覆盖声明。详见 [J124](phase_4j124.md)、[J125](phase_4j125.md) 与 [后续优先级](opls_expansion_after_j125.md)。
 
 J126 的显式研究模型 `opls-imide-research-v1` 支持中性 N-烷基和 N-芳基酰亚胺的最终图分配，包含联合 ESP 电荷、羰基与氮的平面性项，以及稠合芳香聚酰亚胺的 N–H 端基。使用范围、真实封端链、短程 MD 和量化误差详见 [J126](phase_4j126.md)。
+
+## PFPE Model #3 专用入口
+
+Black et al. (2017) 的 PFPE / Zdol 模型已提供显式 `backend="pfpe"`。
+它使用带任意相位的 Fourier 势及独立的源电荷，不能作为 EMC 缺项的通用回退。
+支持范围、PSMILES 和 recipe 用法见 [PFPE 工作流](pfpe_user_workflow.md)，
+数值与短时动力学证据见 [PFPE 移植审查](phase_4j154b_pfpe_transfer.md)。

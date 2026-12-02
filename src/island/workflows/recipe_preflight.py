@@ -151,6 +151,10 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
             from island.epoxy.gaff import sources
 
             report["field_sha256"] = sources(ff.name)[1]
+        elif ff.backend == "pfpe":
+            from island.forcefields.pfpe import sources
+
+            report["field_sha256"] = sources()
         else:
             report["field_sha256"] = _field_sources(FIELDS[ff.name], None, field_dir)[3]
         phase = "graphs"
@@ -203,6 +207,8 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
                     if ff.name in FAMILIES
                     else {"field_dir": field_dir, "backend_timeout": backend_timeout}
                 )
+                if ff.backend == "pfpe":
+                    options = {"backend": "pfpe"}
                 if ff.backend == "fragments":
                     # Same explicit fragment backend and radius as execution.
                     options.pop("backend_timeout")

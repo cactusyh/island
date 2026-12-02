@@ -164,14 +164,20 @@ def _assign(recipe, packed, out, field_dir):
             if ff.backend == "fragments"
             else {}
         )
+        if ff.backend == "pfpe":
+            backend_options = {"backend": "pfpe"}
+        else:
+            backend_options["field_dir"] = field_dir
         assignment = assign_polymer_parameters(
-            system, ff.name, seed=recipe.seed, field_dir=field_dir, **backend_options
+            system, ff.name, seed=recipe.seed, **backend_options
         )
         data, params = assignment.data, assignment.parameters
         report = asdict(assignment)
         report.pop("data")
         report.pop("parameters")
-        report["charge_method"] = "native field increments"
+        report["charge_method"] = getattr(
+            assignment, "charge_method", "native field increments"
+        )
     (out / "system.data").write_text(data)
     (out / "system.params").write_text(params)
     write_json(out / "assignment.json", report)
@@ -321,6 +327,10 @@ def _run(recipe, out, lammps, packmol, stop_after):
 
                 db = Path(gaff.__file__).parent / "ff_dat" / (ff.name + ".json")
                 hashes = {db.name: digest(db)}
+            elif ff.backend == "pfpe":
+                from island.forcefields.pfpe import sources
+
+                hashes = sources()
             elif ff.profile:
                 if not exists:
                     install(ff.profile, work / "installed")

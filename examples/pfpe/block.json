@@ -1,0 +1,37 @@
+{
+  "architecture": "block",
+  "polymer": {
+    "repeat_units": {
+      "A": "*OC(F)(F)C(F)(F)*",
+      "B": "*OC(F)(F)*"
+    },
+    "end_groups": [
+      "*C(F)(F)F",
+      "*F"
+    ],
+    "blocks": [
+      [
+        "A",
+        2
+      ],
+      [
+        "B",
+        2
+      ]
+    ]
+  },
+  "forcefield": {
+    "name": "opls",
+    "backend": "pfpe"
+  },
+  "chains": 8,
+  "density_g_cm3": 0.5,
+  "md": {
+    "timestep_fs": 0.1,
+    "nvt_steps": 500,
+    "npt_steps": 500,
+    "production_steps": 500,
+    "sample_every": 50,
+    "segment_steps": 500
+  }
+}
