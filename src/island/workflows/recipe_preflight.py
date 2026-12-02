@@ -25,7 +25,12 @@ def reaction_witnesses(cfg, seed, limit=64):
         and cfg.epoxy_smiles == cfg.template.substrate
         and cfg.hardener_smiles == cfg.template.hardener
     ):
-        return reference_models(seed, cfg.template)
+        models = reference_models(seed, cfg.template)
+        if len(models) > limit:
+            raise ValueError(
+                "Reaction witness limit exceeded; split the preflight campaign"
+            )
+        return models
     if cfg.components is not None and cfg.template == SILANE:
         from island.epoxy.siloxane_library import witnesses
 

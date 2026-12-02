@@ -97,6 +97,11 @@ def test_custom_reaction_uses_actual_inputs_not_reference_monomers():
         reaction_witnesses(cfg, 173, limit=1)
 
 
+def test_reference_library_obeys_same_witness_limit():
+    with pytest.raises(ValueError, match="limit"):
+        reaction_witnesses(CureConfig(), 173, limit=1)
+
+
 def test_silicone_witnesses_do_not_claim_periodic_network_coverage(tmp_path):
     recipe = json.loads(
         Path(
