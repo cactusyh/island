@@ -1,0 +1,25 @@
+{
+  "rdkit": "2024.09.6",
+  "numpy": "2.3.4",
+  "executables": {
+    "lammps": {
+      "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp",
+      "sha256": "85cf18cd7baaee05ae401d6b2f3067b69958614e4b130fe7e3b9bee8b7b2846e"
+    },
+    "packmol": {
+      "path": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol",
+      "sha256": "3bbbf1fa03cad6cdad17ff04e02757ddcf7c82425679083161b4e5f458f4e727"
+    }
+  },
+  "field_sha256": {
+    "pfpe.py": "6480683b310822b690215eebabe3719a8e2b13b92031177564d85ae92a0c5ce0",
+    "pfpe_parameters.py": "1e2fadd70a29f317003de8d8dfd2b136c8053905ff9881f24f41338f913efbf1"
+  },
+  "lammps_version": "29 Aug 2024",
+  "numerical": "isolated lj/cut/coul/cut 12/100, all Coulomb pairs within cutoff",
+  "periodic_md": "lj/cut/coul/long 12, PPPM 1e-5, 0.1 fs velocity Verlet",
+  "molecular_md_steps": 500,
+  "recipe_md_steps_each_stage": 500,
+  "thermostat_damping_fs": 100,
+  "source_protocol_difference": "Paper uses PPPM 1e-6, rRESPA 0.1/1 fs and nanosecond sampling; no physical reproduction claimed."
+}
