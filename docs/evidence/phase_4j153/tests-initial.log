@@ -1,0 +1,96 @@
+......FFFF..                                                                                                                                      [100%]
+======================================================================= FAILURES ========================================================================
+__________________________________________________ test_unrelated_source_assignments_unchanged[CP(C)C] __________________________________________________
+
+fields = (PosixPath('/tmp/pytest-of-root/pytest-230/j1530/parent'), PosixPath('/tmp/pytest-of-root/pytest-230/j1530/new')), smiles = 'CP(C)C'
+
+    @pytest.mark.parametrize("smiles", ["CP(C)C", "CCO", "CC(=O)OC", "CC(=O)[O-]"])
+    def test_unrelated_source_assignments_unchanged(fields, smiles):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        a, b = [assign_polymer_parameters(mol, "pcff", field_dir=p) for p in fields]
+        assert typed_atoms(a) == typed_atoms(b)
+>       assert a.parameters == b.parameters
+E       AssertionError: assert '# LAMMPS par...# p,c,c,c\n\n' == '# LAMMPS par...# p,c,c,c\n\n'
+E         
+E         Skipping 278 identical leading characters in diff, use -v to show
+E         - 230/j1530/new/
+E         ?            ^^
+E         + 230/j1530/parent/
+E         ?           ++++ ^
+E           variable	nav		index	0.6022141179...
+E         
+E         ...Full output truncated (137 lines hidden), use '-vv' to show
+
+tests/test_phase_4j153.py:96: AssertionError
+___________________________________________________ test_unrelated_source_assignments_unchanged[CCO] ____________________________________________________
+
+fields = (PosixPath('/tmp/pytest-of-root/pytest-230/j1530/parent'), PosixPath('/tmp/pytest-of-root/pytest-230/j1530/new')), smiles = 'CCO'
+
+    @pytest.mark.parametrize("smiles", ["CP(C)C", "CCO", "CC(=O)OC", "CC(=O)[O-]"])
+    def test_unrelated_source_assignments_unchanged(fields, smiles):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        a, b = [assign_polymer_parameters(mol, "pcff", field_dir=p) for p in fields]
+        assert typed_atoms(a) == typed_atoms(b)
+>       assert a.parameters == b.parameters
+E       AssertionError: assert '# LAMMPS par...,hc,hc,oh\n\n' == '# LAMMPS par...,hc,hc,oh\n\n'
+E         
+E         Skipping 277 identical leading characters in diff, use -v to show
+E         - 230/j1530/new/
+E         ?            ^^
+E         + 230/j1530/parent/
+E         ?           ++++ ^
+E           variable	nav		index	0.6022141179...
+E         
+E         ...Full output truncated (174 lines hidden), use '-vv' to show
+
+tests/test_phase_4j153.py:96: AssertionError
+_________________________________________________ test_unrelated_source_assignments_unchanged[CC(=O)OC] _________________________________________________
+
+fields = (PosixPath('/tmp/pytest-of-root/pytest-230/j1530/parent'), PosixPath('/tmp/pytest-of-root/pytest-230/j1530/new')), smiles = 'CC(=O)OC'
+
+    @pytest.mark.parametrize("smiles", ["CP(C)C", "CCO", "CC(=O)OC", "CC(=O)[O-]"])
+    def test_unrelated_source_assignments_unchanged(fields, smiles):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        a, b = [assign_polymer_parameters(mol, "pcff", field_dir=p) for p in fields]
+        assert typed_atoms(a) == typed_atoms(b)
+>       assert a.parameters == b.parameters
+E       AssertionError: assert '# LAMMPS par...c,o_2,o_1\n\n' == '# LAMMPS par...c,o_2,o_1\n\n'
+E         
+E         Skipping 278 identical leading characters in diff, use -v to show
+E         - 230/j1530/new/
+E         ?            ^^
+E         + 230/j1530/parent/
+E         ?           ++++ ^
+E           variable	nav		index	0.6022141179...
+E         
+E         ...Full output truncated (191 lines hidden), use '-vv' to show
+
+tests/test_phase_4j153.py:96: AssertionError
+________________________________________________ test_unrelated_source_assignments_unchanged[CC(=O)[O-]] ________________________________________________
+
+fields = (PosixPath('/tmp/pytest-of-root/pytest-230/j1530/parent'), PosixPath('/tmp/pytest-of-root/pytest-230/j1530/new')), smiles = 'CC(=O)[O-]'
+
+    @pytest.mark.parametrize("smiles", ["CP(C)C", "CCO", "CC(=O)OC", "CC(=O)[O-]"])
+    def test_unrelated_source_assignments_unchanged(fields, smiles):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        a, b = [assign_polymer_parameters(mol, "pcff", field_dir=p) for p in fields]
+        assert typed_atoms(a) == typed_atoms(b)
+>       assert a.parameters == b.parameters
+E       AssertionError: assert '# LAMMPS par...-,c,o-,o-\n\n' == '# LAMMPS par...-,c,o-,o-\n\n'
+E         
+E         Skipping 277 identical leading characters in diff, use -v to show
+E         - 230/j1530/new/
+E         ?            ^^
+E         + 230/j1530/parent/
+E         ?           ++++ ^
+E           variable	nav		index	0.6022141179...
+E         
+E         ...Full output truncated (146 lines hidden), use '-vv' to show
+
+tests/test_phase_4j153.py:96: AssertionError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j153.py::test_unrelated_source_assignments_unchanged[CP(C)C] - AssertionError: assert '# LAMMPS par...# p,c,c,c\n\n' == '# LA...
+FAILED tests/test_phase_4j153.py::test_unrelated_source_assignments_unchanged[CCO] - AssertionError: assert '# LAMMPS par...,hc,hc,oh\n\n' == '# LAMMP...
+FAILED tests/test_phase_4j153.py::test_unrelated_source_assignments_unchanged[CC(=O)OC] - AssertionError: assert '# LAMMPS par...c,o_2,o_1\n\n' == '# ...
+FAILED tests/test_phase_4j153.py::test_unrelated_source_assignments_unchanged[CC(=O)[O-]] - AssertionError: assert '# LAMMPS par...-,c,o-,o-\n\n' == '...
+4 failed, 8 passed in 13.98s

@@ -1,0 +1,63 @@
+{
+  "retrieved_utc": "2026-12-02",
+  "review_scope": "Targeted source/provenance search; no new numerical parameters imported from literature",
+  "papers": [
+    {
+      "doi": "10.3390/polym14071451",
+      "title": "A Computational Procedure for Atomistic Modelling of Polyphosphazenes towards Better Capturing Molecular-Level Structuring and Thermo-Mechanical Properties",
+      "authors": "Chen and Demir",
+      "year": 2022,
+      "status": "full_text_read",
+      "retrieval": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9002744/unicode",
+      "download_sha256": "520d0cd2dc897f81877124ac900a66c7c095cf6b1ab9d365c10c0800db99eec6",
+      "findings": [
+        "Uses DREIDING with Lennard-Jones, not a PCFF P=O parameter source.",
+        "Stepwise polymerization and relaxation offer workflow references; model/chemical transfer still requires validation.",
+        "References Sun, Ren and Fried (1998), COMPASS phosphazene parameterization."
+      ],
+      "quote": "Molecular dynamics (MD) simulations were carried out using the DREIDING force field with Lennard-Jones potential."
+    },
+    {
+      "doi": "10.1016/S1089-3156(98)00042-7",
+      "title": "The COMPASS force field: parameterization and validation for phosphazenes",
+      "authors": "Sun, Ren and Fried",
+      "year": 1998,
+      "status": "metadata_and_citation_verified_full_text_unavailable",
+      "findings": [
+        "Potential help for phosphazene source interpretation; COMPASS is not automatically identical to this PCFF distribution.",
+        "No established link between this article and every numerical row of internal FRC reference 12."
+      ],
+      "requested_material": "Full text, parameter tables and available supplementary files; optional for further provenance review"
+    },
+    {
+      "doi": "10.1021/j100331a016",
+      "title": "Ab initio calculation of harmonic force fields and vibrational spectra for the phosphine oxides and sulfides R3PY (R = H, F, CH3; Y = O, S)",
+      "status": "metadata_verified_full_text_unavailable",
+      "findings": [
+        "Potential independent bond/vibrational reference for oxide/sulfide research; not a complete condensed-phase PCFF force field."
+      ],
+      "requested_material": "Full text and force-constant tables, if accessible; optional for later P=O research"
+    },
+    {
+      "doi": "10.1021/acs.jpcb.6c03259",
+      "title": "Molecular Modeling of Triethyl Phosphate: Extension and Validation of the TraPPE Force Field",
+      "status": "metadata_verified_full_text_retrieval_failed",
+      "findings": [
+        "Candidate phosphate validation/model comparison reference; representation and numerical tables not yet inspected.",
+        "Do not import TraPPE parameters into PCFF without model and convention review."
+      ]
+    }
+  ],
+  "access_failures": [
+    {
+      "url": "https://doi.org/10.1016/S1089-3156(98)00042-7",
+      "error": "<urlopen error _ssl.c:999: The handshake operation timed out>"
+    },
+    {
+      "url": "https://doi.org/10.1021/j100331a016",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "user_material_required_to_continue_J154": false,
+  "complete_transferable_PCFF_P_double_O_model_found": false
+}

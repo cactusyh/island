@@ -28,6 +28,8 @@ The opt-in `opls-epoxy-thiol-v1` profile parameterizes the β-hydroxy thioether 
 
 J148–J152 add scoped cyclic-amine/carbonyl typing (706/982 fixed graphs), an opt-in trimethylsilyl-ether research model, source-identified phosphate ions, and `recipe --preflight` for actual finite graphs and reaction witnesses. Silicon bulk qualification, OPLS silicone reaction junctions and PCFF P=O remain unfinished. [Stage delivery and limits](docs/phase_4j148_j152.md) · [Recipe preflight and runnable examples](docs/phase_4j152.md)
 
+J153 adds native typing traces and a scoped PCFF correction separating neutral P=O oxygen from anionic phosphate oxygen. Numerical parameters are unchanged; missing P=O models remain explicit failures. [Source audit, controls and literature review](docs/phase_4j153.md)
+
 Siloxane profiles cover specific silicon environments. The schema-2 hydrosilylation example builds a vinyl-terminated trisiloxane from PSMILES, transfers explicit Si–H hydrogens and assigns PCFF after each reaction batch. The separate OPLS profile supports finite siloxanes. [Runnable silicone recipe](examples/validation/silicone_hydrosilylation_pcff.json) · [PCFF network and coverage](docs/phase_4j141.md) · [OPLS conformer benchmarks](docs/phase_4j140.md) · [Mixed-element coverage and liquid properties](docs/phase_4j142.md)
 
 The explicit `opls-polymer-v1` profile extends ether, ester and N-alkyl amide typing using the pinned native parameter library. In the historical EMC repeat-unit benchmark it assigns 406/982 entries (398 with strict double-bond stereochemistry), compared with 270/982 for the stock library. [OPLS polymer profile and validation](docs/phase_4j104.md)
