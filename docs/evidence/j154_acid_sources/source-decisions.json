@@ -1,0 +1,99 @@
+{
+  "date_utc": "2026-12-02",
+  "sources": [
+    {
+      "doi": "10.1021/acs.jpca.3c02442",
+      "title": "Unveiling the Configurational Landscape of Carbamate",
+      "retrieval_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10493977/fullTextXML",
+      "file_sha256": "23e5cdc179d01d12b00986965ef31fa364a16c6bf00d66e3a26130e3b1ce1a05",
+      "bytes": 187012,
+      "reviewed": "Theoretical Methods: Boc-carbamate conformer search using OPLS-2005, then DFT and spectroscopy",
+      "decision": "Not a verified complete neutral carbamic acid native-charge/increment source; all SI parameters not examined",
+      "complete_neutral_carbamic_acid_model_verified": false
+    },
+    {
+      "doi": "10.1021/acs.jctc.3c00144",
+      "title": "Solving Chemical Absorption Equilibria using Free Energy and Quantum Chemistry Calculations",
+      "retrieval_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10173452/fullTextXML",
+      "file_sha256": "f6f9982107a3bd02b4c2b9567d06a0befe50ffd27ea05d2a11f5195246571f6e",
+      "bytes": 242577,
+      "reviewed": "MC species, force fields, electrostatic model, sensitivity results",
+      "decision": "MDEA/MDEAH+ use OPLS-AA plus 1.14*CM1A; not the target acid-end model",
+      "complete_neutral_carbamic_acid_model_verified": false
+    },
+    {
+      "doi": "10.1021/acs.jcim.3c01195",
+      "title": "Computational Investigation of BMAA and Its Carbamate Adducts as Potential GluR2 Modulators",
+      "retrieval_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11234361/fullTextXML",
+      "file_sha256": "37bad52afa35f309001db387db6de0148b3cf6544487b655379bc1d60a3d304c",
+      "bytes": 142187,
+      "reviewed": "MD Methods: OPLS-AA/M protein and LigParGen OPLS-AA/CM1A ligand parameters",
+      "decision": "Whole-ligand parameter route; exact mapping to neutral polymer acid end and all SI topology/charge tables not verified",
+      "complete_neutral_carbamic_acid_model_verified": false
+    },
+    {
+      "doi": "10.1021/acs.jpclett.6b00395",
+      "title": "Dynamic Acid/Base Equilibrium in Single Component Switchable Ionic Liquids and Consequences on Viscosity",
+      "retrieval_url": "https://www.osti.gov/servlets/purl/1254559",
+      "file_sha256": "934f3ba8a617a01703365ec81a9ab37176755ac6e48136d3aab5ef3901d2a902",
+      "bytes": 1000905,
+      "reviewed": "Reaction chemistry and Classical MD methods in author manuscript; O-bound alkyl-carbonate acid; QM charges and some fitted dihedrals with OPLS-AA",
+      "decision": "Different chemical linkage from N-bound carbamic acid; SI access returned 403",
+      "complete_neutral_carbamic_acid_model_verified": false
+    },
+    {
+      "doi": "10.1021/acs.jpcb.7b00891",
+      "title": "Perfluoropolyethers: Development of an All-Atom Force Field for Molecular Simulations and Validation with New Experimental Vapor Pressures and Liquid Densities",
+      "retrieval_url": "https://www.osti.gov/servlets/purl/1480285",
+      "file_sha256": "43378e6d45688d96e2a20d52153cbe1ad22df838663f064c2711d873c751d4ec",
+      "bytes": 1563176,
+      "reviewed": "Full main text; model 1/2/3 distinctions and SI tables needed",
+      "decision": "Relevant to J154B PFPE, not acid ends; final model parameters require unavailable jp7b00891_si_001.pdf, DOI 10.1021/acs.jpcb.7b00891.s001",
+      "complete_neutral_carbamic_acid_model_verified": false
+    }
+  ],
+  "additional_carbamic_acid_leads": [
+    {
+      "doi": "10.1021/ie4018836",
+      "status": "title/metadata and reference verified; fulltext/parameter tables not reviewed"
+    },
+    {
+      "doi": "10.1021/jp1081627",
+      "status": "title/metadata and reference verified; fulltext/parameter tables not reviewed"
+    }
+  ],
+  "native_sources": {
+    "boss_sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+    "gromacs_files": "See ../phase_4j154c/gromacs-sources.json and source-functions.json",
+    "conclusion": "Some carbamate/OH proper terms present; no complete acid-specific charge/increment model verified"
+  },
+  "local_material_screen": [
+    {
+      "file": "island_ffref/opls/5_2018-0034.pdf",
+      "sha256": "30b7d0f4402f503eb9d7ba4207bff87d84aa2d0ff15a43d941be6b59f4019210",
+      "review": "Title/keyword screen only; not a complete parameter review"
+    },
+    {
+      "file": "island_ffref/opls/ct900009a.pdf",
+      "sha256": "f960af606b2d98c954bde6765dacb13aba1d02dd6788e53762de582a29edb3b0",
+      "review": "Title/keyword screen only; not a complete parameter review"
+    },
+    {
+      "file": "island_ffref/opls/gkx312_supp.xlsx",
+      "sha256": "047f48088d1b8dc287bf57063b2485015b5301c658d2a25a2c5ec0deac47c2b3",
+      "review": "Title/keyword screen only; not a complete parameter review"
+    },
+    {
+      "file": "island_ffref/opls/jp408162d_si_002.pdf",
+      "sha256": "8dd2a9e54c12c6f98e744baa204a28989d3474012751bf93a5f8533d2cd32e81",
+      "review": "Title/keyword screen only; not a complete parameter review"
+    },
+    {
+      "file": "island_ffref/opls/polymers-13-01131.pdf",
+      "sha256": "86bbabc499f9a8067e6e4b8a3af31d03e908bef3289c156f7c9727ccee0377d3",
+      "review": "Title/keyword screen only; not a complete parameter review"
+    }
+  ],
+  "negative_search_is_not_proof_of_absence": true,
+  "acid_parameter_model_installed": false
+}
