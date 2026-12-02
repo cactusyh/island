@@ -1,0 +1,35 @@
+{
+  "boss_sha256": "dc9ac69f602f26b9454a1b05fe5bfd4dd8006dc6ff94c38f7a9fc2ec318f311d",
+  "gromacs_ffbonded_sha256": "145e6924f52fae7e93108fa3d674f31a53aea10c80b13dd89abf0b011adfd4fa",
+  "field_sha256": {
+    "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+    "opls/2024/opls-aa.prm": "1b342a07994a816a199f0218a77afac67792d4f55c7eaa51f687d6527a67a7de",
+    "opls/2024/opls-aa.top": "65f1a0c26c3b0ed795306cae1743a236753cd46d95714229988bcc8d0095ce9e"
+  },
+  "results": [
+    {
+      "target": "c4,n3tc,c3oe,o2s",
+      "boss_source_rows": [
+        "302   2.300     6.089     0.0       0.0        OS-C -N -CT     carbamates",
+        "302   2.300     6.089     0.0       0.0        OH-C -N -CT     carbamates"
+      ],
+      "gromacs_source_row": "  CT     N      C      OS      3     30.28798  -4.81160 -25.47638   0.00000   0.00000   0.00000 ; carbamates      ",
+      "native_export": "dihedral_coeff\t4    7.23900    1.15000   -6.08900    0.00000    0.00000  # c4,n3tc,c3oe,o2s",
+      "samples": 721,
+      "boss_max_abs_kcal_mol": 1.7763568394002505e-15,
+      "gromacs_max_abs_kcal_mol": 9.560229443650314e-07
+    },
+    {
+      "target": "c4oe,o2s,c3oe,n3tc",
+      "boss_source_rows": [
+        "304  -2.000     5.000     0.0       0.0        N -C -OS-CT     carbamates"
+      ],
+      "gromacs_source_row": "  CT     OS     C      N       3     16.73600   4.18400 -20.92000   0.00000   0.00000   0.00000 ; carbamates",
+      "native_export": "dihedral_coeff\t6    4.00000   -1.00000   -5.00000    0.00000    0.00000  # c4oe,o2s,c3oe,n3tc",
+      "samples": 721,
+      "boss_max_abs_kcal_mol": 1.3322676295501878e-15,
+      "gromacs_max_abs_kcal_mol": 3.9968028886505635e-15
+    }
+  ],
+  "scope": "Analytic parameter-function parity only, not new QM or physical validation"
+}

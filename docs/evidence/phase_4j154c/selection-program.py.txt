@@ -1,0 +1,17 @@
+import gzip,json
+from pathlib import Path
+from rdkit import Chem
+from island.forcefields.chemical_gaps import input_graph
+from island.forcefields._emc_graph_input import chemical_input
+pattern=Chem.MolFromSmarts('[NX3+0]([CX4])([CX4])[CX3](=[OX1])[OX2][CX4]')
+selected=[];errors=[];attempted=0
+for row in map(json.loads,gzip.open('docs/evidence/phase_4j149/opls-results.jsonl.gz','rt')):
+ attempted+=1
+ try:
+  spec={k:row[k] for k in ('psmiles','dp','end_groups','smiles','polymer') if k in row}
+  mol=chemical_input(input_graph(spec))[0]
+  if mol.HasSubstructMatch(pattern):selected.append({'case':row['id'],'spec':spec,'set':row['panel'],'historical_assignment':row['strict']})
+ except Exception as e:errors.append({'id':row['id'],'error':str(e)})
+report={'attempted':attempted,'selection_smarts':Chem.MolToSmarts(pattern),'reconstruction_errors':errors,'selected':selected,'native_assignment':'not_assessed_by_structural_selection'}
+Path('/tmp/island-j154c/fixed-selection.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2))
