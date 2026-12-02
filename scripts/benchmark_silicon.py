@@ -59,12 +59,10 @@ def separate_fragments(mol, gap=6.0):
         mol.GetConformer().SetAtomPosition(i, pos)
 
 
-def probe(case, field, directory, work, lammps, hashes):
-    mol = molecule(case)
+def probe(case, field, directory, work, lammps, hashes, *, graph=None):
     row = {
         "case": case["case"],
         "set": case["set"],
-        "smiles": Chem.MolToSmiles(mol),
         "field": field,
         "field_sha256": hashes,
         "assignment": "failed",
@@ -73,13 +71,21 @@ def probe(case, field, directory, work, lammps, hashes):
     }
     log = io.StringIO()
     try:
+        if graph is None:
+            mol = molecule(case)
+            graph = mol
+        else:
+            from island.forcefields._emc_graph_input import chemical_input
+
+            mol = Chem.AddHs(chemical_input(graph)[0])
+        row["smiles"] = Chem.MolToSmiles(mol)
         opts = (
             {"field_dir": directory, "backend_timeout": 30}
             if directory
             else {"charge": "gasteiger"}
         )
         with contextlib.redirect_stdout(log):
-            a = assign_polymer_parameters(mol, field, **opts)
+            a = assign_polymer_parameters(graph, field, **opts)
         if directory:
             data, params = a.data, a.parameters
         else:

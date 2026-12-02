@@ -20,6 +20,61 @@ MOTIFS = {
 }
 
 
+def _carbamate_environment(mol, match, sites, roles):
+    """Separate acid, ester and ionic environments; these are not OPLS types."""
+    nitrogen, carbonyl, oxygen, single_oxygen = (mol.GetAtomWithIdx(i) for i in match)
+    other = [
+        a
+        for a in single_oxygen.GetNeighbors()
+        if a.GetIdx() != carbonyl.GetIdx() and a.GetAtomicNum() != 1
+    ]
+    neutral = all(a.GetFormalCharge() == 0 for a in (nitrogen, carbonyl, oxygen))
+    if (
+        neutral
+        and single_oxygen.GetFormalCharge() == 0
+        and single_oxygen.GetTotalNumHs(includeNeighbors=True) == 1
+        and not other
+    ):
+        state = "neutral_carbamic_acid"
+    elif (
+        neutral
+        and single_oxygen.GetFormalCharge() == -1
+        and not single_oxygen.GetTotalNumHs(includeNeighbors=True)
+        and not other
+    ):
+        state = "carbamate_anion"
+    elif (
+        neutral
+        and single_oxygen.GetFormalCharge() == 0
+        and not single_oxygen.GetTotalNumHs(includeNeighbors=True)
+        and len(other) == 1
+        and other[0].GetAtomicNum() == 6
+    ):
+        state = (
+            "carbamic_anhydride"
+            if any(
+                b.GetBondType() == Chem.BondType.DOUBLE
+                and b.GetOtherAtom(other[0]).GetAtomicNum() == 8
+                for b in other[0].GetBonds()
+            )
+            else "carbamate_ester"
+        )
+    else:
+        state = "other_carbamate_environment"
+    return {
+        "carbamate_state": state,
+        "nitrogen_hydrogens": nitrogen.GetTotalNumHs(includeNeighbors=True),
+        "nitrogen_formal_charge": nitrogen.GetFormalCharge(),
+        "single_oxygen_site": sites[single_oxygen.GetIdx()],
+        "single_oxygen_formal_charge": single_oxygen.GetFormalCharge(),
+        "oxygen_terminal_attachments": sorted(
+            roles[sites[single_oxygen.GetIdx()]]
+            & {"head_attachment", "tail_attachment"}
+        ),
+        "parameter_support": "not_inferred_from_structure",
+    }
+
+
 def _imide_environment(mol, match):
     """Distinguish imide families without assigning a force-field type."""
     nitrogen, carbonyls = match[0], {match[1], match[3]}
@@ -156,7 +211,27 @@ def polymer_context(graph):
                     "NH" if n.GetTotalNumHs(includeNeighbors=True) else "N_substituted"
                 )
                 row.update(_imide_environment(mol, match))
+            if name == "carbamate_connection":
+                row.update(_carbamate_environment(mol, match, sites, roles))
             motifs.append(row)
+    terminations = []
+    if isinstance(graph, ChemicalGraph):
+        for end, cap in zip(("head", "tail"), graph.spec.end_groups, strict=True):
+            attachment = next(s for s in sites if end + "_attachment" in roles[s])
+            terminations.append(
+                {
+                    "end": end,
+                    "attachment_site": attachment,
+                    "declared_end_group": cap,
+                    "cap_kind": "hydrogen" if cap is None else "explicit_fragment",
+                    "carbamate_oxygen_states": [
+                        m["carbamate_state"]
+                        for m in motifs
+                        if m["motif"] == "carbamate_connection"
+                        and m["single_oxygen_site"] == attachment
+                    ],
+                }
+            )
     return {
         "provenance": provenance,
         "sites": [
@@ -165,5 +240,6 @@ def polymer_context(graph):
         ],
         "junctions": junctions,
         "motifs": motifs,
+        "terminations": terminations,
         "interpretation": "Structural context only; not missing-parameter localization or completeness",
     }
