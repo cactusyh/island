@@ -145,7 +145,10 @@ def trace_typing(
             }
             for b in mol.GetBonds()
         ],
-        "typed_complete": len(types) == mol.GetNumAtoms(),
+        # EMC emits a bound record even when no rule selected a real type.
+        "typed_complete": len(types) == mol.GetNumAtoms()
+        and all(t != ">empty<" for t in types.values()),
+        "untyped_sites": [r["site"] for r in records if r["type"] in (None, ">empty<")],
         "native_application_exit_code": code,
         "reported_missing_terms": reported_terms(log),
         "native_log_sha256": sha256(log.encode()).hexdigest(),
