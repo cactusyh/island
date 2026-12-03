@@ -1,0 +1,162 @@
+[
+  {
+    "case": "gaff",
+    "model": {
+      "schema": 1,
+      "id": "radonpy:gaff",
+      "family": "gaff",
+      "native_field": "gaff",
+      "engine": "radonpy",
+      "profile": null,
+      "backend": null,
+      "charge_method": "gasteiger",
+      "domain": "Selected native library; the complete graph must pass assignment.",
+      "evidence": "native_source",
+      "references": [
+        "docs/reference_assignment_zh.md"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-05,
+      "source_sha256": {
+        "gaff.json": "4c782af57b61d12a1417e4d4d4f77d6328a0259497c4abde87a6f41677f2c148"
+      },
+      "identity_sha256": "c1fbfe706df5bda9e6aa135ee457dba0c508a4fe23cb7e6d9c72ea0321fdbd4c"
+    },
+    "assignment_parity": "passed",
+    "complete_native_rows_parity": "passed",
+    "preflight": "passed",
+    "md": "passed",
+    "resume": "passed",
+    "pppm_accuracy": 1e-05,
+    "physical_validation": "unmeasured"
+  },
+  {
+    "case": "gaff2",
+    "model": {
+      "schema": 1,
+      "id": "radonpy:gaff2",
+      "family": "gaff2",
+      "native_field": "gaff2",
+      "engine": "radonpy",
+      "profile": null,
+      "backend": null,
+      "charge_method": "gasteiger",
+      "domain": "Selected native library; the complete graph must pass assignment.",
+      "evidence": "native_source",
+      "references": [
+        "docs/reference_assignment_zh.md"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-05,
+      "source_sha256": {
+        "gaff2.json": "a2716ac9326851578c866d56a1999bac3d98f59c1a7a5f12ab03eb1b05a38d75"
+      },
+      "identity_sha256": "6893694824ea16d2015e3faf35eee6ab70e1e7775fbc818d303b22e2a4c9ff3d"
+    },
+    "assignment_parity": "passed",
+    "complete_native_rows_parity": "passed",
+    "preflight": "passed",
+    "md": "passed",
+    "resume": "passed",
+    "pppm_accuracy": 1e-05,
+    "physical_validation": "unmeasured"
+  },
+  {
+    "case": "pcff",
+    "model": {
+      "schema": 1,
+      "id": "pcff-polymer-v2",
+      "family": "pcff",
+      "native_field": "pcff",
+      "engine": "emc",
+      "profile": "pcff-polymer-v2",
+      "backend": null,
+      "charge_method": "native source charges",
+      "domain": "Source-defined amide, formamide, urethane and polymer junction typing. Inherited scopes apply; complete-graph assignment is required.",
+      "evidence": "source_typing_extension",
+      "references": [
+        "docs/phase_4j111.md"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-05,
+      "source_sha256": {
+        "cff/pcff/pcff.frc": "22974f591c98016c62e6986d8ca831713dbde38a203ed0e5805409b17fb00013",
+        "cff/pcff/pcff_templates.dat": "aaf31db139ea3ab04984157698428cdf46694f7c5aae85359852bf05630077f1"
+      },
+      "identity_sha256": "aaaf1b286ee9bb96d025f4fa78cda87ae3443deeed742c4c10f0c6de4c44e003"
+    },
+    "assignment_parity": "passed",
+    "complete_native_rows_parity": "passed",
+    "preflight": "passed",
+    "md": "passed",
+    "resume": "passed",
+    "pppm_accuracy": 1e-05,
+    "physical_validation": "unmeasured"
+  },
+  {
+    "case": "opls",
+    "model": {
+      "schema": 1,
+      "id": "opls-source-domains-v1",
+      "family": "opls",
+      "native_field": "opls/2024/opls-aa",
+      "engine": "emc",
+      "profile": "opls-source-domains-v1",
+      "backend": null,
+      "charge_method": "native source charges",
+      "domain": "Selected saturated cyclic amines, disulfides and exocyclic carbonyl junctions. Inherited scopes apply; complete-graph assignment is required.",
+      "evidence": "source_typing_with_inherited_research_models",
+      "references": [
+        "docs/phase_4j149.md"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-05,
+      "source_sha256": {
+        "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+        "opls/2024/opls-aa.prm": "414edf3f93a75b8876c7c1ea4c800638a4726217b2e717456139fba2823d410d",
+        "opls/2024/opls-aa.top": "3e70867576b0e5c0be97b1de10b6ec309cb018cdf6b8e33cd6b34cfd088db775"
+      },
+      "identity_sha256": "5e2b4d623dc774071a6abfebfd09b36d96b1d2af84af65337020c008bb288763"
+    },
+    "assignment_parity": "passed",
+    "complete_native_rows_parity": "passed",
+    "preflight": "passed",
+    "md": "passed",
+    "resume": "passed",
+    "pppm_accuracy": 1e-05,
+    "physical_validation": "unmeasured"
+  },
+  {
+    "case": "pfpe",
+    "model": {
+      "schema": 1,
+      "id": "black2017-pfpe-model3-v1",
+      "family": "opls",
+      "native_field": "opls/2024/opls-aa",
+      "engine": "island-pfpe",
+      "profile": null,
+      "backend": "pfpe",
+      "charge_method": "Black2017 SI S5/S6",
+      "domain": "Neutral acyclic saturated PFPE, Krytox-like branches and matched Zdol CH2OH ends.",
+      "evidence": "published_model_numerically_verified",
+      "references": [
+        "docs/phase_4j154b_pfpe_transfer.md",
+        "doi:10.1021/acs.jpcb.7b00891"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-06,
+      "source_sha256": {
+        "pfpe.py": "6480683b310822b690215eebabe3719a8e2b13b92031177564d85ae92a0c5ce0",
+        "pfpe_parameters.py": "1e2fadd70a29f317003de8d8dfd2b136c8053905ff9881f24f41338f913efbf1"
+      },
+      "identity_sha256": "154d789a8f5f5ba5f95959fb8239845293add1e8fce0437ce59c549c080ee5c6"
+    },
+    "assignment_parity": "passed",
+    "complete_native_rows_parity": "passed",
+    "preflight": "passed",
+    "md": "passed",
+    "resume": "passed",
+    "pppm_accuracy": 1e-06,
+    "physical_validation": "unmeasured"
+  }
+]

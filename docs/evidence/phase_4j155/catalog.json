@@ -1,0 +1,666 @@
+[
+  {
+    "schema": 1,
+    "id": "radonpy:gaff",
+    "family": "gaff",
+    "native_field": "gaff",
+    "engine": "radonpy",
+    "profile": null,
+    "backend": null,
+    "charge_method": null,
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "radonpy:gaff2",
+    "family": "gaff2",
+    "native_field": "gaff2",
+    "engine": "radonpy",
+    "profile": null,
+    "backend": null,
+    "charge_method": null,
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "emc:opls/2024/opls-aa",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": null,
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "emc:pcff",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": null,
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-phosphate-typing-v1",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-phosphate-typing-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Separates neutral P=O oxygen from anionic oxygen; complete P=O parameters remain missing. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_typing_correction",
+    "references": [
+      "docs/phase_4j153.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-phosphate-ions-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-phosphate-ions-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Specified dimethyl phosphate(-1), methyl phosphate(-2) and their tested salts. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_identified_ionic_models",
+    "references": [
+      "docs/phase_4j151.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-silyl-ether-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-silyl-ether-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Methyl/primary/secondary saturated C-O-Si(CH3)3; backbone reaction junctions remain outside scope. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "experimental_esp_torsion_fit",
+    "references": [
+      "docs/phase_4j150.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-source-domains-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-source-domains-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected saturated cyclic amines, disulfides and exocyclic carbonyl junctions. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_typing_with_inherited_research_models",
+    "references": [
+      "docs/phase_4j149.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-tertiary-carbamate-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-tertiary-carbamate-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Neutral acyclic O-alkyl N,N-dialkyl carbamates with saturated N-alpha substituents. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_class_charge_reconstruction",
+    "references": [
+      "docs/phase_4j154c.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-methylphosphonate-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-methylphosphonate-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Methylphosphonic acid monomethyl ester anion and tested salts. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_identified_ionic_model",
+    "references": [
+      "docs/phase_4j147.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-benzyl-ester-research-v1",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-benzyl-ester-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected benzyl ester junctions and inherited siloxane scopes. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "experimental_analogy",
+    "references": [
+      "docs/phase_4j144.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-aryl-formamide-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-aryl-formamide-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-carboxamide-v1",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-carboxamide-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Neutral carboxamide nitrogen source typing. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_typing_extension",
+    "references": [
+      "docs/phase_4j99.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-polymer-v2",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-polymer-v2",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Source-defined amide, formamide, urethane and polymer junction typing. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_typing_extension",
+    "references": [
+      "docs/phase_4j111.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-silyl-ether-v1",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-silyl-ether-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected siloxane ends and silyl ether environments. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "scoped_research_extension",
+    "references": [
+      "docs/phase_4j139.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "pcff-vinyl-siloxane-v1",
+    "family": "pcff",
+    "native_field": "pcff",
+    "engine": "emc",
+    "profile": "pcff-vinyl-siloxane-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected vinyl/Si-H siloxane precursors and hydrosilylation products. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "scoped_research_extension",
+    "references": [
+      "docs/phase_4j141.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-epoxy-amine-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-epoxy-amine-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected DGEBA/PACM epoxy-amine precursor/product source environments. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_typing_extension",
+    "references": [
+      "docs/phase_4j100.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v2",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v2",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v3",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v3",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v4",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v4",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v5",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v5",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v6",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v6",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v7",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v7",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v8",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v8",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v9",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v9",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-v10",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-v10",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-junction-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-junction-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-junction-research-v2",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-junction-research-v2",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-imide-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-imide-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-epoxy-thiol-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-epoxy-thiol-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "DGEBA/PETMP beta-hydroxy thioether reaction environment; independent torsion errors remain. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "experimental_torsion_fit",
+    "references": [
+      "docs/phase_4j137.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-siloxane-research-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-siloxane-research-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected finite neutral siloxanes; bulk qualification remains incomplete. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "experimental_research_model",
+    "references": [
+      "docs/phase_4j140.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-para-bromo-aryl-ether-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-para-bromo-aryl-ether-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Selected para-alkoxy bromophenyl environments; tested Br-O contact energies have incorrect signs. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "source_transfer_with_known_physical_errors",
+    "references": [
+      "docs/phase_4j133.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-polymer-research-j131",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-polymer-research-j131",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Scoped imide, fluorinated bridge and fused ether models. Inherited scopes apply; complete-graph assignment is required.",
+    "evidence": "experimental_research_models",
+    "references": [
+      "docs/phase_4j131.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-imide-fit-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-imide-fit-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-cyclic-aryl-ether-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-cyclic-aryl-ether-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-fluoro-bridge-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-fluoro-bridge-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "opls-nitrile-fit-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "emc",
+    "profile": "opls-nitrile-fit-v1",
+    "backend": null,
+    "charge_method": "native source charges",
+    "domain": "Pinned profile and inherited model scopes; complete-graph assignment is required.",
+    "evidence": "profile_dependent_research_scope",
+    "references": [
+      "docs/phase_4j148_j152.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  {
+    "schema": 1,
+    "id": "black2017-pfpe-model3-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "island-pfpe",
+    "profile": null,
+    "backend": "pfpe",
+    "charge_method": "Black2017 SI S5/S6",
+    "domain": "Neutral acyclic saturated PFPE, Krytox-like branches and matched Zdol CH2OH ends.",
+    "evidence": "published_model_numerically_verified",
+    "references": [
+      "docs/phase_4j154b_pfpe_transfer.md",
+      "doi:10.1021/acs.jpcb.7b00891"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-06
+  }
+]

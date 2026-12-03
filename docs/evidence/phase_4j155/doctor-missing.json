@@ -1,0 +1,51 @@
+{
+  "model": {
+    "schema": 1,
+    "id": "black2017-pfpe-model3-v1",
+    "family": "opls",
+    "native_field": "opls/2024/opls-aa",
+    "engine": "island-pfpe",
+    "profile": null,
+    "backend": "pfpe",
+    "charge_method": "Black2017 SI S5/S6",
+    "domain": "Neutral acyclic saturated PFPE, Krytox-like branches and matched Zdol CH2OH ends.",
+    "evidence": "published_model_numerically_verified",
+    "references": [
+      "docs/phase_4j154b_pfpe_transfer.md",
+      "doi:10.1021/acs.jpcb.7b00891"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-06
+  },
+  "dependencies": [
+    {
+      "name": "numpy",
+      "kind": "python_module",
+      "available": true,
+      "needed_for": "assignment"
+    },
+    {
+      "name": "rdkit",
+      "kind": "python_module",
+      "available": true,
+      "needed_for": "assignment"
+    },
+    {
+      "name": "lammps",
+      "kind": "executable",
+      "available": false,
+      "path_or_diagnostic": "/missing/lmp",
+      "needed_for": "simulation"
+    },
+    {
+      "name": "packmol",
+      "kind": "executable",
+      "available": false,
+      "path_or_diagnostic": "/missing/packmol",
+      "needed_for": "simulation"
+    }
+  ],
+  "assignment_dependencies_found": true,
+  "simulation_dependencies_found": false,
+  "validation": "discovery_only; actual engine execution and chemical coverage require preflight"
+}

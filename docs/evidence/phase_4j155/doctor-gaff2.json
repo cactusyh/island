@@ -1,0 +1,56 @@
+{
+  "model": {
+    "schema": 1,
+    "id": "radonpy:gaff2",
+    "family": "gaff2",
+    "native_field": "gaff2",
+    "engine": "radonpy",
+    "profile": null,
+    "backend": null,
+    "charge_method": "gasteiger",
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05
+  },
+  "dependencies": [
+    {
+      "name": "numpy",
+      "kind": "python_module",
+      "available": true,
+      "needed_for": "assignment"
+    },
+    {
+      "name": "rdkit",
+      "kind": "python_module",
+      "available": true,
+      "needed_for": "assignment"
+    },
+    {
+      "name": "radonpy",
+      "kind": "python_module",
+      "available": true,
+      "needed_for": "assignment"
+    },
+    {
+      "name": "lammps",
+      "kind": "executable",
+      "available": true,
+      "path_or_diagnostic": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp",
+      "needed_for": "simulation"
+    },
+    {
+      "name": "packmol",
+      "kind": "executable",
+      "available": true,
+      "path_or_diagnostic": "/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol",
+      "needed_for": "simulation"
+    }
+  ],
+  "assignment_dependencies_found": true,
+  "simulation_dependencies_found": true,
+  "validation": "discovery_only; actual engine execution and chemical coverage require preflight"
+}
