@@ -29,6 +29,7 @@ class RadonPyAssignment:
     charge_method: str | None
     lj14_scale: float
     coulomb14_scale: float
+    model: dict | None = None
 
 
 def assign_radonpy(

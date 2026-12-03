@@ -32,6 +32,7 @@ class EMCGraphAssignment:
     serialization: str = "input"
     assignment_attempts: list[dict] = dataclass_field(default_factory=list)
     timings_seconds: dict[str, float] = dataclass_field(default_factory=dict)
+    model: dict | None = None
 
     @property
     def site_to_atom_id(self):

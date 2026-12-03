@@ -44,6 +44,7 @@ class EMCAssignment:
     bond_stereo_omitted: bool = False
     nchains: int = 1
     density: float = 0.1
+    model: dict | None = None
     automatic_ring_depth: bool = False
 
 

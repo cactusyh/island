@@ -213,6 +213,7 @@ class FragmentAssignment:
     added_hydrogen_ids: tuple
     coordinate_source: str
     provenance: dict
+    model: dict | None = None
 
     @property
     def site_to_atom_id(self):

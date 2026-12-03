@@ -57,7 +57,9 @@ LAMMPS 需要 `fourier` dihedral、`lj/cut/coul/long` 和 PPPM 支持。
 若自行写 LAMMPS 输入，先设置 `units real`、`atom_style full`，再
 `read_data system.data`、`include system.params`，最后设置 `kspace_style pppm 1e-6`。
 此导出文件不含 Coeffs sections，样式和系数全部在 parameters 中。
-现有 recipe 驱动的 PPPM 精度是 `1e-5`；论文为 `1e-6`，正式复现需另行严格设置。
+J155 起新 PFPE recipe 默认 PPPM 精度为 `1e-6`，旧任务恢复保留 `1e-5`。
+实际积分和采样协议仍须按物性试验明确设置。统一模型入口也接受
+`model="black2017-pfpe-model3-v1"`，见 [当前工作流](current_model_workflow.md)。
 
 ## 支持边界
 

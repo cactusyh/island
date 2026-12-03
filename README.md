@@ -3,6 +3,16 @@
 **ISLAND** (Integrated Simulation Library for Atomistic and Network Dynamics) is
 intended to become a multiscale polymer molecular simulation framework.
 
+The current model entrypoint uses one explicit `model` selector in assignment,
+preflight and recipe runs. Model records retain source hashes, chemical scope,
+evidence and effective numerical settings for checkpoint continuation.
+[Current usage](docs/current_model_workflow.md) · [J155 validation](docs/phase_4j155.md) · [Development status and J155–J164 plan](docs/development_status_and_plan_2026-12-03.md)
+
+```sh
+python -m island.forcefields.models list
+python -m island.forcefields.models doctor gaff2 --charge gasteiger --lammps lmp --packmol packmol
+```
+
 ISLAND builds sequence-defined homopolymers and copolymers, assigns GAFF/GAFF2 through RadonPy and PCFF/OPLS through EMC, and runs LAMMPS on supported finite polymer graphs. The batch curing workflow builds winding periodic networks for DGEBA/PACM with PCFF or the OPLS-AA epoxy profile, and for DGEBA/PETMP with PCFF or the opt-in OPLS epoxy–thiol research profile. Quantitative material-property validation depends on chemistry, conversion and sampling. [Assignment benchmarks](docs/reference_assignment_zh.md) · [Block and branch MD](docs/phase_4j94.md) · [Periodic epoxy curing](docs/phase_4j95_j97.md)
 
 Query a live assignment or summarize the archived benchmark from the repository root. [Repeat and molecular graph inputs](docs/phase_4j98.md)

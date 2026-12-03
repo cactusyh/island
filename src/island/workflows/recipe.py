@@ -117,6 +117,7 @@ def _assign(recipe, packed, out, field_dir):
     from island.forcefields.radonpy import FAMILIES
 
     from .recipe_md import radonpy_input
+    from .recipe_model import assignment_options
 
     (mol,) = Chem.JSONToMols((packed / "molecule.json").read_text())
     with np.load(packed / "coordinates.npz") as state:
@@ -128,8 +129,9 @@ def _assign(recipe, packed, out, field_dir):
     system = from_rdkit(mol).system
     system.box = SimulationBox(*box)
     ff = recipe.forcefield
+    options = assignment_options(ff, field_dir, directory=out / "fragments")
+    assignment = assign_polymer_parameters(system, ff.name, seed=recipe.seed, **options)
     if ff.name in FAMILIES:
-        assignment = assign_polymer_parameters(system, ff.name, charge=ff.charge)
         data, params = radonpy_input(assignment, box)
         charges = [a.GetDoubleProp("AtomicCharge") for a in assignment.mol.GetAtoms()]
         for ids in Chem.GetMolFrags(assignment.mol):
@@ -155,22 +157,6 @@ def _assign(recipe, packed, out, field_dir):
             "charges": charges,
         }
     else:
-        backend_options = (
-            {
-                "backend": "opls-fragments",
-                "directory": out / "fragments",
-                "radius": ff.fragment_radius or 11,
-            }
-            if ff.backend == "fragments"
-            else {}
-        )
-        if ff.backend == "pfpe":
-            backend_options = {"backend": "pfpe"}
-        else:
-            backend_options["field_dir"] = field_dir
-        assignment = assign_polymer_parameters(
-            system, ff.name, seed=recipe.seed, **backend_options
-        )
         data, params = assignment.data, assignment.parameters
         report = asdict(assignment)
         report.pop("data")
@@ -178,6 +164,7 @@ def _assign(recipe, packed, out, field_dir):
         report["charge_method"] = getattr(
             assignment, "charge_method", "native field increments"
         )
+    report["model"] = assignment.model
     (out / "system.data").write_text(data)
     (out / "system.params").write_text(params)
     write_json(out / "assignment.json", report)
@@ -189,6 +176,9 @@ def _cure_input(root, recipe, field_dir, lammps, packmol):
     from island.epoxy.parameters import compile_library
     from island.epoxy.properties import _snapshot
     from island.forcefields.emc import FIELDS
+    from island.forcefields.models import bind_model
+
+    from .recipe_model import description
 
     cfg = recipe.cure_config()
     with checkpoint(root, "reaction-library") as (work, exists):
@@ -239,6 +229,9 @@ def _cure_input(root, recipe, field_dir, lammps, packmol):
                 {
                     "field": lib["field"],
                     "field_sha256": lib["field_sha256"],
+                    "model": bind_model(
+                        description(recipe.forcefield), lib["field_sha256"]
+                    ),
                     "engine": lib.get("engine_version", lib.get("emc_version")),
                     "library_sha256": digest(library),
                     "charge_method": lib.get(
@@ -276,6 +269,7 @@ def _run(recipe, out, lammps, packmol, stop_after):
     from island.forcefields.radonpy import FAMILIES
 
     from .recipe_md import run_segment
+    from .recipe_model import execution_binding
 
     ff = recipe.forcefield
     field_dir = Path(ff.field_dir).resolve() if ff.field_dir else None
@@ -308,7 +302,10 @@ def _run(recipe, out, lammps, packmol, stop_after):
             if any(saved[k]["sha256"] != v["sha256"] for k, v in executables.items()):
                 raise ValueError("Simulation executable differs from the saved run")
         else:
-            write_json(runtime, executables)
+            write_json(runtime, {**executables, "model_binding_schema": 1})
+        requires_binding = (
+            json.loads(runtime.read_text()).get("model_binding_schema") == 1
+        )
         lammps, packmol = (executables[k]["path"] for k in ("lammps", "packmol"))
         if recipe.material is not None:
             with checkpoint(out, "material") as (work, exists):
@@ -344,6 +341,18 @@ def _run(recipe, out, lammps, packmol, stop_after):
                     raise ValueError("Force-field source changed since this run began")
             else:
                 write_json(work / "hashes.json", hashes)
+            binding_path = work / "execution.json"
+            legacy = exists and not binding_path.exists()
+            if legacy and requires_binding:
+                raise ValueError("Missing model/numerical binding in a J155 run")
+            binding = execution_binding(ff, hashes, recipe.md, legacy=legacy)
+            if binding_path.exists():
+                if json.loads(binding_path.read_text()) != binding:
+                    raise ValueError(
+                        "Force-field model or numerical settings changed since this run began"
+                    )
+            elif not legacy:
+                write_json(binding_path, binding)
         if ff.profile:
             field_dir = out / "field/installed"
         endpoint = None
@@ -376,6 +385,11 @@ def _run(recipe, out, lammps, packmol, stop_after):
             raise ValueError(
                 "Assignment parameter source differs from the recipe checkpoint"
             )
+        if (
+            assignment_report.get("model") is not None
+            and assignment_report["model"] != binding["model"]
+        ):
+            raise ValueError("Assigned model differs from the recipe checkpoint")
         if stop_after == "assignment":
             return _paused(out, "assignment")
         source = out / "assignment"
@@ -428,6 +442,9 @@ def _run(recipe, out, lammps, packmol, stop_after):
             "architecture": recipe.architecture,
             "recipe_sha256": digest(manifest),
             "assignment": assignment_report,
+            "model": binding["model"],
+            "execution": binding,
+            "legacy_execution_binding": legacy,
             "stages": outputs,
             "total_md_time_fs": sum(r["time_fs"] for r in outputs),
             "equilibrated": "unmeasured"

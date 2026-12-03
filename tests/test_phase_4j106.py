@@ -132,27 +132,45 @@ def test_branch_bond_stereo_survives_dummy_removal():
 
 
 def test_public_emc_default_uses_completed_graph(monkeypatch):
+    from dataclasses import dataclass
+
     from island.forcefields import assignment
 
+    @dataclass(frozen=True)
+    class AssignmentStub:
+        graph: object
+        field_sha256: dict
+        model: dict | None = None
+
     seen = []
+
+    def assign_graph(graph, *args, **kwargs):
+        seen.append(graph)
+        return AssignmentStub(graph, {"stub": "0" * 64})
+
+    monkeypatch.setattr(assignment, "assign_emc_graph", assign_graph)
     monkeypatch.setattr(
         assignment,
-        "assign_emc_graph",
-        lambda graph, *a, **kw: seen.append(graph) or graph,
+        "assign_emc",
+        lambda *a, **kw: AssignmentStub("legacy", {"stub": "0" * 64}),
     )
-    monkeypatch.setattr(assignment, "assign_emc", lambda *a, **kw: "legacy")
     result = assignment.assign_polymer_parameters(
         "*CCO*", "opls", dp=3, head_end_group="*C"
     )
-    assert smiles(to_rdkit(result).mol) == smiles(Chem.MolFromSmiles("CCCOCCOCCO"))
+    assert smiles(to_rdkit(result.graph).mol) == smiles(
+        Chem.MolFromSmiles("CCCOCCOCCO")
+    )
+    assert result.model["source_sha256"] == {"stub": "0" * 64}
     assert (
-        assignment.assign_polymer_parameters("*CC*", "pcff", dp=3, emc_mode="repeat")
+        assignment.assign_polymer_parameters(
+            "*CC*", "pcff", dp=3, emc_mode="repeat"
+        ).graph
         == "legacy"
     )
     with pytest.raises(ValueError, match="emc_mode"):
         assignment.assign_polymer_parameters("*CC*", "pcff", dp=3, nchains=2)
     with pytest.raises(ValueError, match="fixed connectivity"):
-        assignment.assign_polymer_parameters(result, "pcff", head_end_group="*F")
+        assignment.assign_polymer_parameters(result.graph, "pcff", head_end_group="*F")
 
 
 @pytest.mark.parametrize("method", ["etkdg", "local_templates"])

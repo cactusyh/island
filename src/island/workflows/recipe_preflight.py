@@ -102,10 +102,12 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
     """
     from island.forcefields._emc_graph_input import chemical_input
     from island.forcefields.emc_profiles import install
+    from island.forcefields.models import bind_model
     from island.forcefields.polymer_context import polymer_context
     from island.forcefields.radonpy import FAMILIES
 
     from .recipe import write_json
+    from .recipe_model import assignment_options, description
 
     if type(backend_timeout) not in (int, float) or not 0 < backend_timeout < float(
         "inf"
@@ -157,6 +159,7 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
             report["field_sha256"] = sources()
         else:
             report["field_sha256"] = _field_sources(FIELDS[ff.name], None, field_dir)[3]
+        report["model"] = bind_model(description(ff), report["field_sha256"])
         phase = "graphs"
         if cfg.architecture == "crosslinked":
             witnesses = reaction_witnesses(cfg.cure_config(), cfg.seed, witness_limit)
@@ -202,21 +205,12 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
                     ],
                     context=polymer_context(graph),
                 )
-                options = (
-                    {"charge": ff.charge}
-                    if ff.name in FAMILIES
-                    else {"field_dir": field_dir, "backend_timeout": backend_timeout}
+                options = assignment_options(
+                    ff,
+                    field_dir,
+                    directory=out / f"fragments-{metadata['id']}",
+                    timeout=backend_timeout,
                 )
-                if ff.backend == "pfpe":
-                    options = {"backend": "pfpe"}
-                if ff.backend == "fragments":
-                    # Same explicit fragment backend and radius as execution.
-                    options.pop("backend_timeout")
-                    options.update(
-                        backend="opls-fragments",
-                        directory=out / f"fragments-{metadata['id']}",
-                        radius=ff.fragment_radius or 11,
-                    )
                 assigned = assign_polymer_parameters(
                     graph, ff.name, seed=metadata["seed"], **options
                 )
@@ -227,7 +221,11 @@ def preflight_recipe(recipe, directory, *, backend_timeout=30, witness_limit=64)
                 )
                 if hashes != report["field_sha256"]:
                     raise ValueError("Assigned source differs from preflight source")
-                record.update(assignment="passed", field_sha256=hashes)
+                if assigned.model != report["model"]:
+                    raise ValueError("Assigned model differs from preflight model")
+                record.update(
+                    assignment="passed", field_sha256=hashes, model=assigned.model
+                )
             except Exception as exc:  # noqa: BLE001 -- retain external failures in the report
                 # Keep the full denominator and every observed backend failure.
                 failure = assignment_failure(exc)

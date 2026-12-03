@@ -1,6 +1,6 @@
 """Validated JSON inputs for periodic polymer recipe runs."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import InitVar, asdict, dataclass, field
 from math import isfinite
 
 from island.forcefields.emc import FIELDS
@@ -30,8 +30,23 @@ class RecipeForceField:
     field_dir: str | None = None
     backend: str | None = None
     fragment_radius: int | None = None
+    model: InitVar[str | None] = None
 
-    def __post_init__(self):
+    def __post_init__(self, model):
+        from island.forcefields.models import PROFILE_FIELDS, normalize_selector
+
+        if model is not None and self.field_dir is not None:
+            raise ValueError("Select a named model or a preinstalled field_dir")
+        profile, backend = normalize_selector(
+            self.name,
+            model=model,
+            profile=self.profile,
+            backend=self.backend,
+        )
+        if backend == "opls-fragments":
+            backend = "fragments"
+        object.__setattr__(self, "profile", profile)
+        object.__setattr__(self, "backend", backend)
         if self.backend not in (None, "fragments", "pfpe"):
             raise ValueError("Recipe backend must be native (null), fragments or pfpe")
         if self.backend == "pfpe" and (
@@ -75,44 +90,8 @@ class RecipeForceField:
             raise ValueError(
                 "PCFF/OPLS use charges from their selected parameter library"
             )
-        expected = {
-            "pcff-phosphate-typing-v1": "pcff",
-            "opls-phosphate-ions-v1": "opls/2024/opls-aa",
-            "opls-silyl-ether-research-v1": "opls/2024/opls-aa",
-            "opls-source-domains-v1": "opls/2024/opls-aa",
-            "opls-tertiary-carbamate-research-v1": "opls/2024/opls-aa",
-            "opls-methylphosphonate-v1": "opls/2024/opls-aa",
-            "pcff-benzyl-ester-research-v1": "pcff",
-            "opls-aryl-formamide-research-v1": "opls/2024/opls-aa",
-            "pcff-carboxamide-v1": "pcff",
-            "pcff-polymer-v2": "pcff",
-            "pcff-silyl-ether-v1": "pcff",
-            "pcff-vinyl-siloxane-v1": "pcff",
-            "opls-epoxy-amine-v1": "opls/2024/opls-aa",
-            "opls-polymer-v1": "opls/2024/opls-aa",
-            "opls-polymer-v2": "opls/2024/opls-aa",
-            "opls-polymer-v3": "opls/2024/opls-aa",
-            "opls-polymer-v4": "opls/2024/opls-aa",
-            "opls-polymer-v5": "opls/2024/opls-aa",
-            "opls-polymer-v6": "opls/2024/opls-aa",
-            "opls-polymer-v7": "opls/2024/opls-aa",
-            "opls-polymer-v8": "opls/2024/opls-aa",
-            "opls-polymer-v9": "opls/2024/opls-aa",
-            "opls-polymer-v10": "opls/2024/opls-aa",
-            "opls-junction-research-v1": "opls/2024/opls-aa",
-            "opls-junction-research-v2": "opls/2024/opls-aa",
-            "opls-imide-research-v1": "opls/2024/opls-aa",
-            "opls-epoxy-thiol-v1": "opls/2024/opls-aa",
-            "opls-siloxane-research-v1": "opls/2024/opls-aa",
-            "opls-para-bromo-aryl-ether-v1": "opls/2024/opls-aa",
-            "opls-polymer-research-j131": "opls/2024/opls-aa",
-            "opls-imide-fit-v1": "opls/2024/opls-aa",
-            "opls-cyclic-aryl-ether-v1": "opls/2024/opls-aa",
-            "opls-fluoro-bridge-v1": "opls/2024/opls-aa",
-            "opls-nitrile-fit-v1": "opls/2024/opls-aa",
-        }
         if self.profile and (
-            self.field_dir or expected.get(self.profile) != FIELDS.get(self.name)
+            self.field_dir or PROFILE_FIELDS.get(self.profile) != FIELDS.get(self.name)
         ):
             raise ValueError(
                 "Profile must match the field and requires its own installed directory"
@@ -130,8 +109,15 @@ class RecipeMD:
     production_ensemble: str = "npt"
     sample_every: int = 100
     segment_steps: int = 2000
+    kspace_accuracy: float | None = None
 
     def __post_init__(self):
+        if self.kspace_accuracy is not None and (
+            type(self.kspace_accuracy) not in (int, float)
+            or not isfinite(self.kspace_accuracy)
+            or not 0 < self.kspace_accuracy < 1
+        ):
+            raise ValueError("kspace_accuracy must be finite and between zero and one")
         for name in ("temperature_k", "timestep_fs"):
             positive(getattr(self, name), name)
         if type(self.pressure_atm) not in (int, float) or not isfinite(
@@ -358,6 +344,8 @@ class PolymerRecipe:
 
     def payload(self):
         payload = asdict(self)
+        if self.md.kspace_accuracy is None:
+            payload["md"].pop("kspace_accuracy")
         if self.material is None:
             payload.pop("material")
         return payload

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict, replace
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
 from island.forcefields.emc import FIELDS, EMCAssignment, assign_emc
@@ -38,6 +40,96 @@ __all__ = [
 
 
 def assign_polymer_parameters(
+    psmiles: str | MolecularSystem | ChemicalGraph | FinalChemicalGraph | Mol,
+    forcefield: str,
+    *,
+    dp: int | None = None,
+    seed: int = 2026,
+    charge: str | None = None,
+    emc_root: str | Path | None = None,
+    head_end_group: str | None = None,
+    tail_end_group: str | None = None,
+    atom_order: str | None = None,
+    emc_mode: str = "graph",
+    cache_dir: str | Path | None = None,
+    backend: str | None = None,
+    model: str | None = None,
+    profile: str | None = None,
+    **backend_options,
+) -> RadonPyAssignment | EMCAssignment | EMCGraphAssignment | PFPEAssignment:
+    """Assign one explicit complete model and retain its source-bound identity.
+
+    model accepts a registered profile ID or black2017-pfpe-model3-v1.
+    Existing backend/field_dir calls keep their native assignment semantics.
+    """
+    from island.forcefields.models import (
+        assignment_model,
+        describe_model,
+        normalize_selector,
+    )
+
+    if model is not None and backend_options.get("field_dir") is not None:
+        raise ValueError("Select a named model or a preinstalled field_dir")
+    profile, backend = normalize_selector(
+        forcefield,
+        model=model,
+        profile=profile,
+        backend=backend,
+    )
+    description = describe_model(
+        forcefield,
+        profile=profile,
+        backend=backend,
+        charge=charge,
+        field_dir=backend_options.get("field_dir"),
+        fragment_radius=backend_options.get("radius"),
+    )
+    protocol = {
+        key: backend_options[key]
+        for key in ("charge_options", "use_mdl", "retry_mdl", "guard")
+        if key in backend_options
+    }
+    if protocol:
+        description["assignment_protocol"] = protocol
+    if backend_options.get("db_file") is not None:
+        if model is not None:
+            raise ValueError(
+                "A named native model conflicts with a custom parameter database"
+            )
+        description["id"] = f"custom:radonpy:{forcefield}"
+        description["evidence"] = "external_library_requires_qualification"
+    options = dict(
+        dp=dp,
+        seed=seed,
+        charge=charge,
+        emc_root=emc_root,
+        head_end_group=head_end_group,
+        tail_end_group=tail_end_group,
+        atom_order=atom_order,
+        emc_mode=emc_mode,
+        cache_dir=cache_dir,
+        backend=backend,
+        **backend_options,
+    )
+    if profile:
+        from island.forcefields.emc_profiles import install
+
+        with TemporaryDirectory(prefix="island-model-") as temporary:
+            field_dir = Path(temporary) / "field"
+            install(profile, field_dir, emc_root=emc_root)
+            options["field_dir"] = field_dir
+            assigned = _assign_polymer_parameters(psmiles, forcefield, **options)
+    else:
+        assigned = _assign_polymer_parameters(psmiles, forcefield, **options)
+    record = assignment_model(description, assigned)
+    if backend == "pfpe":
+        from island.forcefields.pfpe_model import PFPEModelAssignment
+
+        return PFPEModelAssignment(**asdict(assigned), model=record)
+    return replace(assigned, model=record)
+
+
+def _assign_polymer_parameters(
     psmiles: str | MolecularSystem | ChemicalGraph | FinalChemicalGraph | Mol,
     forcefield: str,
     *,

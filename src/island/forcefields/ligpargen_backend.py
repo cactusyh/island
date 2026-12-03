@@ -50,6 +50,7 @@ class LigParGenAssignment:
     coordinate_source: str
     charge_method: str
     provenance: dict
+    model: dict | None = None
 
     @property
     def site_to_atom_id(self):

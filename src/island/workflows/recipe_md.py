@@ -55,8 +55,16 @@ def run_segment(
     if restart:
         shutil.copyfile(source / "final.restart", out / "start.restart")
     params = (out / "system.params").read_text()
+    from .recipe_model import load_execution
+
+    execution = load_execution(source)
+    accuracy = (
+        execution["numerics"]["kspace_accuracy"]
+        if execution
+        else (md.kspace_accuracy if md.kspace_accuracy is not None else 1e-5)
+    )
     kspace = (
-        "kspace_style pppm 1e-5"
+        f"kspace_style pppm {accuracy:.16g}"
         if re.search(r"(?m)^pair_style\s+\S*/long\b", params)
         else ""
     )
@@ -146,6 +154,9 @@ print "$(step:%.0f) $(temp:%.16g) $(pe:%.16g) $(press:%.16g) $(density:%.16g)" f
         "particles": len(xyz),
         "frames": frames,
     }
+    if execution is not None:
+        result["execution_identity_sha256"] = execution["identity_sha256"]
+        result["kspace_accuracy"] = accuracy
     (out / "result.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )

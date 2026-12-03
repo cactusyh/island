@@ -11,7 +11,7 @@ from pathlib import Path
 
 from island.exceptions import IslandError
 
-from .assignment import assign_polymer_parameters, assign_radonpy
+from .assignment import assign_polymer_parameters
 from .emc import FIELDS, _field_sources
 from .radonpy import FAMILIES
 
@@ -44,8 +44,15 @@ def benchmark(evidence):
                 gaps[field].update(pairs)
     fixed = json.loads((root / "phase_4j94/summary.json").read_text())
     cure = json.loads((root / "phase_4j95_j97/cure-study.json").read_text())
+    current_path = root / "phase_4j149/four-field-coverage.json"
+    current = json.loads(current_path.read_text()) if current_path.exists() else None
     return {
         "panel_sha256": sha256(panel.read_bytes()).hexdigest(),
+        "linear_benchmark_kind": "historical_repeat_unit",
+        "current_graph_assignment": current,
+        "current_graph_assignment_source": "phase_4j149/four-field-coverage.json"
+        if current
+        else None,
         "linear": dict(fields),
         "published_positive": dict(published),
         "missing_increments": dict(gaps),
@@ -78,6 +85,10 @@ def probe(
     cache_dir=None,
     head_end_group=None,
     tail_end_group=None,
+    model=None,
+    profile=None,
+    backend=None,
+    charge=None,
 ):
     """Accept a repeat string or an already built graph through its native backend."""
     report = {
@@ -100,7 +111,38 @@ def probe(
     ):
         raise ValueError("A supplied graph already has fixed size and end groups")
     try:
-        if field in FIELDS:
+        if (
+            model is not None
+            or profile is not None
+            or backend is not None
+            or charge is not None
+        ):
+            if emc_mode != "graph" or stereo_policy != "strict":
+                raise ValueError(
+                    "Explicit models require strict complete-graph assignment"
+                )
+            options = {}
+            if field_dir is not None:
+                options["field_dir"] = field_dir
+            result = assign_polymer_parameters(
+                structure,
+                field,
+                dp=dp,
+                model=model,
+                profile=profile,
+                backend=backend,
+                charge=charge
+                if charge is not None
+                else "gasteiger"
+                if field in FAMILIES
+                else None,
+                cache_dir=cache_dir,
+                head_end_group=head_end_group,
+                tail_end_group=tail_end_group,
+                **options,
+            )
+            report.update(hashes=result.model["source_sha256"], model=result.model)
+        elif field in FIELDS:
             family = FIELDS[field]
             report["actual_field"] = family
             report["hashes"] = _field_sources(family, None, field_dir)[3]
@@ -174,7 +216,7 @@ def probe(
                     tail_end_group=tail_end_group,
                 )
                 if isinstance(structure, str)
-                else assign_radonpy(structure, field, charge="gasteiger")
+                else assign_polymer_parameters(structure, field, charge="gasteiger")
             )
             report.update(engine=result.version, charge=result.charge_method)
     except (ImportError, OSError) as exc:
@@ -193,6 +235,7 @@ def probe(
         )
     else:
         report["assignment"] = "passed"
+        report["model"] = result.model
     return report
 
 
@@ -210,6 +253,10 @@ def main():
     )
     q.add_argument("--dp", type=int)
     q.add_argument("--field-dir", type=Path)
+    q.add_argument("--model")
+    q.add_argument("--profile")
+    q.add_argument("--backend")
+    q.add_argument("--charge")
     q.add_argument("--emc-mode", choices=("graph", "repeat"), default="graph")
     q.add_argument("--cache-dir", type=Path)
     q.add_argument("--head-end-group")
@@ -238,6 +285,10 @@ def main():
             cache_dir=a.cache_dir,
             head_end_group=a.head_end_group,
             tail_end_group=a.tail_end_group,
+            model=a.model,
+            profile=a.profile,
+            backend=a.backend,
+            charge=a.charge,
         )
         if a.mol:
             result["input_sha256"] = sha256(a.mol.read_bytes()).hexdigest()
