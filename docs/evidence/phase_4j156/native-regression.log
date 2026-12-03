@@ -1,0 +1,188 @@
+....FF..F                                                                                                                                         [100%]
+======================================================================= FAILURES ========================================================================
+____________________________________________ test_native_model_agrees_between_public_entrypoints[gaff-None] _____________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-256/test_native_model_agrees_betwe0'), family = 'gaff', model = None
+
+    @pytest.mark.parametrize(
+        "family,model",
+        [
+            ("gaff", None),
+            ("gaff2", None),
+            ("pcff", "pcff-polymer-v2"),
+            ("opls", "opls-source-domains-v1"),
+        ],
+    )
+    def test_native_model_agrees_between_public_entrypoints(tmp_path, family, model):
+        kwargs = engines()
+        payload = recipe(family, model)
+        pre = preflight_recipe(payload, tmp_path / "preflight")
+        assert pre["all_checked_graphs_assigned"], pre
+        assert pre["records"][0]["model"] == pre["model"]
+        from island.workflows.recipe_preflight import finite_graphs
+    
+        built = finite_graphs(PolymerRecipe.from_dict(payload))
+        _, build = next(built)
+        options = (
+            {"charge": "gasteiger"} if family in ("gaff", "gaff2") else {"model": model}
+        )
+        direct = assign_polymer_parameters(build(), family, **options)
+        assert direct.model == pre["model"]
+        out = tmp_path / "run"
+>       result = run_recipe(payload, out, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase_4j155.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:263: in run_recipe
+    return _run(recipe, out, lammps, packmol, stop_after)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe.py:375: in _run
+    _assign(recipe, out / "packing", work, field_dir)
+src/island/workflows/recipe.py:135: in _assign
+    data, params = radonpy_input(assignment, box)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe_md.py:17: in radonpy_input
+    from radonpy.sim.lammps import MolToLAMMPSdataBlock
+/tmp/island-radonpy-latest/radonpy/sim/__init__.py:9: in <module>
+    from . import md
+/tmp/island-radonpy-latest/radonpy/sim/md.py:12: in <module>
+    from .md_wrapper import MD_solver, MD_analyzer
+/tmp/island-radonpy-latest/radonpy/sim/md_wrapper.py:10: in <module>
+    from . import lammps
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    #  Copyright (c) 2024. RadonPy developers. All rights reserved.
+    #  Use of this source code is governed by a BSD-3-style
+    #  license that can be found in the LICENSE file.
+    
+    # ******************************************************************************
+    # sim.lammps module
+    # ******************************************************************************
+    
+    import subprocess
+    import os
+    import math
+    import numpy as np
+    from scipy import stats
+>   import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+
+/tmp/island-radonpy-latest/radonpy/sim/lammps.py:14: ModuleNotFoundError
+____________________________________________ test_native_model_agrees_between_public_entrypoints[gaff2-None] ____________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-256/test_native_model_agrees_betwe1'), family = 'gaff2', model = None
+
+    @pytest.mark.parametrize(
+        "family,model",
+        [
+            ("gaff", None),
+            ("gaff2", None),
+            ("pcff", "pcff-polymer-v2"),
+            ("opls", "opls-source-domains-v1"),
+        ],
+    )
+    def test_native_model_agrees_between_public_entrypoints(tmp_path, family, model):
+        kwargs = engines()
+        payload = recipe(family, model)
+        pre = preflight_recipe(payload, tmp_path / "preflight")
+        assert pre["all_checked_graphs_assigned"], pre
+        assert pre["records"][0]["model"] == pre["model"]
+        from island.workflows.recipe_preflight import finite_graphs
+    
+        built = finite_graphs(PolymerRecipe.from_dict(payload))
+        _, build = next(built)
+        options = (
+            {"charge": "gasteiger"} if family in ("gaff", "gaff2") else {"model": model}
+        )
+        direct = assign_polymer_parameters(build(), family, **options)
+        assert direct.model == pre["model"]
+        out = tmp_path / "run"
+>       result = run_recipe(payload, out, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase_4j155.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:263: in run_recipe
+    return _run(recipe, out, lammps, packmol, stop_after)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe.py:375: in _run
+    _assign(recipe, out / "packing", work, field_dir)
+src/island/workflows/recipe.py:135: in _assign
+    data, params = radonpy_input(assignment, box)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe_md.py:17: in radonpy_input
+    from radonpy.sim.lammps import MolToLAMMPSdataBlock
+/tmp/island-radonpy-latest/radonpy/sim/__init__.py:9: in <module>
+    from . import md
+/tmp/island-radonpy-latest/radonpy/sim/md.py:12: in <module>
+    from .md_wrapper import MD_solver, MD_analyzer
+/tmp/island-radonpy-latest/radonpy/sim/md_wrapper.py:10: in <module>
+    from . import lammps
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    #  Copyright (c) 2024. RadonPy developers. All rights reserved.
+    #  Use of this source code is governed by a BSD-3-style
+    #  license that can be found in the LICENSE file.
+    
+    # ******************************************************************************
+    # sim.lammps module
+    # ******************************************************************************
+    
+    import subprocess
+    import os
+    import math
+    import numpy as np
+    from scipy import stats
+>   import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+
+/tmp/island-radonpy-latest/radonpy/sim/lammps.py:14: ModuleNotFoundError
+______________________________________________________ test_new_execution_cannot_lose_its_binding _______________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-256/test_new_execution_cannot_lose0')
+
+    def test_new_execution_cannot_lose_its_binding(tmp_path):
+        kwargs = engines()
+        payload = recipe("gaff2")
+        out = tmp_path / "run"
+>       run_recipe(payload, out, stop_after="nvt", **kwargs)
+
+tests/test_phase_4j155.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/island/workflows/recipe.py:263: in run_recipe
+    return _run(recipe, out, lammps, packmol, stop_after)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe.py:375: in _run
+    _assign(recipe, out / "packing", work, field_dir)
+src/island/workflows/recipe.py:135: in _assign
+    data, params = radonpy_input(assignment, box)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/island/workflows/recipe_md.py:17: in radonpy_input
+    from radonpy.sim.lammps import MolToLAMMPSdataBlock
+/tmp/island-radonpy-latest/radonpy/sim/__init__.py:9: in <module>
+    from . import md
+/tmp/island-radonpy-latest/radonpy/sim/md.py:12: in <module>
+    from .md_wrapper import MD_solver, MD_analyzer
+/tmp/island-radonpy-latest/radonpy/sim/md_wrapper.py:10: in <module>
+    from . import lammps
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    #  Copyright (c) 2024. RadonPy developers. All rights reserved.
+    #  Use of this source code is governed by a BSD-3-style
+    #  license that can be found in the LICENSE file.
+    
+    # ******************************************************************************
+    # sim.lammps module
+    # ******************************************************************************
+    
+    import subprocess
+    import os
+    import math
+    import numpy as np
+    from scipy import stats
+>   import pandas as pd
+E   ModuleNotFoundError: No module named 'pandas'
+
+/tmp/island-radonpy-latest/radonpy/sim/lammps.py:14: ModuleNotFoundError
+3 failed, 6 passed, 17 deselected in 16.31s

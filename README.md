@@ -10,7 +10,10 @@ evidence and effective numerical settings for checkpoint continuation.
 
 The unified benchmark freezes inputs, model libraries and executable sources,
 runs native RadonPy and PolyJarvis comparisons, and retains complete denominators,
-timeouts and source-bound results for continuation. [Benchmark workflow](docs/benchmark_workflow.md)
+timeouts and source-bound results for continuation. The complete J156 run records
+7,330 jobs, including 982/982 GAFF and GAFF2, 940/982 PCFF and 708/982 OPLS
+assignments on the fixed H-capped DP4 panel with explicitly selected models.
+[Benchmark workflow](docs/benchmark_workflow.md) · [J156 results and limits](docs/phase_4j156.md)
 
 ```sh
 python -m island.forcefields.models list

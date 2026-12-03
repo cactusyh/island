@@ -1,0 +1,35 @@
+{
+  "implementation_commits": [
+    "35bea38",
+    "1e42ff5"
+  ],
+  "focused_tests": {
+    "passed": 15
+  },
+  "related_regression": {
+    "passed": 89,
+    "skipped": 6,
+    "skips": "Native MD dependencies not enabled in initial environment; covered by the subsequent clean-environment J155 tests."
+  },
+  "clean_native_regression": {
+    "passed": 26,
+    "skipped": 0
+  },
+  "initial_native_environment_issue": "The lightweight interpreter lacked pandas; failure logs retained. J155 clean environment passed all 26 tests.",
+  "campaign": {
+    "expected": 7330,
+    "recorded": 7330,
+    "job_timeouts": 0
+  },
+  "commands": [
+    "python -m pytest -q tests/test_phase_4j156.py",
+    "python -m pytest -q tests/test_phase_4j143.py tests/test_phase_4j149.py tests/test_phase_4j153.py tests/test_phase_4j154a.py tests/test_phase_4j154b.py tests/test_phase_4j154c.py tests/test_phase_4j155.py tests/test_phase_4j156.py",
+    "PYTHONPATH=\"$PWD/src\" /tmp/island-j155/clean-env/bin/python -m pytest -q tests/test_phase_4j155.py -rs",
+    "python -m island.benchmarks prepare /tmp/island-j156/full --upstream /tmp/island-j156/upstream --polyjarvis-checkout /tmp/island-polyjarvis-field-source",
+    "python -m island.benchmarks run /tmp/island-j156/full --workers 8",
+    "python scripts/archive_j156.py /tmp/island-j156/full docs/evidence/phase_4j156",
+    "python docs/evidence/phase_4j156/verify-archive.py"
+  ],
+  "lints_passed": true,
+  "wheel_verified": true
+}
