@@ -6,12 +6,44 @@ import json
 import shutil
 import tarfile
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
 
 from island.benchmarks.campaign import load_result, verify
 from island.benchmarks.report import compare_history, summarize
 from island.forcefields._assignment_cache import file_hash
 from island.workflows.recipe import write_json
+
+
+def verify_artifacts(root, rows):
+    """Bind every successful observation back to its retained native files."""
+    checked = 0
+    for row in rows:
+        work = Path(root) / "jobs" / row["job_id"]
+        for arm, record in row["arms"].items():
+            if record.get("assigned") is not True:
+                continue
+            expected = []
+            if row["contract"] == "radonpy_same_graph":
+                path = work / (arm + "-parameters.json")
+                actual = sha256(path.read_bytes().removesuffix(b"\n")).hexdigest()
+                expected.append((path, actual, record["parameter_sha256"]))
+            else:
+                directory = work if row["contract"] == "graph" else work / arm
+                data = directory / (
+                    "emc_build.data" if arm == "native_polyjarvis" else "system.data"
+                )
+                expected.append((data, file_hash(data), record["data_sha256"]))
+                if "parameters_sha256" in record:
+                    params = directory / "system.params"
+                    expected.append(
+                        (params, file_hash(params), record["parameters_sha256"])
+                    )
+            for path, actual, recorded in expected:
+                if actual != recorded:
+                    raise ValueError("Native result artifact changed: " + str(path))
+                checked += 1
+    return checked
 
 
 def archive(campaign, destination, evidence):
@@ -25,6 +57,7 @@ def archive(campaign, destination, evidence):
     ]
     summary = summarize(manifest, rows)
     history = compare_history(manifest, rows, evidence)
+    checked_artifacts = verify_artifacts(root, rows)
     out = Path(destination)
     out.mkdir(parents=True, exist_ok=False)
     for name, value in (
@@ -93,6 +126,7 @@ def archive(campaign, destination, evidence):
             "expected_jobs": len(manifest["jobs"]),
             "recorded_jobs": len(rows),
             "frozen_sources_verified": True,
+            "result_bound_native_files_verified": checked_artifacts,
             "omitted": "Full external EMC libraries and RadonPy installation; use the manifest source hashes and pinned installers to reconstruct.",
             "files_sha256": {
                 p.name: file_hash(p) for p in sorted(out.iterdir()) if p.is_file()

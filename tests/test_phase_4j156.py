@@ -329,3 +329,29 @@ def test_history_preserves_explicit_metadata_for_molecular_challenges():
             )
     result = compare_history({"binding_sha256": "historical"}, rows, root)
     assert len(rows) == 4064 and result["changes"] == []
+
+
+def test_native_evidence_must_match_successful_observation(tmp_path):
+    from hashlib import sha256
+
+    from scripts.archive_j156 import verify_artifacts
+
+    work = tmp_path / "jobs/one"
+    work.mkdir(parents=True)
+    path = work / "island-parameters.json"
+    payload = b'{"atoms": [1, 2]}'
+    path.write_bytes(payload + b"\n")
+    row = {
+        "job_id": "one",
+        "contract": "radonpy_same_graph",
+        "arms": {
+            "island": {
+                "assigned": True,
+                "parameter_sha256": sha256(payload).hexdigest(),
+            }
+        },
+    }
+    assert verify_artifacts(tmp_path, [row]) == 1
+    path.write_bytes(b'{"atoms": [9]}\n')
+    with pytest.raises(ValueError, match="artifact changed"):
+        verify_artifacts(tmp_path, [row])
