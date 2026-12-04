@@ -1,0 +1,77 @@
+# J157：长链局部模板增长与有限架构入口
+
+本阶段在 `codex/j157-long-chain-architectures` 实现。目标承接 [J156](phase_4j156.md) 和 [总体路线](development_status_and_plan_2026-12-03.md)：让有限聚合物图进入可追踪的局部模板、自避增长和短 MD 流程。本阶段没有新增力场参数，也不据此提高 J156 的化学覆盖统计。
+
+## 已实现的行为
+
+Recipe 新增可选 `conformation`，贯穿独立链、混合物、长度分布及装箱重试。省略时保持原有 ETKDG 流程；`graph_templates` 在完整、封端、显式 H 的最终图上生长；`auto` 在调用方显式选择后，按最终原子数阈值选择 ETKDG 或局部模板，默认阈值为 300。不会在增长失败后偷偷切换算法、降低碰撞阈值或改动化学图。
+
+局部算法沿非环单键桥划分片段，保留芳环、多重键和酰胺等共轭连接；在带临时上下文帽的片段上运行 ETKDG，以片段键合图及立体标记缓存模板。按广度优先方式同步推进各臂，同层先处理较短子树；使用空间网格检查非键接触，有限次尝试和逐步加深的回退处理死路。增长使用共价半径和式连接键长、均匀桥键扭转角；完成后独立检查键长、接触、四面体及双键立体化学。分型和电荷分配仍由用户选择的完整力场模型完成。
+
+`local_relaxation: "uff"` 可选地优化局部封端片段，记录 UFF 是否收敛；缺少 UFF 参数会失败。它只准备初始几何，不能替代 GAFF/GAFF2、OPLS 或 PCFF 参数分配。没有对整条大链运行全局 UFF 优化。
+
+`star` 和 `comb` 成为有限 recipe 架构：星形需共用一个接枝锚点，梳形至少需两个锚点，连接仍受真实原子价态限制。`branches[].count` 表示同一锚点连接多少份相同支链；每个支链仍使用一个连接占位符的 SMILES。增加 `anchor_repeat`、`anchor_atom`，可按重复单元原始原子索引定位，避免手算完整图位点。保留既有一基 `anchor_site` 接口。
+
+新增 `stereo_assignments: [[repeat_index, source_atom_index, "R"或"S"], ...]`，支持同一重复单元多个中心以及不同重复单元混合序列。两个索引均从零开始；原始原子索引包括 PSMILES 中的 `*`，但不能把 `*` 本身设为手性中心。声明的是封端后最终图的绝对 CIP 标签，与简写 `tacticity` 互斥。分支编辑改变已声明 CIP 时仍拒绝，不能凭输入标签冒称空间立体化学已保留。
+
+## 使用示例
+
+以下配置进入现有 recipe CLI/API：
+
+```json
+"conformation": {
+  "method": "graph_templates",
+  "settings": {
+    "attempts_per_fragment": 80,
+    "max_rollbacks": 2000,
+    "rollback_fragments": 1,
+    "max_rollback_fragments": 16,
+    "max_fragment_atoms": 160,
+    "vdw_scale": 0.6,
+    "local_relaxation": "none",
+    "relaxation_steps": 100
+  }
+}
+```
+
+完整示例：[PE/GAFF2](../examples/validation/j157_pe.json)、[PE–PEG 嵌段/OPLS 扩展](../examples/validation/j157_block.json)、[星形/PCFF](../examples/validation/j157_star.json)、[梳形/OPLS 扩展](../examples/validation/j157_comb.json)。这些是短流程验收输入，不是物性生产协议。
+
+```bash
+python -m island.workflows.recipe examples/validation/j157_comb.json run-comb \
+  --lammps /path/to/lmp --packmol /path/to/packmol
+```
+
+同一输入、同一目录可从已校验阶段续跑。每条链保留 `conformation.json`，包括算法、种子、片段模板哈希、最大实际嵌入大小、尝试/拒绝/回退数、几何检查和可选局部 UFF 状态。失败也保留设置和诊断。完整再生成在相同依赖版本下可复现；没有实现增长中间状态的断点续长，也不承诺跨 RDKit 版本逐位相同。
+
+Python 可直接使用 `island.conformations.grow_graph` 和 `GraphTemplateSettings`，输入为完整、连通、显式 H 的 RDKit 分子；函数返回带新坐标的独立分子和记录，保留输入对象。
+
+## 固定验收与复现
+
+脚本 [validate_j157.py](../scripts/validate_j157.py) 将图标准化与构象增长分别计时。几何面板为 PE、PEG、PEEK、PE–PEG 嵌段、梳形、星形，各 DP100/500/1000、种子 2026/2027，共 36 例。端基统一为甲基；星形的 DP 表示主链重复数，另有两条各含 DP 个 C 的臂，不把它当作与线性链相同总原子数。每例独立子进程，300 秒预算包含第二次完全重建和严格坐标比较。峰值 RSS 包括导入及重建。
+
+```bash
+python scripts/validate_j157.py --output NEW_GEOMETRY_DIRECTORY
+python scripts/validate_j157.py --md --output NEW_NATIVE_MD_DIRECTORY \
+  --lammps /path/to/lmp --packmol /path/to/packmol
+python scripts/validate_j157.py --md --opls-model opls-polymer-v3 \
+  --kinds block comb --output NEW_EXTENDED_MD_DIRECTORY \
+  --lammps /path/to/lmp --packmol /path/to/packmol
+```
+
+原生 MD 面板为 PE、嵌段、星形、梳形 × GAFF/GAFF2/OPLS/PCFF。GAFF 两类显式使用 Gasteiger 电荷。每例两条链、初始密度 0.15 g/cm³、最小化后 NVT/NPT/production 各 20 步、0.1 fs，共 6 fs。检查 NVT 后续跑和完成结果再次读取。原生 OPLS 的两个含醚案例保留失败，所以原生面板脚本会返回非零；显式扩展模型作为独立面板报告。
+
+<!-- J157_RESULTS -->
+
+## 性能修复与科学边界
+
+移除只需化学图时的二维描画；派生角/二面角复用邻接表，避免每条键扫描整个图；立体转移只检查局部映射涉及的键；保护酰胺键时取消 RDKit 默认 1000 个匹配的截断。局部增长复用已标准化分子的环缓存，避免重复计算对称最小环集，也不借此重新指定芳香性。开发期曾尝试 `FastFindRings`，但它使后续 RDKit 操作重建对称环缓存，反而增加耗时，最终未采用。稠环、螺环、桥环与原环判据分别对照。
+
+当前仅支持有限、单连通图；跨周期绕盒网络仍走既有交联工作流。巨大不可切分刚性片段默认超过 160 个嵌入原子即失败。星形/梳形是已有图编辑的明确入口，尚无任意多原子核、多层树枝状模板或支链 PSMILES 自动重复接口。
+
+几何自避只排除 1–2、1–3 邻居并按 `0.6 × (vdW 半径和)` 验证其他接触；没有证明无穿环、无拓扑缠结，也没有保证键角/扭转达到目标力场平衡。完整物理最小化和充分平衡仍然必要。一次或两个种子成功不能当作普遍成功概率；DP1000 几何成功也不等于该规模已完成参数分配、装箱或生产 MD。
+
+## 后续任务
+
+J158 应聚焦长链实际装箱、周期边界下的自接触检查、密度/链长联合失败分类与结构可视化，而不是继续用短 MD 代替长链装箱验收。先选本面板的代表输入建立 DP100/500 的四力场建盒对照，再逐级增加规模。PEEK 的完整图环处理与序列化仍需单独性能治理，不能通过关掉化学合法性检查提速。
+
+J159 再引入显式退火/压缩/多阶段平衡协议和采样诊断。J160 依据 J156 的实际缺项继续扩充力场：本阶段原生 OPLS 与扩展模型的差别说明，构象算法本身无法补齐缺失电荷增量。通用交联前体、真实转化率/贯通统计、物性资格试验沿总体路线继续推进。
