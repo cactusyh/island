@@ -156,13 +156,17 @@ class Topology:
         """Fully regenerate angles and proper dihedrals from the bond graph."""
         self.angles.clear()
         self.dihedrals.clear()
+        adjacency = {site: set() for site in self.sites}
+        for bond in self.bonds.values():
+            adjacency[bond.site1].add(bond.site2)
+            adjacency[bond.site2].add(bond.site1)
         for center in self.sites:
-            for left, right in combinations(sorted(self.neighbors(center)), 2):
+            for left, right in combinations(sorted(adjacency[center]), 2):
                 angle = Angle(left, center, right)
                 self.angles[angle.key] = angle
         for bond in self.bonds.values():
-            for left in self.neighbors(bond.site1) - {bond.site2}:
-                for right in self.neighbors(bond.site2) - {bond.site1}:
+            for left in adjacency[bond.site1] - {bond.site2}:
+                for right in adjacency[bond.site2] - {bond.site1}:
                     dihedral = Dihedral(left, bond.site1, bond.site2, right)
                     self.dihedrals[dihedral.key] = dihedral
 
@@ -214,7 +218,7 @@ class Topology:
         )
 
     def _validate_members(self, interaction: object) -> None:
-        unknown = set(self._members(interaction)) - set(self.sites)
+        unknown = {site for site in self._members(interaction) if site not in self.sites}
         if unknown:
             raise ValidationError(
                 f"Interaction references unknown site IDs: {sorted(unknown)}"

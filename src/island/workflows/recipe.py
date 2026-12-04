@@ -73,6 +73,40 @@ def _build_chain(recipe, out, *, random_coordinates=False, conformer_seed=None):
     if getattr(graph, "blockers", ()):
         raise ForceFieldError(f"Unresolved input graph: {graph.blockers}")
     seed = recipe.seed if conformer_seed is None else conformer_seed
+    if recipe.conformation is not None:
+        from island.forcefields.assignment_core.topology import molecule
+
+        from .recipe_conformation import generate
+
+        mol = Chem.Mol(graph) if isinstance(graph, Chem.Mol) else molecule(graph)
+        try:
+            result, record = generate(
+                mol, recipe.conformation, seed, random_coordinates=random_coordinates
+            )
+        except Exception as exc:
+            write_json(
+                out / "conformation.json",
+                {
+                    "status": "failed",
+                    "seed": seed,
+                    "settings": asdict(recipe.conformation),
+                    "error": str(exc),
+                    "error_type": type(exc).__name__,
+                    "growth_counters": {
+                        name: getattr(exc, name, None)
+                        for name in ("attempts", "rejected_trials", "rollback_count")
+                    },
+                },
+            )
+            raise
+        write_json(out / "conformation.json", record)
+        write_json(
+            out / "chain.json",
+            {"smiles": recipe.polymer["smiles"]}
+            if isinstance(graph, Chem.Mol)
+            else asdict(graph),
+        )
+        return result
     if random_coordinates:
         from rdkit.Chem import AllChem
 

@@ -55,6 +55,8 @@ def expand(recipe):
             "homopolymer",
             "block",
             "branched",
+            "star",
+            "comb",
             "copolymer",
             "molecule",
         ):

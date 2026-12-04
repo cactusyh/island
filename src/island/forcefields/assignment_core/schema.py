@@ -109,6 +109,10 @@ class Branch:
 
     anchor_site: int
     psmiles: str
+    count: int = 1
+
+    def __post_init__(self):
+        require(type(self.count) is int and self.count > 0, "invalid_branch_count")
 
 
 @dataclass(frozen=True)
@@ -130,6 +134,7 @@ class PolymerSpec:
     branches: tuple[Branch, ...] = ()
     crosslinks: tuple[Crosslink, ...] = ()
     periodic_topology: tuple[tuple[str, str], ...] = ()
+    stereo_assignments: tuple[tuple[int, int, str], ...] = ()
 
     def __post_init__(self):
         freeze_sequences(self)
@@ -161,6 +166,22 @@ class PolymerSpec:
             "unsupported_tacticity",
         )
         unique([(b.anchor_site, b.psmiles) for b in self.branches], "duplicate_branch")
+        require(
+            not (self.tacticity and self.stereo_assignments),
+            "choose_tacticity_or_explicit_stereo_assignments",
+        )
+        unique([(r, a) for r, a, _ in self.stereo_assignments], "duplicate_stereo_site")
+        require(
+            all(
+                type(r) is int
+                and 0 <= r < self.degree_of_polymerization
+                and type(a) is int
+                and a >= 0
+                and label in ("R", "S")
+                for r, a, label in self.stereo_assignments
+            ),
+            "invalid_explicit_stereo_assignment",
+        )
         unique(
             [tuple(sorted((c.site1, c.site2))) for c in self.crosslinks],
             "duplicate_crosslink",

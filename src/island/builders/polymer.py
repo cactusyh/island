@@ -52,6 +52,7 @@ def build_polymer_from_sequence(
     assembly_seed: int | None = None,
     head_end_group: str | None = None,
     tail_end_group: str | None = None,
+    stereo_assignments: Sequence[tuple[int, int, str]] = (),
 ) -> MolecularSystem:
     """Build a finite linear polymer from an explicit repeat-unit sequence."""
     _validate_build_options(random_seed, chain_id, polymer_type)
@@ -68,6 +69,8 @@ def build_polymer_from_sequence(
         else PolymerSequence(tuple(sequence))
     )
     library = _parse_repeat_unit_library(repeat_units)
+    if tacticity is not None and stereo_assignments:
+        raise PolymerBuildError("Choose tacticity or explicit stereo_assignments")
     missing = set(polymer_sequence.repeat_unit_types) - set(library)
     if missing:
         raise PolymerBuildError(
@@ -141,6 +144,23 @@ def build_polymer_from_sequence(
                 active_states.append(state)
         assign_cip_sequence(polymer, active_indices, active_states)
 
+    explicit_indices, explicit_states = [], []
+    for repeat_index, source_index, state in stereo_assignments:
+        if (
+            type(repeat_index) is not int
+            or type(source_index) is not int
+            or not 0 <= repeat_index < len(unit_atom_maps)
+            or source_index not in unit_atom_maps[repeat_index]
+            or state not in ("R", "S")
+        ):
+            raise PolymerBuildError("Invalid explicit stereo assignment")
+        explicit_indices.append(unit_atom_maps[repeat_index][source_index])
+        explicit_states.append(state)
+    if len(set(explicit_indices)) != len(explicit_indices):
+        raise PolymerBuildError("Duplicate explicit stereo site")
+    if explicit_indices:
+        assign_cip_sequence(polymer, explicit_indices, explicit_states)
+
     head_atom_index = unit_atom_maps[0][ordered_units[0].head.neighbor_atom_index]
     tail_atom_index = unit_atom_maps[-1][ordered_units[-1].tail.neighbor_atom_index]
     if add_hydrogens:
@@ -149,6 +169,8 @@ def build_polymer_from_sequence(
     Chem.AssignStereochemistry(polymer, cleanIt=True, force=True)
     if stereochemical_sequence is not None:
         verify_cip_sequence(polymer, active_indices, active_states)
+    if explicit_indices:
+        verify_cip_sequence(polymer, explicit_indices, explicit_states)
 
     coordinate_kind = _generate_coordinates(
         polymer,
@@ -163,6 +185,11 @@ def build_polymer_from_sequence(
     conversion = from_rdkit(polymer)
     system = conversion.system
     _transfer_atom_provenance(system, polymer, conversion.rdkit_index_to_site_id)
+    if coordinate_method == "graph_only":
+        from island.core import Coordinates
+
+        system.coordinates = Coordinates()
+        system.metadata["coordinate_source"] = "graph_only"
     system.metadata["polymer"] = {
         "architecture": "linear",
         "polymer_type": polymer_type,
@@ -191,6 +218,15 @@ def build_polymer_from_sequence(
         system.metadata["polymer"]["sequence_generation"] = dict(
             polymer_sequence.generation_metadata
         )
+    if explicit_indices:
+        system.metadata["polymer"]["explicit_stereo_assignments"] = {
+            "index_convention": "zero-based repeat and original PSMILES atom indices",
+            "states": list(stereo_assignments),
+            "final_site_ids": [
+                conversion.rdkit_index_to_site_id[i] for i in explicit_indices
+            ],
+            "convention": "final_graph_absolute_cip",
+        }
     if stereochemical_sequence is not None:
         system.metadata["polymer"].update(
             {
@@ -414,10 +450,12 @@ def _validate_coordinate_options(
     template_seed: int | None,
     assembly_seed: int | None,
 ) -> None:
-    if coordinate_method not in {"etkdg", "local_templates"}:
+    if coordinate_method not in {"etkdg", "local_templates", "graph_only"}:
         raise PolymerBuildError(
-            "coordinate_method must be 'etkdg' or 'local_templates'"
+            "coordinate_method must be 'etkdg', 'local_templates' or 'graph_only'"
         )
+    if coordinate_method == "graph_only" and generate_3d:
+        raise PolymerBuildError("graph_only requires generate_3d=False")
     if coordinate_method == "local_templates" and not generate_3d:
         raise PolymerBuildError(
             "coordinate_method='local_templates' conflicts with generate_3d=False"
@@ -555,6 +593,11 @@ def _generate_coordinates(
     random_seed: int,
     coordinate_method: str,
 ) -> str:
+    if coordinate_method == "graph_only":
+        # The conversion adapter requires a conformer while copying topology.
+        # This temporary buffer is discarded immediately after conversion.
+        mol.AddConformer(Chem.Conformer(mol.GetNumAtoms()))
+        return "graph_only"
     if coordinate_method == "local_templates":
         conformer = Chem.Conformer(mol.GetNumAtoms())
         conformer.Set3D(True)

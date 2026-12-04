@@ -87,8 +87,9 @@ def normalize(spec: PolymerSpec):
     from rdkit import Chem
 
     from island.builders.polymer import build_polymer_from_sequence
+    from island.chemistry import system_to_rdkit_graph
+    from island.chemistry._rdkit_stereo import enforce_stored_cip_labels
     from island.chemistry.psmiles import parse_psmiles
-    from island.chemistry.rdkit_adapter import to_rdkit
 
     library = dict(spec.repeat_units)
     for label, head, tail in spec.connection_points:
@@ -103,16 +104,20 @@ def normalize(spec: PolymerSpec):
         library,
         spec.sequence or (spec.repeat_units[0][0],) * spec.degree_of_polymerization,
         generate_3d=False,
+        coordinate_method="graph_only",
         add_hydrogens=False,
         tacticity=spec.tacticity,
         stereo_seed=spec.stereo_seed,
         head_end_group=spec.end_groups[0],
         tail_end_group=spec.end_groups[1],
+        stereo_assignments=spec.stereo_assignments,
     )
-    mol = to_rdkit(system).mol
-    mol.RemoveAllConformers()  # Builder's 2D depiction is never a physical geometry.
+    converted = system_to_rdkit_graph(system)
+    mol = converted.mol
+    enforce_stored_cip_labels(mol, system, converted.site_id_to_rdkit_index)
     heavy_count = mol.GetNumAtoms()
-    for branch in sorted(spec.branches, key=lambda b: (b.anchor_site, b.psmiles)):
+    ordered_branches = sorted(spec.branches, key=lambda b: (b.anchor_site, b.psmiles))
+    for branch in (b for b in ordered_branches for _ in range(b.count)):
         require(
             type(branch.anchor_site) is int and 1 <= branch.anchor_site <= heavy_count,
             "branch_anchor_not_in_pre_edit_graph",

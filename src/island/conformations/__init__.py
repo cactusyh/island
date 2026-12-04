@@ -18,6 +18,7 @@ from island.core import MolecularSystem
 from island.exceptions import UnsupportedConformationError
 
 if TYPE_CHECKING:
+    from island.conformations.graph_templates import GraphTemplateSettings, grow_graph
     from island.conformations.local_templates import (
         ConnectionBondLengthPolicy,
         CovalentRadiiBondLengthPolicy,
@@ -38,6 +39,7 @@ __all__ = [
     "ConnectionBondLengthPolicy",
     "CovalentRadiiBondLengthPolicy",
     "FixedDistanceStericPolicy",
+    "GraphTemplateSettings",
     "LocalTemplate",
     "LocalTemplateConformationGenerator",
     "RetryPolicy",
@@ -47,10 +49,15 @@ __all__ = [
     "UniformTorsionSampler",
     "VanDerWaalsStericPolicy",
     "generate_polymer_conformation",
+    "grow_graph",
 ]
 
 
 def __getattr__(name: str) -> Any:
+    if name in {"GraphTemplateSettings", "grow_graph"}:
+        from island.conformations import graph_templates
+
+        return getattr(graph_templates, name)
     if name in _LOCAL_TEMPLATE_EXPORTS:
         from island.conformations import local_templates
 

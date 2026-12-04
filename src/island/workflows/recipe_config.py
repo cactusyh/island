@@ -149,9 +149,19 @@ class PolymerRecipe:
     seed: int = 2026
     md: RecipeMD = field(default_factory=RecipeMD)
     equilibration: RecipeEquilibration | None = field(default=None, kw_only=True)
+    conformation: object | None = field(default=None, kw_only=True)
     schema: int = 1
 
     def __post_init__(self):
+        if self.conformation is not None:
+            from .recipe_conformation import RecipeConformation
+
+            if not isinstance(self.conformation, RecipeConformation):
+                raise ValueError("conformation requires RecipeConformation settings")
+            if self.architecture == "crosslinked":
+                raise ValueError(
+                    "Conformation selection currently applies to finite-chain recipes"
+                )
         if self.forcefield.backend == "pfpe" and self.architecture == "crosslinked":
             raise ValueError("PFPE source does not cover reactive crosslinked recipes")
         if (
@@ -172,6 +182,8 @@ class PolymerRecipe:
             "homopolymer",
             "block",
             "branched",
+            "star",
+            "comb",
             "copolymer",
             "mixture",
             "crosslinked",
@@ -260,6 +272,10 @@ class PolymerRecipe:
             value = normalize_material(value)
         value["forcefield"] = RecipeForceField(**value["forcefield"])
         value["md"] = RecipeMD(**value.get("md", {}))
+        if value.get("conformation") is not None:
+            from .recipe_conformation import RecipeConformation
+
+            value["conformation"] = RecipeConformation(**value["conformation"])
         if value.get("equilibration") is not None:
             value["equilibration"] = RecipeEquilibration(**value["equilibration"])
         result = cls(**value)
@@ -310,7 +326,44 @@ class PolymerRecipe:
                 sequence.extend([label] * count)
         if sequence is not None:
             dp = len(sequence)
-        branches = tuple(Branch(**b) for b in data.pop("branches", []))
+        # Source repeat indices are stable before adding explicit caps/branches.
+        # Resolve them to the same pre-edit heavy-site IDs used by the graph core.
+        labels = sequence or [next(iter(repeats))] * dp
+        raw_branches = data.pop("branches", [])
+        resolved = []
+        for raw in raw_branches:
+            b = dict(raw)
+            if "anchor_repeat" in b or "anchor_atom" in b:
+                from island.chemistry.psmiles import parse_psmiles
+
+                if "anchor_site" in b:
+                    raise ValueError("Choose anchor_site or anchor_repeat/anchor_atom")
+                if not {"anchor_repeat", "anchor_atom"} <= b.keys():
+                    raise ValueError("Both anchor_repeat and anchor_atom are required")
+                repeat_index, atom_index = b.pop("anchor_repeat"), b.pop("anchor_atom")
+                if (
+                    type(repeat_index) is not int
+                    or not 0 <= repeat_index < dp
+                    or type(atom_index) is not int
+                ):
+                    raise ValueError("Invalid branch repeat/atom index")
+                atoms = {
+                    label: [
+                        a.GetIdx()
+                        for a in parse_psmiles(ps).mol.GetAtoms()
+                        if a.GetAtomicNum()
+                    ]
+                    for label, ps in repeats.items()
+                }
+                if atom_index not in atoms[labels[repeat_index]]:
+                    raise ValueError("Branch anchor must be a retained repeat atom")
+                b["anchor_site"] = (
+                    sum(len(atoms[label]) for label in labels[:repeat_index])
+                    + atoms[labels[repeat_index]].index(atom_index)
+                    + 1
+                )
+            resolved.append(Branch(**b))
+        branches = tuple(resolved)
         spec = PolymerSpec(
             tuple(repeats.items()),
             dp,
@@ -331,8 +384,13 @@ class PolymerRecipe:
             raise ValueError(
                 "Copolymer requires multiple repeat identities and no branches"
             )
-        if self.architecture == "branched" and not branches:
+        if self.architecture in ("branched", "star", "comb") and not branches:
             raise ValueError("Branched recipe requires attachment sites")
+        anchors = {b.anchor_site for b in branches}
+        if self.architecture == "star" and len(anchors) != 1:
+            raise ValueError("Star recipes require one common branch anchor")
+        if self.architecture == "comb" and len(anchors) < 2:
+            raise ValueError("Comb recipes require at least two distinct graft anchors")
         return spec
 
     def cure_config(self):
@@ -348,4 +406,6 @@ class PolymerRecipe:
             payload["md"].pop("kspace_accuracy")
         if self.material is None:
             payload.pop("material")
+        if self.conformation is None:
+            payload.pop("conformation")
         return payload

@@ -1,0 +1,38 @@
+{
+  "architecture": "star",
+  "polymer": {
+    "repeat_units": {
+      "A": "*CC*"
+    },
+    "dp": 6,
+    "branches": [
+      {
+        "anchor_repeat": 3,
+        "anchor_atom": 1,
+        "psmiles": "*CCCCCC",
+        "count": 2
+      }
+    ],
+    "end_groups": [
+      "*C",
+      "*C"
+    ]
+  },
+  "conformation": {
+    "method": "graph_templates"
+  },
+  "forcefield": {
+    "name": "pcff"
+  },
+  "seed": 173,
+  "chains": 2,
+  "density_g_cm3": 0.15,
+  "md": {
+    "nvt_steps": 20,
+    "npt_steps": 20,
+    "production_steps": 20,
+    "sample_every": 10,
+    "segment_steps": 20,
+    "timestep_fs": 0.1
+  }
+}
