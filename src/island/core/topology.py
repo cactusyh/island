@@ -76,16 +76,11 @@ class Topology:
         self.angles: dict[tuple[int, int, int], Angle] = {}
         self.dihedrals: dict[tuple[int, int, int, int], Dihedral] = {}
         self.impropers: list[Improper] = []
-        self._adjacency: dict[int, set[int]] | None = None
-
-    def _invalidate_adjacency(self) -> None:
-        self._adjacency = None
 
     def add_site(self, site: Site) -> None:
         if site.id in self.sites:
             raise TopologyError(f"Site id already exists: {site.id}")
         self.sites[site.id] = site
-        self._invalidate_adjacency()
 
     def remove_site(self, site_id: int) -> Site:
         self._require_site(site_id)
@@ -93,7 +88,6 @@ class Topology:
         for bond_key in [key for key in self.bonds if site_id in key]:
             del self.bonds[bond_key]
         del self.sites[site_id]
-        self._invalidate_adjacency()
         self.rebuild_derived_interactions()
         self.impropers = [
             improper
@@ -122,27 +116,22 @@ class Topology:
         if bond.key in self.bonds:
             raise TopologyError(f"Duplicate bond: {bond.key}")
         self.bonds[bond.key] = bond
-        self._invalidate_adjacency()
         return bond
 
     def remove_bond(self, site1: int, site2: int) -> Bond:
         key = tuple(sorted((site1, site2)))
         try:
-            bond = self.bonds.pop(key)
-            self._invalidate_adjacency()
-            return bond
+            return self.bonds.pop(key)
         except KeyError as error:
             raise TopologyError(f"Bond does not exist: {key}") from error
 
     def neighbors(self, site_id: int) -> set[int]:
         self._require_site(site_id)
-        if self._adjacency is None:
-            adjacency = {site: set() for site in self.sites}
-            for bond in self.bonds.values():
-                adjacency[bond.site1].add(bond.site2)
-                adjacency[bond.site2].add(bond.site1)
-            self._adjacency = adjacency
-        return set(self._adjacency[site_id])
+        return {
+            b.site2 if b.site1 == site_id else b.site1
+            for b in self.bonds.values()
+            if site_id in b.key
+        }
 
     def degree(self, site_id: int) -> int:
         return len(self.neighbors(site_id))
@@ -171,7 +160,6 @@ class Topology:
         for bond in self.bonds.values():
             adjacency[bond.site1].add(bond.site2)
             adjacency[bond.site2].add(bond.site1)
-        self._adjacency = adjacency
         for center in self.sites:
             for left, right in combinations(sorted(adjacency[center]), 2):
                 angle = Angle(left, center, right)

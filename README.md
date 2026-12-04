@@ -15,6 +15,8 @@ timeouts and source-bound results for continuation. The complete J156 run record
 assignments on the fixed H-capped DP4 panel with explicitly selected models.
 [Benchmark workflow](docs/benchmark_workflow.md) · [J156 results and limits](docs/phase_4j156.md)
 
+Finite recipes can opt into local graph templates with bounded self-avoiding growth, star/comb anchors and explicit multi-center stereochemistry. The J157 geometry panel passes 34/36 cases through DP1000; two PEEK DP1000 cases exceed the time budget. Four-field short-MD results distinguish native OPLS failures from explicit extensions. [J157 usage, results and limits](docs/phase_4j157.md)
+
 ```sh
 python -m island.forcefields.models list
 python -m island.forcefields.models doctor gaff2 --charge gasteiger --lammps lmp --packmol packmol

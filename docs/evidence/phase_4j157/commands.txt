@@ -1,3 +1,12 @@
-python scripts/validate_j157.py --output geometry
-python scripts/validate_j157.py --md --output native-md --lammps /path/to/lmp --packmol /path/to/packmol
-python scripts/validate_j157.py --md --opls-model opls-polymer-v3 --kinds block comb --output extended-opls-md --lammps /path/to/lmp --packmol /path/to/packmol
+# Geometry environment: geometry-environment.json; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/validate_j157.py --kinds PE PEG PEEK block --output linear-release
+python scripts/validate_j157.py --kinds comb star --output architecture-bfs
+python scripts/validate_j157.py --kinds block --output block-acceptance
+# The last command replaces, rather than adds to, the block denominator.
+# Native environment: md-environment.json; PYTHONPATH points to checkout src.
+# OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMPI_MCA_btl=self,tcp OMPI_MCA_pml=ob1 UCX_TLS=tcp,self
+python scripts/validate_j157.py --md --output md-acceptance --lammps /path/to/lmp --packmol /path/to/packmol
+python scripts/validate_j157.py --md --opls-model opls-polymer-v3 --kinds block comb --output md-extended-acceptance --lammps /path/to/lmp --packmol /path/to/packmol
+# Exact engine paths and hashes are retained in each MD archive's engines.json.
+# Integration suite additionally uses PYTHONPATH=src:checkout and ISLAND_ASSIGNMENT_LAMMPS / ISLAND_PACKMOL.
+python -m pytest -q tests/test_phase_4j157.py tests/test_polymer_builder.py tests/test_polymer_termination.py tests/test_local_template_conformations.py tests/test_stereochemistry.py tests/test_phase_4j106.py tests/test_phase_4j111.py tests/test_topology.py tests/test_phase_4j109.py tests/test_phase_4j105.py tests/test_phase_4j155.py
