@@ -60,7 +60,9 @@ python scripts/validate_j157.py --md --opls-model opls-polymer-v3 \
 
 原生 MD 面板为 PE、嵌段、星形、梳形 × GAFF/GAFF2/OPLS/PCFF。GAFF 两类显式使用 Gasteiger 电荷。每例两条链、初始密度 0.15 g/cm³、最小化后 NVT/NPT/production 各 20 步、0.1 fs，共 6 fs。检查 NVT 后续跑和完成结果再次读取。原生 OPLS 的两个含醚案例保留失败，所以原生面板脚本会返回非零；显式扩展模型作为独立面板报告。
 
-<!-- J157_RESULTS -->
+最终固定结果摘要保存在 [phase_4j157 evidence](evidence/phase_4j157/results.json)，运行命令和环境入口保存在 [commands.txt](evidence/phase_4j157/commands.txt)。在修复支化遍历后，PE、PEG、PEEK（DP100/500）、嵌段、梳形和星形的其余 34/36 个几何案例在两个种子下通过；PEEK DP1000 的两个案例在 300 秒预算内超时，保留为性能限制。通过案例均保持图哈希，使用同一种子完整重建得到相同坐标；最大局部嵌入片段为 18 个原子。代表性数据为：PE DP1000 构图约 0.20 秒、增长 3.12–3.88 秒、峰值 RSS 107 MiB；PEG DP1000 约 0.27 秒、3.80–4.33 秒、114 MiB；PEEK DP500 构图约 17.8 秒、增长 22.4–23.0 秒、166 MiB；星形 DP1000 构图约 0.28 秒、增长 15.3–19.3 秒、138 MiB。键长/共价半径比在通过面板中约为 0.843–1.054，非键碰撞检查均为零。
+
+原生四力场短 MD 实际结果为 14/16：GAFF、GAFF2 和 PCFF 的四种架构通过；原生 OPLS 的 PE 与星形通过，含醚嵌段和梳形由于源库缺少 `c4–o2e` 增量而明确失败。显式 `opls-polymer-v3` 扩展面板的这两个案例为 2/2，通过 NVT、NPT、production 和续跑检查。所有 MD 仅为软件链路短程验收，物性、平衡和长时间采样均未验证。
 
 ## 性能修复与科学边界
 
