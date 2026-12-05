@@ -306,6 +306,30 @@ def test_schema2_preserves_mixed_stereo_policy():
     assert PolymerRecipe.from_dict(cfg.payload()).payload() == cfg.payload()
 
 
+def test_finite_material_does_not_import_optional_network_search():
+    import subprocess
+    import sys
+
+    script = """
+import importlib.abc, sys
+class NoScipy(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == 'scipy' or fullname.startswith('scipy.'):
+            raise ImportError('Finite material must not require scipy')
+sys.meta_path.insert(0, NoScipy())
+from island.workflows.recipe_config import PolymerRecipe
+cfg = PolymerRecipe.from_dict({
+    'schema': 2,
+    'components': [{'name': 'PE', 'count': 1, 'polymer': {
+        'repeat_units': {'A': '*CC*'}, 'dp': 4, 'end_groups': [None, None]}}],
+    'forcefield': {'name': 'gaff2', 'charge': 'gasteiger'},
+    'conformation': {'method': 'graph_templates'}})
+assert cfg.material['realized'][0]['atoms'] > 0
+assert 'island.epoxy.network' not in sys.modules
+"""
+    subprocess.run([sys.executable, "-c", script], check=True, capture_output=True)
+
+
 def test_evidence_rejects_source_drift_duplicates_and_corrupted_members(tmp_path):
     import json
 
