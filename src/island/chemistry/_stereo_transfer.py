@@ -7,11 +7,11 @@ def transfer_bond_stereo(mol, fragment, mapping):
     """Map a fragment onto a completed graph; -1 denotes a terminal implicit H."""
     # Local template callers map only a few source atoms. Restrict the scan to
     # their incident bonds instead of rescanning a whole long chain per fragment.
-    bond_ids = {
-        b.GetIdx() for i in mapping for b in fragment.GetAtomWithIdx(i).GetBonds()
+    bonds = {
+        b.GetIdx(): b for i in mapping for b in fragment.GetAtomWithIdx(i).GetBonds()
     }
-    for index in sorted(bond_ids):
-        bond = fragment.GetBondWithIdx(index)
+    for index in sorted(bonds):
+        bond = bonds[index]
         controls = bond.GetStereoAtoms()
         if len(controls) != 2:
             continue

@@ -16,6 +16,57 @@ import time
 from pathlib import Path
 
 
+def source_inventory(root):
+    """Inventory executed package resources and this acceptance driver."""
+    paths = [
+        p
+        for p in (root / "src/island").rglob("*")
+        if p.is_file() and "__pycache__" not in p.parts
+    ] + [root / "scripts/validate_j157.py"]
+    return {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(paths)
+    }
+
+
+def provenance():
+    import importlib.metadata
+
+    import island
+
+    root = Path(__file__).resolve().parents[1]
+    if Path(island.__file__).resolve() != root / "src/island/__init__.py":
+        raise ValueError("Acceptance must import ISLAND from the driver source tree")
+    packages = {}
+    for name in ("numpy", "rdkit", "pytest", "scipy", "radonpy-pypi", "emc-pypi"):
+        try:
+            packages[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            packages[name] = None
+    return {
+        "source_root": str(root),
+        "source_files": source_inventory(root),
+        "python": sys.version,
+        "executable": sys.executable,
+        "platform": platform.platform(),
+        "packages": packages,
+        "argv": sys.argv,
+        "cwd": os.getcwd(),
+        "environment": {
+            name: os.environ.get(name)
+            for name in (
+                "OMP_NUM_THREADS",
+                "OPENBLAS_NUM_THREADS",
+                "PYTHONPATH",
+                "OMPI_MCA_btl",
+                "OMPI_MCA_pml",
+                "UCX_TLS",
+            )
+        },
+        "source_verified_after_run": False,
+    }
+
+
 def write(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
@@ -83,13 +134,17 @@ def worker(payload, directory):
         assert not graph.blockers, graph.blockers
         mol = molecule(graph)
         result["graph_seconds"] = time.perf_counter() - start
+        t = time.perf_counter()
         before = Chem.MolsToJSON([mol])
+        integrity_seconds = time.perf_counter() - t
         t = time.perf_counter()
         output, record = generate(mol, cfg.conformation, cfg.seed)
         result["growth_seconds"] = time.perf_counter() - t
         xyz = output.GetConformer().GetPositions().copy()
         output.RemoveAllConformers()
+        t = time.perf_counter()
         assert Chem.MolsToJSON([output]) == before == Chem.MolsToJSON([mol])
+        result["graph_integrity_seconds"] = integrity_seconds + time.perf_counter() - t
         t = time.perf_counter()
         replay, repeated = generate(mol, cfg.conformation, cfg.seed)
         assert np.array_equal(xyz, replay.GetConformer().GetPositions())
@@ -99,6 +154,7 @@ def worker(payload, directory):
             atoms=mol.GetNumAtoms(),
             replay_seconds=time.perf_counter() - t,
             exact_seed_replay=True,
+            replay_scope="same_normalized_graph_fresh_templates_same_process",
             graph_preserved=True,
             coordinates_sha256=hashlib.sha256(xyz.tobytes()).hexdigest(),
             graph_sha256=hashlib.sha256(before.encode()).hexdigest(),
@@ -134,6 +190,8 @@ def main():
         worker(json.loads(args.worker.read_text()), args.output)
         return
     args.output.mkdir(parents=True, exist_ok=False)
+    binding = provenance()
+    write(args.output / "provenance.json", binding)
     if args.md:
         from island.workflows.recipe import digest, run_recipe
 
@@ -240,6 +298,10 @@ def main():
             rows.append(row)
             write(args.output / "results.json", rows)
             print(json.dumps(row), flush=True)
+    if source_inventory(Path(binding["source_root"])) != binding["source_files"]:
+        raise ValueError("Acceptance source changed during execution")
+    binding["source_verified_after_run"] = True
+    write(args.output / "provenance.json", binding)
     if any(row["status"] != "passed" for row in rows):
         raise SystemExit(1)
 

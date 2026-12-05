@@ -111,6 +111,7 @@ def normalize(spec: PolymerSpec):
         head_end_group=spec.end_groups[0],
         tail_end_group=spec.end_groups[1],
         stereo_assignments=spec.stereo_assignments,
+        stereoregularity=spec.stereoregularity,
     )
     converted = system_to_rdkit_graph(system)
     mol = converted.mol
@@ -214,6 +215,7 @@ def normalize(spec: PolymerSpec):
         tuple(range(1, mol.GetNumAtoms() + 1)),
         architecture,
         tuple(blockers),
+        normalizer_version="island.j157-completion.topology.v1",
         rdkit_version=rdkit.__version__,
     )
     molecule(graph)

@@ -102,6 +102,18 @@ def _embed(mol, seed):
 
 
 def _check_stereo(mol, xyz):
+    from island.chemistry._graph_traversal import indexed_bonds
+
+    # With no declared tags/directions there are no stereo constraints to test.
+    # Avoid inferring all *potential*, unspecified centers in a huge aromatic graph.
+    if not any(
+        a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()
+    ) and not any(
+        b.GetStereo() not in (Chem.BondStereo.STEREONONE, Chem.BondStereo.STEREOANY)
+        or b.GetBondDir() != Chem.BondDir.NONE
+        for b in indexed_bonds(mol)
+    ):
+        return
     specified = Chem.StereoSpecified.Specified
     expected = {
         (s.type, s.centeredOn): s.descriptor

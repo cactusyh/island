@@ -31,6 +31,7 @@ __all__ = [
     "RDKitToSystemResult",
     "RepeatUnit",
     "RepeatUnitStereochemistry",
+    "StereoRegularity",
     "StereocenterInfo",
     "StereochemicalSequence",
     "SystemToRDKitResult",
@@ -48,6 +49,10 @@ __all__ = [
 
 
 def __getattr__(name: str) -> Any:
+    if name == "StereoRegularity":
+        from island.chemistry.stereoregularity import StereoRegularity
+
+        return StereoRegularity
     if name in _RDKIT_ADAPTER_EXPORTS:
         from island.chemistry import rdkit_adapter
 

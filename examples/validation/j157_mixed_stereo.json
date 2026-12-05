@@ -1,0 +1,21 @@
+{
+  "architecture": "copolymer",
+  "polymer": {
+    "repeat_units": {
+      "A": "*C[C@H](F)[C@@H](Cl)C*",
+      "B": "*C[C@H](O)[C@@H](Br)C*"
+    },
+    "sequence": ["A", "B", "A", "A", "B", "B"],
+    "end_groups": [null, null],
+    "stereoregularity": {
+      "mode": "syndiotactic",
+      "references": [["A", 2, "R"], ["A", 4, "S"], ["B", 2, "S"], ["B", 4, "R"]],
+      "axis": "repeat_type",
+      "coupling": "repeat",
+      "seed": 18
+    }
+  },
+  "conformation": {"method": "graph_templates"},
+  "forcefield": {"name": "gaff2", "charge": "gasteiger"},
+  "seed": 2026
+}

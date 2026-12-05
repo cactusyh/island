@@ -135,9 +135,21 @@ class PolymerSpec:
     crosslinks: tuple[Crosslink, ...] = ()
     periodic_topology: tuple[tuple[str, str], ...] = ()
     stereo_assignments: tuple[tuple[int, int, str], ...] = ()
+    stereoregularity: object | None = None
 
     def __post_init__(self):
         freeze_sequences(self)
+        if self.stereoregularity is not None:
+            from island.chemistry.stereoregularity import StereoRegularity
+
+            require(
+                isinstance(self.stereoregularity, StereoRegularity),
+                "invalid_stereoregularity_settings",
+            )
+            require(
+                not self.tacticity and not self.stereo_assignments,
+                "choose_stereoregularity_tacticity_or_explicit_assignments",
+            )
         require(
             type(self.degree_of_polymerization) is int
             and self.degree_of_polymerization > 0,

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
+from island.chemistry._graph_traversal import indexed_bonds
 from island.chemistry._rdkit_stereo import enforce_stored_cip_labels
 from island.chemistry.rdkit_graph import system_to_rdkit_graph
 from island.core import AtomSite, Coordinates, MolecularSystem, Topology
@@ -84,7 +85,7 @@ def from_rdkit(
         )
         point = conformer.GetAtomPosition(index)
         coordinates.set(site_id, [point.x, point.y, point.z])
-    for bond in mol.GetBonds():
+    for bond in indexed_bonds(mol):
         topology.add_bond(
             rdkit_to_site[bond.GetBeginAtomIdx()],
             rdkit_to_site[bond.GetEndAtomIdx()],

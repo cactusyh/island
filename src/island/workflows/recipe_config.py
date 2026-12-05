@@ -364,6 +364,10 @@ class PolymerRecipe:
                 )
             resolved.append(Branch(**b))
         branches = tuple(resolved)
+        if data.get("stereoregularity") is not None:
+            from island.chemistry.stereoregularity import StereoRegularity
+
+            data["stereoregularity"] = StereoRegularity(**data["stereoregularity"])
         spec = PolymerSpec(
             tuple(repeats.items()),
             dp,

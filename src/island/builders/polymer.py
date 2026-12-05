@@ -53,6 +53,7 @@ def build_polymer_from_sequence(
     head_end_group: str | None = None,
     tail_end_group: str | None = None,
     stereo_assignments: Sequence[tuple[int, int, str]] = (),
+    stereoregularity=None,
 ) -> MolecularSystem:
     """Build a finite linear polymer from an explicit repeat-unit sequence."""
     _validate_build_options(random_seed, chain_id, polymer_type)
@@ -76,6 +77,18 @@ def build_polymer_from_sequence(
         raise PolymerBuildError(
             f"Sequence references undefined repeat-unit types: {sorted(missing)}"
         )
+    generated_stereo = None
+    if stereoregularity is not None:
+        from island.chemistry.stereoregularity import assignments
+
+        if tacticity is not None or stereo_assignments:
+            raise PolymerBuildError(
+                "Choose stereoregularity, tacticity or explicit stereo_assignments"
+            )
+        generated_stereo = assignments(
+            library, polymer_sequence.identities, stereoregularity
+        )
+        stereo_assignments = generated_stereo
     stereochemical_sequence = prepare_stereochemical_sequence(
         library,
         polymer_sequence,
@@ -116,7 +129,9 @@ def build_polymer_from_sequence(
         ):
             atom.SetNumExplicitHs(atom.GetNumExplicitHs() + 1)
     try:
-        Chem.SanitizeMol(polymer)
+        from island.chemistry._sanitize import sanitize
+
+        polymer = sanitize(polymer)
     except Exception as error:
         raise PolymerBuildError(
             "The assembled head-to-tail polymer graph is chemically invalid"
@@ -227,6 +242,10 @@ def build_polymer_from_sequence(
             ],
             "convention": "final_graph_absolute_cip",
         }
+        if generated_stereo is not None:
+            from dataclasses import asdict
+
+            system.metadata["polymer"]["stereoregularity"] = asdict(stereoregularity)
     if stereochemical_sequence is not None:
         system.metadata["polymer"].update(
             {
@@ -280,6 +299,7 @@ def build_linear_polymer(
     assembly_seed: int | None = None,
     head_end_group: str | None = None,
     tail_end_group: str | None = None,
+    stereoregularity=None,
 ) -> MolecularSystem:
     """Build a finite linear homopolymer with ``dp`` total repeat units."""
     _validate_dp(dp)
@@ -302,6 +322,7 @@ def build_linear_polymer(
         assembly_seed=assembly_seed,
         head_end_group=head_end_group,
         tail_end_group=tail_end_group,
+        stereoregularity=stereoregularity,
     )
     system.metadata["polymer"]["source_psmiles"] = psmiles
     return system

@@ -14,6 +14,8 @@ Recipe 新增可选 `conformation`，贯穿独立链、混合物、长度分布�
 
 新增 `stereo_assignments: [[repeat_index, source_atom_index, "R"或"S"], ...]`，支持同一重复单元多个中心以及不同重复单元混合序列。两个索引均从零开始；原始原子索引包括 PSMILES 中的 `*`，但不能把 `*` 本身设为手性中心。声明的是封端后最终图的绝对 CIP 标签，与简写 `tacticity` 互斥。分支编辑改变已声明 CIP 时仍拒绝，不能凭输入标签冒称空间立体化学已保留。
 
+补完实现增加了 `polymer.stereoregularity`，支持混合重复单元和多个中心的声明式参考／交替／随机 CIP 模式；字段语义、独立随机种子和完整示例见 [规整度使用说明](j157_stereoregularity.md)。下述 34/36 结果保留为原始交付基线，补完后的冻结源码验收单独归档。
+
 ## 使用示例
 
 以下配置进入现有 recipe CLI/API：
@@ -47,7 +49,7 @@ Python 可直接使用 `island.conformations.grow_graph` 和 `GraphTemplateSetti
 
 ## 固定验收与复现
 
-脚本 [validate_j157.py](../scripts/validate_j157.py) 将图标准化与构象增长分别计时。几何面板为 PE、PEG、PEEK、PE–PEG 嵌段、梳形、星形，各 DP100/500/1000、种子 2026/2027，共 36 例。端基统一为甲基；星形的 DP 表示主链重复数，另有两条各含 DP 个 C 的臂，不把它当作与线性链相同总原子数。每例独立子进程，300 秒预算包含第二次完全重建和严格坐标比较。峰值 RSS 包括导入及重建。
+脚本 [validate_j157.py](../scripts/validate_j157.py) 将图标准化与构象增长分别计时。几何面板为 PE、PEG、PEEK、PE–PEG 嵌段、梳形、星形，各 DP100/500/1000、种子 2026/2027，共 36 例。端基统一为甲基；星形的 DP 表示主链重复数，另有两条各含 DP 个 C 的臂，不把它当作与线性链相同总原子数。每例独立子进程，300 秒预算包含在同一标准化分子上第二次完整构象增长和严格坐标比较。峰值 RSS 包括导入及重建。
 
 ```bash
 python scripts/validate_j157.py --output NEW_GEOMETRY_DIRECTORY

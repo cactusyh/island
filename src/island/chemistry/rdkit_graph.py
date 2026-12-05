@@ -56,7 +56,9 @@ def topology_to_rdkit_graph(
             editable.GetAtomWithIdx(site_to_rdkit[bond.site2]).SetIsAromatic(True)
     converted = editable.GetMol()
     try:
-        Chem.SanitizeMol(converted)
+        from island.chemistry._sanitize import sanitize
+
+        converted = sanitize(converted)
     except Exception as error:
         raise RDKitConversionError(
             "RDKit could not sanitize the converted molecular graph"

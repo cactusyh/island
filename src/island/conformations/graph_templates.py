@@ -17,6 +17,7 @@ import numpy as np
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
+from island.chemistry._graph_traversal import indexed_bonds
 from island.conformations.local_templates import _rotation_between
 from island.conformations.local_validation import transfer_fragment_chirality
 from island.conformations.random_walk import _axis_rotation
@@ -109,12 +110,10 @@ def exclusions(mol):
 
 def partition(mol):
     """Return fragments and their directed attachment ports in source atom order."""
-    # Reuse the sanitized source's ring cache. Rebuilding even a nonsymmetric
-    # cache forces downstream RDKit operations to symmetrize it again.
-    try:
-        mol.GetRingInfo().NumRings()
-    except RuntimeError:
-        Chem.GetSymmSSSR(mol)
+    from island.chemistry._sanitize import bridge_indices
+
+    # Cutting bridges requires no ring-basis calculation at all.
+    bridges = bridge_indices(mol)
     amide = Chem.MolFromSmarts("[C,S,P](=[O,S,N])-[N,O,S]")
     protected = {
         tuple(sorted((a, c)))
@@ -132,11 +131,11 @@ def partition(mol):
             i = parent[i]
         return i
 
-    for b in mol.GetBonds():
+    for b in indexed_bonds(mol):
         i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
         if (
             b.GetBondType() == Chem.BondType.SINGLE
-            and not b.IsInRing()
+            and b.GetIdx() in bridges
             and heavy_degree[i] > 1
             and heavy_degree[j] > 1
             and tuple(sorted((i, j))) not in protected
@@ -299,7 +298,7 @@ def validate_geometry(mol, xyz, scale):
     _check_stereo(mol, xyz)
     table = Chem.GetPeriodicTable()
     ratios = []
-    for b in mol.GetBonds():
+    for b in indexed_bonds(mol):
         i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
         reference = table.GetRcovalent(
             mol.GetAtomWithIdx(i).GetAtomicNum()

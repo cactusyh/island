@@ -47,6 +47,10 @@ def input_graph(record):
     p["repeat_units"] = tuple(map(tuple, p["repeat_units"]))
     p["branches"] = tuple(Branch(**r) for r in p.get("branches", ()))
     p["crosslinks"] = tuple(Crosslink(**r) for r in p.get("crosslinks", ()))
+    if p.get("stereoregularity") is not None:
+        from island.chemistry.stereoregularity import StereoRegularity
+
+        p["stereoregularity"] = StereoRegularity(**p["stereoregularity"])
     return normalize(PolymerSpec(**p))
 
 
