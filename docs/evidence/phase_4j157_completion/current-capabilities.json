@@ -1,0 +1,3307 @@
+{
+  "panel_sha256": "7181919642df7adc028f70fe0d95711c29130e68ca7b0a259a88bcccd2933456",
+  "linear_benchmark_kind": "historical_repeat_unit",
+  "current_graph_assignment": {
+    "groups": {
+      "fixed982:gaff": {
+        "attempted": 982,
+        "assigned": 982,
+        "native_matches": 982
+      },
+      "challenge:gaff": {
+        "attempted": 34,
+        "assigned": 29,
+        "native_matches": 29
+      },
+      "fixed982:gaff2": {
+        "attempted": 982,
+        "assigned": 982,
+        "native_matches": 982
+      },
+      "challenge:gaff2": {
+        "attempted": 34,
+        "assigned": 29,
+        "native_matches": 29
+      },
+      "fixed982:pcff": {
+        "attempted": 982,
+        "assigned": 940,
+        "native_matches": null
+      },
+      "challenge:pcff": {
+        "attempted": 34,
+        "assigned": 31,
+        "native_matches": null
+      },
+      "fixed982:opls": {
+        "attempted": 982,
+        "assigned": 708,
+        "native_matches": null
+      },
+      "challenge:opls": {
+        "attempted": 34,
+        "assigned": 27,
+        "native_matches": null
+      }
+    },
+    "models": {
+      "gaff": {
+        "model": {
+          "schema": 1,
+          "id": "radonpy:gaff",
+          "family": "gaff",
+          "native_field": "gaff",
+          "engine": "radonpy",
+          "profile": null,
+          "backend": null,
+          "charge_method": "gasteiger",
+          "domain": "Selected native library; the complete graph must pass assignment.",
+          "evidence": "native_source",
+          "references": [
+            "docs/reference_assignment_zh.md"
+          ],
+          "physical_validation": "system_and_state_dependent_unmeasured",
+          "default_pppm_accuracy": 1e-05
+        },
+        "source_sha256": {
+          "gaff.json": "4c782af57b61d12a1417e4d4d4f77d6328a0259497c4abde87a6f41677f2c148"
+        }
+      },
+      "gaff2": {
+        "model": {
+          "schema": 1,
+          "id": "radonpy:gaff2",
+          "family": "gaff2",
+          "native_field": "gaff2",
+          "engine": "radonpy",
+          "profile": null,
+          "backend": null,
+          "charge_method": "gasteiger",
+          "domain": "Selected native library; the complete graph must pass assignment.",
+          "evidence": "native_source",
+          "references": [
+            "docs/reference_assignment_zh.md"
+          ],
+          "physical_validation": "system_and_state_dependent_unmeasured",
+          "default_pppm_accuracy": 1e-05
+        },
+        "source_sha256": {
+          "gaff2.json": "a2716ac9326851578c866d56a1999bac3d98f59c1a7a5f12ab03eb1b05a38d75"
+        }
+      },
+      "pcff": {
+        "model": {
+          "schema": 1,
+          "id": "pcff-phosphate-typing-v1",
+          "family": "pcff",
+          "native_field": "pcff",
+          "engine": "emc",
+          "profile": "pcff-phosphate-typing-v1",
+          "backend": null,
+          "charge_method": "native source charges",
+          "domain": "Separates neutral P=O oxygen from anionic oxygen; complete P=O parameters remain missing. Inherited scopes apply; complete-graph assignment is required.",
+          "evidence": "source_typing_correction",
+          "references": [
+            "docs/phase_4j153.md"
+          ],
+          "physical_validation": "system_and_state_dependent_unmeasured",
+          "default_pppm_accuracy": 1e-05
+        },
+        "source_sha256": {
+          "cff/pcff/pcff.frc": "2062434258b762e624bba945ee27a6f20d25a112e439c73117fcfb778440255c",
+          "cff/pcff/pcff_templates.dat": "0bd5412dc247c70145e52f0a78a058a52ebfc8493c77e4fbd0affb3063e28c14"
+        }
+      },
+      "opls": {
+        "model": {
+          "schema": 1,
+          "id": "opls-tertiary-carbamate-research-v1",
+          "family": "opls",
+          "native_field": "opls/2024/opls-aa",
+          "engine": "emc",
+          "profile": "opls-tertiary-carbamate-research-v1",
+          "backend": null,
+          "charge_method": "native source charges",
+          "domain": "Neutral acyclic O-alkyl N,N-dialkyl carbamates with saturated N-alpha substituents. Inherited scopes apply; complete-graph assignment is required.",
+          "evidence": "source_class_charge_reconstruction",
+          "references": [
+            "docs/phase_4j154c.md"
+          ],
+          "physical_validation": "system_and_state_dependent_unmeasured",
+          "default_pppm_accuracy": 1e-05
+        },
+        "source_sha256": {
+          "opls/2024/opls-aa.define": "ad94996fb33f437053b46c42af192987e435fdfdad14106a37c216805e48a922",
+          "opls/2024/opls-aa.prm": "1b342a07994a816a199f0218a77afac67792d4f55c7eaa51f687d6527a67a7de",
+          "opls/2024/opls-aa.top": "65f1a0c26c3b0ed795306cae1743a236753cd46d95714229988bcc8d0095ce9e"
+        }
+      }
+    },
+    "binding_sha256": "d4b944fba0437e7b20b33b72e802856eebcb29e99f881db15506c5484fb5f87f",
+    "input_contract": "H-capped DP4 fixed982 and separately defined challenge34 graphs",
+    "source_sha256": {
+      "phase_4j156/summary.json.gz": "c2a6c918391ab2100dc054128c32c53cc285166751f51afb44e25f16a5fcda41",
+      "phase_4j156/manifest.json.gz": "a495d479b2aa4ef7dcac9ad6930d67f3ee7855577f6d80c4f372263c4907c11d"
+    },
+    "missing_terms": [
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "o2e"
+        ],
+        "affected_cases": 32,
+        "affected_unique_graphs": 32,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "benzoxazine"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "hemiaminal"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "oxazolidine"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1112"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1133"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI310"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI311"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI312"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI313"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI314"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI315"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI371"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI405"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI869"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI875"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI886"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI890"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI897"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI925"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI935"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI977"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "Krytox"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "MolA"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "MolB"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "MolC"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "MolD"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "MolE"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "PFDiglyme"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "PFTriglyme"
+          },
+          {
+            "panel": "pfpe_reference9",
+            "id": "Zdol"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "pfpe-new-length"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "zdol-new-length"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "p=",
+          "o="
+        ],
+        "affected_cases": 25,
+        "affected_unique_graphs": 22,
+        "cases": [
+          {
+            "panel": "challenge34",
+            "id": "phosphoester-H"
+          },
+          {
+            "panel": "challenge34",
+            "id": "phosphoester-methyl"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1009"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1010"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1011"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1051"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1052"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1053"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1054"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1055"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1058"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1059"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI380"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI381"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI382"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "PI1011"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "PI380"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "PI381"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "dimethyl-methylphosphonate"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "ethyl-diphenylphosphine-oxide"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "methylphosphonic-acid"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "triethyl-phosphate"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "trimethyl-phosphate"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "trimethylphosphine-oxide"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "triphenylphosphine-oxide"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "c_2",
+          "na"
+        ],
+        "affected_cases": 17,
+        "affected_unique_graphs": 17,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "DP1-explicit-head-methyl"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP1-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP2-explicit-head-methyl"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP2-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP4-explicit-head-methyl"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP4-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP6-explicit-head-methyl"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP6-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "aryl-O-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "block-BBAA"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "branched-head-methyl"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "diethyl-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "diisopropyl-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "dimethyl-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "methyl-ethyl-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "methyl-isopropyl-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "tertbutyl-O-carbamate"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c3oe",
+          "o2h"
+        ],
+        "affected_cases": 11,
+        "affected_unique_graphs": 11,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "secondary-acid"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "tertiary-acid"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI659"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI660"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI661"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI662"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI663"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI664"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI665"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI931"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI947"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "n3",
+          "c4"
+        ],
+        "affected_cases": 9,
+        "affected_unique_graphs": 9,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "DP1-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP2-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP4-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP6-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "aryl-N-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "aryl-O-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "benzoxazine"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "hemiaminal"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "oxazolidine"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "o2h",
+          "c3oe"
+        ],
+        "affected_cases": 7,
+        "affected_unique_graphs": 7,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "DP1-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP2-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP4-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP6-original-H"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI656"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI657"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI658"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "f1",
+          "c4",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 7,
+        "affected_unique_graphs": 7,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI278"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI346"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI349"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI350"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI351"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI352"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI353"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 6,
+        "affected_unique_graphs": 6,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI137"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI215"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI237"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI679"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI680"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI788"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3oe",
+          "c4",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 6,
+        "affected_unique_graphs": 6,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI346"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI349"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI350"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI351"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI352"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI353"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c3oe",
+          "n3"
+        ],
+        "affected_cases": 5,
+        "affected_unique_graphs": 5,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "DP1-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP2-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP4-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "DP6-original-H"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "aryl-O-carbamate"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "cl1"
+        ],
+        "affected_cases": 5,
+        "affected_unique_graphs": 5,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI433"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI434"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI511"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI514"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI832"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3oam",
+          "n3am1",
+          "c4"
+        ],
+        "affected_cases": 5,
+        "affected_unique_graphs": 5,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI594"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI764"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI765"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI767"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI94"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "f1",
+          "c4",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 5,
+        "affected_unique_graphs": 5,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI429"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI430"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI431"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI435"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI436"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3=",
+          "c3=",
+          "c3="
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 4,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI50"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI73"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI866"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI868"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "o2p"
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 4,
+        "cases": [
+          {
+            "panel": "phosphorus23",
+            "id": "dimethyl-phosphate-anion"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "methyl-phosphate-dianion"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "trimethyl-phosphate"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "phosphate-mixed-counterion"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3oam",
+          "n3am0",
+          "c4"
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 4,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI155"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI156"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI735"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI95"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "n3",
+          "c4n",
+          "c4oe",
+          "o2e"
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 4,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "aminoether"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "methyl-morpholine"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI146"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI219"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "c",
+          "sf"
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 4,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI826"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI853"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI926"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI927"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "s2",
+          "c4s",
+          "c4s",
+          "s2"
+        ],
+        "affected_cases": 4,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "challenge34",
+            "id": "polythioether-H"
+          },
+          {
+            "panel": "challenge34",
+            "id": "polythioether-methyl"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI553"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "thioether-block"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "n3"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "tertiary-acid"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1133"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI400"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "o2s"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI432"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI433"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI434"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3ab",
+          "c3a",
+          "o2e"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1031"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1036"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3ab",
+          "c3a",
+          "o2e"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1031"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1036"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "n3",
+          "c4n",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI108"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI109"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI454"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "na",
+          "c_2"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "aryl-N-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "cyclic-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "tertiary-acid"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "p=",
+          "o-"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "phosphorus23",
+            "id": "dimethyl-phosphate-anion"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "methyl-phosphate-dianion"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "phosphate-mixed-counterion"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c_1",
+          "o_2",
+          "c",
+          "f"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 3,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI432"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI433"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI434"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "p=",
+          "na"
+        ],
+        "affected_cases": 3,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI381"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI382"
+          },
+          {
+            "panel": "phosphorus23",
+            "id": "PI381"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3=",
+          "c4",
+          "c3oe"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI268"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI843"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3=",
+          "c4oe",
+          "o2e"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI279"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI303"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3ab",
+          "c3a",
+          "c4f"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI954"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI967"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "n3h"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1132"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI400"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "n3",
+          "c3oe"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "aryl-N-carbamate"
+          },
+          {
+            "panel": "carbamate32",
+            "id": "tertiary-acid"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "o2s",
+          "c4o2"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI849"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI850"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3=",
+          "c3=",
+          "c4",
+          "c3oe"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI268"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI843"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3=",
+          "c4",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI268"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI843"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3ab",
+          "c3a",
+          "c4f"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI954"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI967"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4o",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI907"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI909"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3a",
+          "c4f",
+          "f1"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI954"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI967"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3ab",
+          "c3a",
+          "c4f"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI954"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI967"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3o",
+          "c4",
+          "c4n",
+          "n3"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI158"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI219"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3o",
+          "c4",
+          "c4n",
+          "n3h"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "prospective_architectures",
+            "id": "amide-block"
+          },
+          {
+            "panel": "prospective_architectures",
+            "id": "amide-sequence"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3oe",
+          "c4",
+          "c3=",
+          "h1="
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI268"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI843"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "f1",
+          "c4",
+          "c4oe",
+          "o2e"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI376"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI908"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "n3am1",
+          "c4",
+          "c4",
+          "n3am1"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI594"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI764"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "o=",
+          "p="
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1056"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1057"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c_1",
+          "o_2",
+          "coh",
+          "oc"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 2,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI849"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI850"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "s2",
+          "c4s",
+          "c4s",
+          "s2h"
+        ],
+        "affected_cases": 2,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "challenge34",
+            "id": "polythioether-H"
+          },
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI553"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c2n",
+          "c4nn",
+          "c3oe"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI238"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3=",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI427"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3ab",
+          "c3a",
+          "c3ab"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "angle",
+        "types": [
+          "c3ab",
+          "c3a",
+          "o2hh"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c3=",
+          "c3o"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI774"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c3=",
+          "c3oam"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI773"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "c2n"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI487"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "s2h"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI552"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "s4"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI853"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "n3h",
+          "c4"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI1130"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "o2e",
+          "c4"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI876"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "charge_increment",
+        "types": [
+          "s2",
+          "c4"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI552"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "br1",
+          "c4br",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI451"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c2n",
+          "c4nn",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI238"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3ab",
+          "c3a",
+          "c3ab"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3ab",
+          "c3a",
+          "o2hh"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3o",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI223"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c3o",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI857"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI220"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4",
+          "c4",
+          "n3o2"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI222"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4",
+          "c4o",
+          "o2h"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI896"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3a",
+          "c4oe",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI908"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3a",
+          "c3ab",
+          "c3ab"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3a",
+          "o2hh",
+          "h1o"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c3ab",
+          "c3ab",
+          "c3a",
+          "o2hh"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI530"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c4",
+          "c3o",
+          "c4",
+          "f1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI320"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c4",
+          "c4",
+          "c4",
+          "n3o2"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI222"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c4",
+          "c4s",
+          "s3",
+          "c4s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c4oe",
+          "c4s",
+          "s3",
+          "c4s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "c4s",
+          "s3",
+          "c4s",
+          "h1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "cl1",
+          "c4cl",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI372"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "cl1",
+          "c4cl",
+          "c4",
+          "o2h"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI526"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "h1",
+          "c4",
+          "c4s",
+          "s3"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "h1",
+          "c4s",
+          "s3",
+          "o1s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "h1co",
+          "c3o",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI590"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "h1co",
+          "c4oe",
+          "c4s",
+          "s3"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "n3h",
+          "c4n",
+          "c4oe",
+          "o2e"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "morpholine"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "o2e",
+          "c4oe",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI548"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "o2e",
+          "c4oe",
+          "c3oh",
+          "o2ha"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI548"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "o2h",
+          "c4",
+          "c3oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI590"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "o2s",
+          "c3oe",
+          "c4oe",
+          "o2s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI590"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls",
+        "kind": "torsion",
+        "types": [
+          "o2s",
+          "c4oe",
+          "c4s",
+          "s3"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "opls",
+        "model_key": "opls_phosphate",
+        "kind": "charge_increment",
+        "types": [
+          "c4",
+          "o2p"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "phosphorus23",
+            "id": "trimethyl-phosphate"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "c-",
+          "o_2"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI888"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "c_2",
+          "n4"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "carbamate32",
+            "id": "charged-carbamate"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "p=",
+          "s"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "phosphorus23",
+            "id": "trimethylphosphine-sulfide"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "charge_increment",
+        "types": [
+          "s",
+          "o="
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI486"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c=2",
+          "c",
+          "o_2",
+          "c_1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI427"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c=2",
+          "c",
+          "oz",
+          "cz"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI885"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c_0",
+          "c",
+          "o_2",
+          "c_1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI857"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c_0",
+          "c1",
+          "o_2",
+          "c_1"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI590"
+          }
+        ]
+      },
+      {
+        "family": "pcff",
+        "model_key": "pcff",
+        "kind": "torsion",
+        "types": [
+          "c_2",
+          "o_2",
+          "c",
+          "cp"
+        ],
+        "affected_cases": 1,
+        "affected_unique_graphs": 1,
+        "cases": [
+          {
+            "panel": "fixed982_dp4",
+            "id": "PI660"
+          }
+        ]
+      }
+    ],
+    "missing_terms_scope": "all J156 panels; backend-reported, not exhaustive",
+    "md": "unmeasured",
+    "physical_validation": "unmeasured"
+  },
+  "current_graph_assignment_source": "phase_4j156/summary.json.gz",
+  "linear": {
+    "gaff": {
+      "total": 1077,
+      "assigned": 1077,
+      "strict": 1077
+    },
+    "gaff2": {
+      "total": 1077,
+      "assigned": 1077,
+      "strict": 1077
+    },
+    "opls": {
+      "total": 982,
+      "assigned": 270,
+      "strict": 262
+    },
+    "opls/2024/opls-aa": {
+      "total": 982,
+      "assigned": 205,
+      "strict": 205
+    },
+    "pcff": {
+      "total": 982,
+      "assigned": 678,
+      "strict": 646
+    },
+    "opls/2012/opls-ua": {
+      "total": 13,
+      "assigned": 13,
+      "strict": 13
+    },
+    "pcff_ore": {
+      "total": 12,
+      "assigned": 12,
+      "strict": 12
+    },
+    "opls/2012/opls-aa": {
+      "total": 1,
+      "assigned": 1,
+      "strict": 1
+    },
+    "opls/2024/opls-ua": {
+      "total": 1,
+      "assigned": 1,
+      "strict": 1
+    }
+  },
+  "published_positive": {
+    "total": 611,
+    "assigned": 611
+  },
+  "missing_increments": {
+    "opls/2024/opls-aa": {
+      "c4,o2e": 111,
+      "c3as,c4oe": 24,
+      "c4,o2s": 169,
+      "c4,n3": 5,
+      "c4n,n3am0": 1,
+      "c4,h1co": 85,
+      "c3oe,o2e": 44,
+      "c3oe,c4cl": 1,
+      "c4,cl1": 6,
+      "c4n,n3am1": 5,
+      "c3oh,o2s": 35,
+      "c4,s2": 1,
+      "c3oe,o2h": 12,
+      "c3am,n3": 1,
+      "c3=,c3am": 1,
+      "c3=,c3o": 1,
+      "c4o2,o2s": 2,
+      "c4,s4": 1,
+      "c3oh,c4n": 1,
+      "c3aso,c3aso": 1,
+      "c4,n3h": 1
+    },
+    "opls": {
+      "c4,o2e": 119,
+      "c4,o2s": 169,
+      "c4,n3": 5,
+      "c4n,n3am0": 1,
+      "c4,h1co": 85,
+      "c4,cl1": 6,
+      "c4n,n3am1": 5,
+      "c2n,c4": 1,
+      "c3oh,o2s": 35,
+      "c4,s2": 1,
+      "c3oe,o2h": 12,
+      "c3oam,n3": 1,
+      "c3=,c3oam": 1,
+      "c3=,c3o": 1,
+      "c4o2,o2s": 2,
+      "c4,s4": 1,
+      "c3aso,c3aso": 1,
+      "c4,n3h": 1
+    },
+    "pcff": {
+      "c_1,na": 232,
+      "o=,p=": 13,
+      "o-,p=": 2,
+      "na,p=": 2,
+      "o=,s": 1,
+      "c_2,na": 8,
+      "cz,o_1": 1,
+      "cz,o_2": 1,
+      "c,sf": 4,
+      "c-,o_2": 1
+    }
+  },
+  "fixed_graph_md": [
+    {
+      "run": "ether_block_pcff",
+      "field": "pcff",
+      "input_atom_count": 40,
+      "lammps_particle_count": 40,
+      "coordinate_source": "input_3d",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 313.7746698111512,
+      "final_potential_kcal_mol": 6.199956946312937
+    },
+    {
+      "run": "ether_block_opls_2012_opls-aa",
+      "field": "opls/2012/opls-aa",
+      "input_atom_count": 40,
+      "lammps_particle_count": 40,
+      "coordinate_source": "input_3d",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 257.741516002419,
+      "final_potential_kcal_mol": 37.92241806156799
+    },
+    {
+      "run": "ether_block_opls_2024_opls-ua",
+      "field": "opls/2024/opls-ua",
+      "input_atom_count": 40,
+      "lammps_particle_count": 14,
+      "coordinate_source": "input_3d",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 310.7549187543869,
+      "final_potential_kcal_mol": 13.72672019550856
+    },
+    {
+      "run": "styrene_block_pcff",
+      "field": "pcff",
+      "input_atom_count": 58,
+      "lammps_particle_count": 58,
+      "coordinate_source": "input_3d",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 271.9784441499146,
+      "final_potential_kcal_mol": 37.47347706144305
+    },
+    {
+      "run": "styrene_block_opls_2024_opls-aa",
+      "field": "opls/2024/opls-aa",
+      "input_atom_count": 58,
+      "lammps_particle_count": 58,
+      "coordinate_source": "input_3d",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 283.3734243396834,
+      "final_potential_kcal_mol": 59.77374839119842
+    },
+    {
+      "run": "ethyl_branch_pcff",
+      "field": "pcff",
+      "input_atom_count": 32,
+      "lammps_particle_count": 32,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 315.145426576448,
+      "final_potential_kcal_mol": 13.46196780808346
+    },
+    {
+      "run": "ethyl_branch_opls_2024_opls-aa",
+      "field": "opls/2024/opls-aa",
+      "input_atom_count": 32,
+      "lammps_particle_count": 32,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 284.9069864512595,
+      "final_potential_kcal_mol": 28.47161136241829
+    },
+    {
+      "run": "ethyl_branch_opls_2024_opls-ua",
+      "field": "opls/2024/opls-ua",
+      "input_atom_count": 32,
+      "lammps_particle_count": 10,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 394.4376566444993,
+      "final_potential_kcal_mol": 5.477283131020947
+    },
+    {
+      "run": "branched_styrene_block_pcff",
+      "field": "pcff",
+      "input_atom_count": 73,
+      "lammps_particle_count": 73,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 336.781273112942,
+      "final_potential_kcal_mol": 39.12334664580144
+    },
+    {
+      "run": "branched_styrene_block_opls_2024_opls-aa",
+      "field": "opls/2024/opls-aa",
+      "input_atom_count": 73,
+      "lammps_particle_count": 73,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 320.9424936441753,
+      "final_potential_kcal_mol": 78.47737539387312
+    },
+    {
+      "run": "dp40_styrene_block_pcff",
+      "field": "pcff",
+      "input_atom_count": 342,
+      "lammps_particle_count": 342,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 304.1337310081774,
+      "final_potential_kcal_mol": 188.1395516687577
+    },
+    {
+      "run": "dp40_styrene_block_opls_2024_opls-aa",
+      "field": "opls/2024/opls-aa",
+      "input_atom_count": 342,
+      "lammps_particle_count": 342,
+      "coordinate_source": "etkdg",
+      "steps": 20000,
+      "time_fs": 10000.0,
+      "frames": 21,
+      "final_temperature_K": 284.5332719584617,
+      "final_potential_kcal_mol": 361.3902891475728
+    }
+  ],
+  "md_runs_by_architecture": {
+    "block": 7,
+    "branch": 3,
+    "branched_block": 2
+  },
+  "periodic_epoxy": [
+    {
+      "dgeba": 4,
+      "pacm": 2,
+      "seed": 41,
+      "statistics": {
+        "epoxy_conversion": 0.75,
+        "amine_h_conversion": 0.75,
+        "primary": 1,
+        "secondary": 0,
+        "tertiary": 3,
+        "remaining_epoxides": 2,
+        "crosslinks": 6,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 1,
+        "dangling_monomers": 2,
+        "strand_lengths_monomer_bonds": [
+          1,
+          2,
+          3
+        ],
+        "heavy_terminal_sites": 15,
+        "closure_vectors": [
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ]
+        ],
+        "winding_rank": 1,
+        "volume_A3": 3785.6444179171012,
+        "density_g_cm3": 0.7818364510297979
+      }
+    },
+    {
+      "dgeba": 4,
+      "pacm": 2,
+      "seed": 173,
+      "statistics": {
+        "epoxy_conversion": 0.875,
+        "amine_h_conversion": 0.875,
+        "primary": 0,
+        "secondary": 1,
+        "tertiary": 3,
+        "remaining_epoxides": 1,
+        "crosslinks": 7,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 2,
+        "dangling_monomers": 1,
+        "strand_lengths_monomer_bonds": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "heavy_terminal_sites": 15,
+        "closure_vectors": [
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            -1
+          ]
+        ],
+        "winding_rank": 2,
+        "volume_A3": 3141.896450838235,
+        "density_g_cm3": 0.942028116736766
+      }
+    },
+    {
+      "dgeba": 4,
+      "pacm": 2,
+      "seed": 2026,
+      "statistics": {
+        "epoxy_conversion": 0.875,
+        "amine_h_conversion": 0.875,
+        "primary": 0,
+        "secondary": 1,
+        "tertiary": 3,
+        "remaining_epoxides": 1,
+        "crosslinks": 7,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 2,
+        "dangling_monomers": 1,
+        "strand_lengths_monomer_bonds": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "heavy_terminal_sites": 15,
+        "closure_vectors": [
+          [
+            -1,
+            0,
+            0
+          ]
+        ],
+        "winding_rank": 1,
+        "volume_A3": 3177.671988461503,
+        "density_g_cm3": 0.931422376920049
+      }
+    },
+    {
+      "dgeba": 8,
+      "pacm": 4,
+      "seed": 41,
+      "statistics": {
+        "epoxy_conversion": 0.75,
+        "amine_h_conversion": 0.75,
+        "primary": 2,
+        "secondary": 0,
+        "tertiary": 6,
+        "remaining_epoxides": 4,
+        "crosslinks": 12,
+        "largest_component_atom_fraction": 0.6762589928057554,
+        "monomer_cycle_rank": 2,
+        "dangling_monomers": 4,
+        "strand_lengths_monomer_bonds": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          4
+        ],
+        "heavy_terminal_sites": 30,
+        "closure_vectors": [
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ]
+        ],
+        "winding_rank": 1,
+        "volume_A3": 6443.542194285327,
+        "density_g_cm3": 0.9186732102693453
+      }
+    },
+    {
+      "dgeba": 8,
+      "pacm": 4,
+      "seed": 173,
+      "statistics": {
+        "epoxy_conversion": 0.9375,
+        "amine_h_conversion": 0.9375,
+        "primary": 0,
+        "secondary": 1,
+        "tertiary": 7,
+        "remaining_epoxides": 1,
+        "crosslinks": 15,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 4,
+        "dangling_monomers": 1,
+        "strand_lengths_monomer_bonds": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "heavy_terminal_sites": 31,
+        "closure_vectors": [
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "winding_rank": 2,
+        "volume_A3": 6176.979903535934,
+        "density_g_cm3": 0.9583177678369222
+      }
+    },
+    {
+      "dgeba": 8,
+      "pacm": 4,
+      "seed": 2026,
+      "statistics": {
+        "epoxy_conversion": 0.8125,
+        "amine_h_conversion": 0.8125,
+        "primary": 0,
+        "secondary": 3,
+        "tertiary": 5,
+        "remaining_epoxides": 3,
+        "crosslinks": 13,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 2,
+        "dangling_monomers": 3,
+        "strand_lengths_monomer_bonds": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "heavy_terminal_sites": 29,
+        "closure_vectors": [
+          [
+            -1,
+            1,
+            -2
+          ],
+          [
+            1,
+            -1,
+            2
+          ],
+          [
+            1,
+            -1,
+            2
+          ],
+          [
+            1,
+            -1,
+            2
+          ]
+        ],
+        "winding_rank": 1,
+        "volume_A3": 8714.150326862433,
+        "density_g_cm3": 0.6792985398567744
+      }
+    },
+    {
+      "dgeba": 4,
+      "pacm": 3,
+      "seed": 41,
+      "statistics": {
+        "epoxy_conversion": 1.0,
+        "amine_h_conversion": 0.6666666666666667,
+        "primary": 1,
+        "secondary": 2,
+        "tertiary": 3,
+        "remaining_epoxides": 0,
+        "crosslinks": 8,
+        "largest_component_atom_fraction": 1.0,
+        "monomer_cycle_rank": 2,
+        "dangling_monomers": 1,
+        "strand_lengths_monomer_bonds": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "heavy_terminal_sites": 17,
+        "closure_vectors": [
+          [
+            0,
+            1,
+            -2
+          ],
+          [
+            0,
+            -1,
+            2
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "winding_rank": 2,
+        "volume_A3": 2961.6734201393274,
+        "density_g_cm3": 1.1172987794432205
+      }
+    }
+  ]
+}

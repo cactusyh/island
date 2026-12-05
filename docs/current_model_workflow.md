@@ -13,6 +13,8 @@ python -m island.forcefields.models doctor gaff2 --charge gasteiger \
 
 `doctor` 发现 Python 模块和可执行文件，报告分配与模拟所需依赖是否找到。实际引擎功能、源文件版本与化学范围由后续预检和运行核验。量化电荷方法还依赖对应 Psi4 等计算环境，LigParGen/BOSS 需要其既有显式来源配置。
 
+有限链可显式选择 `conformation.method: graph_templates`，并在 `polymer.stereoregularity` 中声明混合重复单元的多中心 CIP 模式。见 [J157 补完验收](phase_4j157_completion.md)和[字段与示例](j157_stereoregularity.md)。这类初始构象仍需后续装箱、最小化和平衡。
+
 四类力场使用同一套 `forcefield` 配置。
 
 | 选择 | JSON 配置示例 |

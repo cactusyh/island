@@ -1,0 +1,56 @@
+..........................F..........................................................................................................             [100%]
+======================================================================= FAILURES ========================================================================
+___________________________________________________ test_failure_record_and_schema2_geometry_settings ___________________________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-287/test_failure_record_and_schema0')
+
+    def test_failure_record_and_schema2_geometry_settings(tmp_path):
+        data = recipe()
+        data["conformation"] = {
+            "method": "graph_templates",
+            "settings": {"max_fragment_atoms": 1},
+        }
+        cfg = PolymerRecipe.from_dict(data)
+        with pytest.raises(ValueError, match="exceeds"):
+            _build_chain(cfg, tmp_path)
+        import json
+    
+        assert (
+            json.loads((tmp_path / "conformation.json").read_text())["status"] == "failed"
+        )
+        data = {
+            "schema": 2,
+            "components": [{"name": "PE", "count": 1, "polymer": recipe()["polymer"]}],
+            "forcefield": recipe()["forcefield"],
+            "conformation": {"method": "graph_templates"},
+        }
+>       parsed = PolymerRecipe.from_dict(data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_phase_4j157.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../install-env/lib/python3.11/site-packages/island/workflows/recipe_config.py:272: in from_dict
+    value = normalize_material(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+../install-env/lib/python3.11/site-packages/island/workflows/material_input.py:44: in normalize_material
+    from island.epoxy.chemistry import AMINE, SILANE, THIOL
+../install-env/lib/python3.11/site-packages/island/epoxy/__init__.py:3: in <module>
+    from .cure import CureConfig, run_cure
+../install-env/lib/python3.11/site-packages/island/epoxy/cure.py:18: in <module>
+    from .network import bond_images, image, select, statistics
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """Periodic candidate search, integer cycle closure, and functional-group statistics."""
+    
+    from collections import Counter
+    from dataclasses import asdict
+    
+    import numpy as np
+    from rdkit import Chem
+>   from scipy.spatial import cKDTree
+E   ModuleNotFoundError: No module named 'scipy'
+
+../install-env/lib/python3.11/site-packages/island/epoxy/network.py:8: ModuleNotFoundError
+================================================================ short test summary info ================================================================
+FAILED tests/test_phase_4j157.py::test_failure_record_and_schema2_geometry_settings - ModuleNotFoundError: No module named 'scipy'
+1 failed, 132 passed in 5.95s

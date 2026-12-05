@@ -15,7 +15,7 @@ timeouts and source-bound results for continuation. The complete J156 run record
 assignments on the fixed H-capped DP4 panel with explicitly selected models.
 [Benchmark workflow](docs/benchmark_workflow.md) · [J156 results and limits](docs/phase_4j156.md)
 
-Finite recipes can opt into local graph templates with bounded self-avoiding growth, star/comb anchors and explicit multi-center stereochemistry. The J157 geometry panel passes 34/36 cases through DP1000; two PEEK DP1000 cases exceed the time budget. Four-field short-MD results distinguish native OPLS failures from explicit extensions. [J157 usage, results and limits](docs/phase_4j157.md)
+Finite recipes can opt into local graph templates with bounded self-avoiding growth, star/comb anchors and declarative mixed-repeat, multi-center CIP patterns. J157 completion passes all 36 fixed geometry cases through DP1000, including the two formerly timed-out PEEK cases, on a frozen source snapshot. Native short MD remains 14/16 with two explicit OPLS-extension successes reported separately. [J157 completion and evidence](docs/phase_4j157_completion.md) · [Stereoregularity](docs/j157_stereoregularity.md) · [J158 execution plan](docs/j158_execution_plan.md)
 
 ```sh
 python -m island.forcefields.models list

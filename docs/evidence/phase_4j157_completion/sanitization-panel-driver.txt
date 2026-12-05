@@ -1,0 +1,54 @@
+import csv
+import gzip
+import hashlib
+import importlib.util
+import json
+import sys
+import time
+from pathlib import Path
+
+import rdkit
+from rdkit import Chem
+
+from island.chemistry import _sanitize
+from island.forcefields.assignment_core.schema import PolymerSpec
+from island.forcefields.assignment_core.topology import molecule, normalize
+
+source = Path('/tmp/island-j157-final/source')
+panel = source / 'docs/evidence/reference_assignment.csv.gz'
+spec = importlib.util.spec_from_file_location('chemical_oracle', source / 'tests/test_phase_4j157_completion.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with gzip.open(panel, 'rt') as handle:
+    inputs = [r for r in csv.DictReader(handle) if r['field'] == 'opls']
+assert len(inputs) == len({r['id'] for r in inputs}) == 982
+rows = []
+started = time.monotonic()
+for raw in inputs:
+    row = {'id': raw['id'], 'psmiles': raw['psmiles'], 'status': 'failed'}
+    try:
+        # Build with the official sanitization path; force the optimized path
+        # only for its comparison with the same independently sanitized graph.
+        _sanitize.MIN_ATOMS = 10**9
+        graph = molecule(normalize(PolymerSpec((('A', raw['psmiles']),), 4)))
+        smiles = Chem.MolToSmiles(Chem.RemoveHs(graph), isomericSmiles=True)
+        untouched = Chem.MolFromSmiles(smiles, sanitize=False)
+        reference = Chem.Mol(untouched)
+        Chem.SanitizeMol(reference)
+        _sanitize.MIN_ATOMS = 0
+        optimized = _sanitize.sanitize(Chem.Mol(untouched))
+        assert module.chemical_snapshot(optimized) == module.chemical_snapshot(reference)
+        assert Chem.MolToSmiles(optimized) == Chem.MolToSmiles(reference)
+        row.update(status='passed', atoms=reference.GetNumAtoms(),
+                   decomposable=_sanitize._can_decompose(untouched))
+    except Exception as exc:
+        row.update(error_type=type(exc).__name__, error=str(exc))
+    rows.append(row)
+result = {'scope': 'H-capped DP4 fixed982; chemical equivalence only, no force-field/MD claim',
+          'rdkit': rdkit.__version__, 'source_commit': 'd1d869a7d1b374cd1ae3e571b15e3884294b4073',
+          'panel_sha256': hashlib.sha256(panel.read_bytes()).hexdigest(),
+          'seconds': time.monotonic()-started,
+          'passed': sum(r['status'] == 'passed' for r in rows), 'total': len(rows), 'rows': rows}
+Path('/tmp/island-j157-final/sanitization-panel.json').write_text(json.dumps(result, indent=2)+'\n')
+print(json.dumps({k:v for k,v in result.items() if k != 'rows'}))
+sys.exit(result['passed'] != result['total'])

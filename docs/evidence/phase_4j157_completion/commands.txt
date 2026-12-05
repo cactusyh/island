@@ -1,0 +1,32 @@
+# geometry
+cd /tmp/island-j157-final/source
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/island-j157-final/source/src:/tmp/island-j157-final/source python scripts/validate_j157.py --output /tmp/island-j157-final/geometry > /tmp/island-j157-final/geometry.log 2>&1
+
+# native-md
+cd /tmp/island-j157-final/source
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/island-j157-final/source/src:/tmp/island-j157-final/source OMPI_MCA_btl=self,tcp OMPI_MCA_pml=ob1 UCX_TLS=tcp,self /tmp/island-j155/clean-env/bin/python scripts/validate_j157.py --md --output /tmp/island-j157-final/native-md --lammps /inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp --packmol /inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol > /tmp/island-j157-final/native-md.log 2>&1
+
+# extended-md
+cd /tmp/island-j157-final/source
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/island-j157-final/source/src:/tmp/island-j157-final/source OMPI_MCA_btl=self,tcp OMPI_MCA_pml=ob1 UCX_TLS=tcp,self /tmp/island-j155/clean-env/bin/python scripts/validate_j157.py --md --opls-model opls-polymer-v3 --kinds block comb --output /tmp/island-j157-final/extended-md --lammps /inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp --packmol /inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol > /tmp/island-j157-final/extended-md.log 2>&1
+
+# integration
+cd /tmp/island-j157-final/source
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/island-j157-final/source/src:/tmp/island-j157-final/source OMPI_MCA_btl=self,tcp OMPI_MCA_pml=ob1 UCX_TLS=tcp,self ISLAND_ASSIGNMENT_LAMMPS=/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/radonpy/bin/lmp ISLAND_PACKMOL=/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/packmol/packmol /tmp/island-j155/clean-env/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/island-j157-final/integration.xml tests/test_phase_4j157.py tests/test_phase_4j157_completion.py tests/test_polymer_builder.py tests/test_polymer_termination.py tests/test_local_template_conformations.py tests/test_stereochemistry.py tests/test_phase_4j106.py tests/test_phase_4j111.py tests/test_topology.py tests/test_phase_4j109.py tests/test_phase_4j105.py tests/test_phase_4j155.py tests/test_phase_4j98.py > /tmp/island-j157-final/integration.log 2>&1
+
+# ruff (final checkout)
+/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/island/bin/python -m ruff check scripts/archive_j157.py scripts/validate_j157.py src/island/builders/polymer.py src/island/chemistry/__init__.py src/island/chemistry/_graph_traversal.py src/island/chemistry/_sanitize.py src/island/chemistry/_stereo_transfer.py src/island/chemistry/rdkit_adapter.py src/island/chemistry/rdkit_graph.py src/island/chemistry/stereoregularity.py src/island/conformations/graph_templates.py src/island/epoxy/__init__.py src/island/forcefields/_emc_graph_input.py src/island/forcefields/assignment_core/schema.py src/island/forcefields/assignment_core/topology.py src/island/forcefields/capabilities.py src/island/forcefields/chemical_gaps.py src/island/workflows/recipe_config.py tests/test_phase_4j157_completion.py tests/test_phase_4j98.py
+
+# format (final checkout)
+/inspire/ssd/project/sais-suiren-foundation-model-prediction/public/yh/miniforge3/envs/island/bin/python -m ruff format --check scripts/archive_j157.py scripts/validate_j157.py src/island/builders/polymer.py src/island/chemistry/__init__.py src/island/chemistry/_graph_traversal.py src/island/chemistry/_sanitize.py src/island/chemistry/_stereo_transfer.py src/island/chemistry/rdkit_adapter.py src/island/chemistry/rdkit_graph.py src/island/chemistry/stereoregularity.py src/island/conformations/graph_templates.py src/island/epoxy/__init__.py src/island/forcefields/_emc_graph_input.py src/island/forcefields/assignment_core/schema.py src/island/forcefields/assignment_core/topology.py src/island/forcefields/capabilities.py src/island/forcefields/chemical_gaps.py src/island/workflows/recipe_config.py tests/test_phase_4j157_completion.py tests/test_phase_4j98.py
+
+# Isolated wheel installation (the venv was created without system-site-packages)
+cd /tmp/island-j157-final/source
+python -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/island-j157-final/wheels .
+/tmp/island-j157-closeout/install-env/bin/python -m pip install --force-reinstall --no-deps /tmp/island-j157-final/wheels/island-0.1.0-py3-none-any.whl
+# Run the CI chemistry suite with PYTHONPATH=. (installed package, no src override)
+PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/island-j157-closeout/install-env/bin/python -m pytest -q -p no:cacheprovider tests/test_phase_4j157.py tests/test_phase_4j157_completion.py tests/test_polymer_builder.py tests/test_polymer_termination.py tests/test_stereochemistry.py tests/test_topology.py
+# Repeat the same command after explicitly installing the second RDKit version.
+/tmp/island-j157-closeout/install-env/bin/python -m pip install rdkit==2026.3.6
+# Independent fixed982 chemistry comparison; exact driver is retained verbatim.
+PYTHONPATH=/tmp/island-j157-final/source/src:/tmp/island-j157-final/source OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python /tmp/island-j157-final/sanitization-panel-driver.txt
