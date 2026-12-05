@@ -16,6 +16,58 @@ from .emc import FIELDS, _field_sources
 from .radonpy import FAMILIES
 
 
+def current_graph_benchmark(root):
+    """Prefer the complete J156 campaign, retaining legacy fixed/challenge keys."""
+    latest = root / "phase_4j156/summary.json.gz"
+    if not latest.exists():
+        legacy = root / "phase_4j149/four-field-coverage.json"
+        return (
+            (json.loads(legacy.read_text()), str(legacy.relative_to(root)))
+            if legacy.exists()
+            else (None, None)
+        )
+    manifest_path = latest.with_name("manifest.json.gz")
+    with gzip.open(latest, "rt") as handle:
+        summary = json.load(handle)
+    with gzip.open(manifest_path, "rt") as handle:
+        manifest = json.load(handle)
+    if (
+        summary["complete"] is not True
+        or summary["recorded_jobs"] != summary["expected_jobs"]
+        or summary["binding_sha256"] != manifest["binding_sha256"]
+    ):
+        raise ValueError(
+            "J156 summary is incomplete or differs from its source binding"
+        )
+    groups, models = {}, {}
+    for family in ("gaff", "gaff2", "pcff", "opls"):
+        entry = manifest["models"][family]
+        models[family] = {k: entry[k] for k in ("model", "source_sha256")}
+        for old, panel in (("fixed982", "fixed982_dp4"), ("challenge", "challenge34")):
+            record = summary["groups"][f"{panel}:{family}"]
+            groups[f"{old}:{family}"] = {
+                "attempted": record["attempted"],
+                "assigned": record["assigned"],
+                "native_matches": record["parameter_matches"]
+                if family in ("gaff", "gaff2")
+                else None,
+            }
+    return {
+        "groups": groups,
+        "models": models,
+        "binding_sha256": summary["binding_sha256"],
+        "input_contract": "H-capped DP4 fixed982 and separately defined challenge34 graphs",
+        "source_sha256": {
+            str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
+            for p in (latest, manifest_path)
+        },
+        "missing_terms": summary["missing_terms"],
+        "missing_terms_scope": "all J156 panels; backend-reported, not exhaustive",
+        "md": summary["md"],
+        "physical_validation": summary["physical_validation"],
+    }, str(latest.relative_to(root))
+
+
 def benchmark(evidence):
     """Summarize archived observations; preserve each library and stereo policy."""
     root = Path(evidence)
@@ -44,15 +96,12 @@ def benchmark(evidence):
                 gaps[field].update(pairs)
     fixed = json.loads((root / "phase_4j94/summary.json").read_text())
     cure = json.loads((root / "phase_4j95_j97/cure-study.json").read_text())
-    current_path = root / "phase_4j149/four-field-coverage.json"
-    current = json.loads(current_path.read_text()) if current_path.exists() else None
+    current, current_source = current_graph_benchmark(root)
     return {
         "panel_sha256": sha256(panel.read_bytes()).hexdigest(),
         "linear_benchmark_kind": "historical_repeat_unit",
         "current_graph_assignment": current,
-        "current_graph_assignment_source": "phase_4j149/four-field-coverage.json"
-        if current
-        else None,
+        "current_graph_assignment_source": current_source,
         "linear": dict(fields),
         "published_positive": dict(published),
         "missing_increments": dict(gaps),

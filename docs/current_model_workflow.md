@@ -94,4 +94,4 @@ python -m island.forcefields.capabilities probe opls \
 
 新 PFPE recipe 默认 PPPM 精度为 `1e-6`，其他当前模型默认 `1e-5`。旧运行保留原先 `1e-5` 设置，通过 `legacy_execution_binding` 标记。积分器仍是当前 recipe 的普通 Verlet，反应固化阶段沿用已有反应库协议。扩展积分、约束、退火与压缩协议属于 J159。密度、汽化焓和材料物性资格由独立试验记录。
 
-`capabilities baseline docs/evidence` 保留历史 repeat-unit 数据，并追加明确标记的 J149 完整图账本。历史统计和专项研究面板保留各自输入、端基、配置和分母。
+`capabilities baseline docs/evidence` 保留历史 repeat-unit 数据；当前完整图统计优先读取已完成的 J156 基准，并返回对应模型身份、参数来源哈希和输入合同。固定集使用 H 封端 DP4，PCFF/OPLS 是该基准明确选择的扩展模型，不能视作原生库的覆盖率。仅有旧证据目录时返回显式标记来源的 J149 数据；存在但不完整或来源绑定冲突的 J156 记录会报错。历史统计和专项研究面板保留各自分母。
