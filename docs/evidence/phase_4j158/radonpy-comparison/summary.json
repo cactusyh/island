@@ -1,0 +1,86 @@
+{
+  "source_commit": "8076de3e1bf329294ff327c25b8e9f34d00545f0",
+  "cases": 36,
+  "accepted": 12,
+  "counts": [
+    {
+      "method": "graph_templates",
+      "density_g_cm3": 0.15,
+      "outcome": "passed",
+      "cases": 6
+    },
+    {
+      "method": "graph_templates",
+      "density_g_cm3": 0.6,
+      "outcome": "packing_tolerance",
+      "cases": 6
+    },
+    {
+      "method": "radonpy_rw",
+      "density_g_cm3": 0.15,
+      "outcome": "chain_build_error",
+      "cases": 6
+    },
+    {
+      "method": "radonpy_rw",
+      "density_g_cm3": 0.6,
+      "outcome": "chain_build_error",
+      "cases": 6
+    },
+    {
+      "method": "radonpy_rw_mmff",
+      "density_g_cm3": 0.15,
+      "outcome": "passed",
+      "cases": 6
+    },
+    {
+      "method": "radonpy_rw_mmff",
+      "density_g_cm3": 0.6,
+      "outcome": "case_timeout",
+      "cases": 6
+    }
+  ],
+  "first_attempt_chain_build": {
+    "graph_templates": {
+      "n": 12,
+      "median_seconds": 0.3446160815656185
+    },
+    "radonpy_rw_mmff": {
+      "n": 12,
+      "median_seconds": 58.83662124350667
+    }
+  },
+  "case_timeout_progress": {
+    "PE-dp100-d0.6-s2026-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 3,
+      "chain": 1
+    },
+    "PE-dp100-d0.6-s2027-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 3,
+      "chain": 1
+    },
+    "PEG-dp100-d0.6-s2026-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 2,
+      "chain": 1
+    },
+    "PEG-dp100-d0.6-s2027-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 2,
+      "chain": 2
+    },
+    "block-dp100-d0.6-s2026-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 3,
+      "chain": 1
+    },
+    "block-dp100-d0.6-s2027-radonpy_rw_mmff": {
+      "stage": "chain_build",
+      "attempt": 3,
+      "chain": 1
+    }
+  },
+  "verified_packing_checkpoint_files": 369
+}
