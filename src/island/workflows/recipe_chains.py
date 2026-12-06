@@ -138,7 +138,7 @@ def expand(recipe):
     return rows
 
 
-def pack_chains(recipe, out, packmol):
+def pack_chains(recipe, out, packmol, *, chain_builder=None):
     from rdkit import Chem
 
     from island.epoxy.dynamics import pack
@@ -146,6 +146,7 @@ def pack_chains(recipe, out, packmol):
     from .recipe import _build_chain, write_json
     from .recipe_packing import PackingGeometryError, assemble, verify_rigid_placement
 
+    build_chain = _build_chain if chain_builder is None else chain_builder
     recipes = expand(recipe)
     attempts = []
     started = time.monotonic()
@@ -165,7 +166,7 @@ def pack_chains(recipe, out, packmol):
                     {"stage": "chain_build", "attempt": attempt, "chain": i + 1},
                 )
             try:
-                mol = _build_chain(
+                mol = build_chain(
                     cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
                 )
             except Exception as exc:
