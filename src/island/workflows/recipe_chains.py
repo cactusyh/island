@@ -1,6 +1,7 @@
 """Deterministic per-chain recipes and independently embedded mixture packing."""
 
 import shutil
+import subprocess
 import time
 from copy import deepcopy
 from dataclasses import replace
@@ -143,11 +144,13 @@ def pack_chains(recipe, out, packmol):
     from island.epoxy.dynamics import pack
 
     from .recipe import _build_chain, write_json
+    from .recipe_packing import PackingGeometryError, assemble, verify_rigid_placement
 
     recipes = expand(recipe)
     attempts = []
     started = time.monotonic()
-    for attempt in range(4):
+    maximum = recipe.packing.max_attempts if recipe.packing else 4
+    for attempt in range(maximum):
         trial = out / f"attempt-{attempt:03d}"
         trial.mkdir()
         chains, chain_records = [], []
@@ -156,9 +159,32 @@ def pack_chains(recipe, out, packmol):
             work.mkdir()
             seed = (cfg.seed + 15485863 * attempt - 1) % 900_000_000 + 1
             before = time.monotonic()
-            mol = _build_chain(
-                cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
-            )
+            if recipe.packing:
+                write_json(
+                    out / "packing-progress.json",
+                    {"stage": "chain_build", "attempt": attempt, "chain": i + 1},
+                )
+            try:
+                mol = _build_chain(
+                    cfg, work, random_coordinates=attempt > 0, conformer_seed=seed
+                )
+            except Exception as exc:
+                if recipe.packing:
+                    from island.exceptions import ConformationGenerationError
+
+                    attempts.append(
+                        {
+                            "directory": trial.name,
+                            "status": "failed",
+                            "category": "conformation_budget"
+                            if isinstance(exc, ConformationGenerationError)
+                            else "chain_build_error",
+                            "error_type": type(exc).__name__,
+                            "error": str(exc),
+                        }
+                    )
+                    write_json(out / "packing-attempts.json", attempts)
+                raise
             chains.append(mol)
             xyz = mol.GetConformer().GetPositions()
             masses = np.array([a.GetMass() for a in mol.GetAtoms()])
@@ -184,6 +210,8 @@ def pack_chains(recipe, out, packmol):
                     ),
                 }
             )
+        if recipe.packing:
+            write_json(trial / "chains.json", chain_records)
         record = {
             "directory": trial.name,
             "conformer_seeds": [r["conformer_seed"] for r in chain_records],
@@ -192,6 +220,12 @@ def pack_chains(recipe, out, packmol):
             "density_g_cm3": recipe.density_g_cm3,
         }
         try:
+            if recipe.packing:
+                write_json(
+                    out / "packing-progress.json",
+                    {"stage": "packing", "attempt": attempt},
+                )
+            before = time.monotonic()
             xyz, box = pack(
                 chains,
                 [1] * len(chains),
@@ -199,19 +233,79 @@ def pack_chains(recipe, out, packmol):
                 recipe.seed,
                 packmol,
                 trial,
+                **(
+                    {"timeout": recipe.packing.packmol_timeout_seconds}
+                    if recipe.packing
+                    else {}
+                ),
             )
-        except RuntimeError:
+            record["packmol_seconds"] = time.monotonic() - before
+            if recipe.packing:
+                write_json(
+                    out / "packing-progress.json",
+                    {"stage": "periodic_geometry", "attempt": attempt},
+                )
+                before = time.monotonic()
+                from island.conformations.periodic_geometry import (
+                    audit_periodic_geometry,
+                )
+
+                mol, site_map = assemble(chains, recipes)
+                report = audit_periodic_geometry(
+                    mol,
+                    xyz,
+                    box,
+                    site_map=site_map,
+                    expected_density=recipe.density_g_cm3,
+                    vdw_scale=recipe.packing.vdw_scale,
+                    max_reported_contacts=recipe.packing.max_reported_contacts,
+                )
+                residual = verify_rigid_placement(chains, xyz)
+                report["rigid_placement_max_error_A"] = residual
+                report["rigid_placement_tolerance_A"] = 1e-5
+                if residual > report["rigid_placement_tolerance_A"]:
+                    report["reasons"].append("nonrigid_placement")
+                    report["status"] = "failed"
+                record["geometry_seconds"] = time.monotonic() - before
+                write_json(trial / "periodic-geometry.json", report)
+                if report["status"] != "passed":
+                    record["category"] = (
+                        "periodic_self_contact"
+                        if report["contact_counts"]["self_image"]
+                        else "geometry_conflict"
+                    )
+                    raise PackingGeometryError(
+                        "Periodic packing geometry failed: "
+                        + ", ".join(report["reasons"])
+                    )
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
             record["status"] = "failed"
+            record["error_type"], record["error"] = type(exc).__name__, str(exc)
+            record.setdefault("packmol_seconds", time.monotonic() - before)
+            if isinstance(exc, subprocess.TimeoutExpired):
+                record["category"] = "packing_timeout"
             attempts.append(record)
-            write_json(out / "packing-attempts.json", attempts)
-            text = (trial / "pack.log").read_text()
-            if attempt == 3 or not any(
+            log = trial / "pack.log"
+            text = log.read_text() if log.exists() else ""
+            retryable = isinstance(
+                exc, (PackingGeometryError, subprocess.TimeoutExpired)
+            ) or any(
                 s in text
                 for s in (
                     "unable to put the molecules",
                     "ENDED WITHOUT PERFECT PACKING",
                 )
-            ):
+            )
+            record.setdefault(
+                "category",
+                "packing_input_or_identity"
+                if isinstance(exc, ValueError)
+                else "packing_tolerance"
+                if retryable
+                else "packing_engine_error",
+            )
+            write_json(out / "packing-attempts.json", attempts)
+            if attempt == maximum - 1 or not retryable:
                 raise
         else:
             record["status"] = "completed"
@@ -222,24 +316,22 @@ def pack_chains(recipe, out, packmol):
             # Retain the historical first-chain artifact, plus all per-chain graphs.
             shutil.copyfile(trial / "chain-00001/chain.json", out / "chain.json")
             shutil.copyfile(trial / "monomer0.xyz", out / "monomer0.xyz")
+            if recipe.packing:
+                shutil.copyfile(
+                    trial / "periodic-geometry.json", out / "periodic-geometry.json"
+                )
             break
-    mol, site_map, offset = None, [], 0
-    for i, ((component, _), chain) in enumerate(zip(recipes, chains, strict=True)):
-        mol = Chem.Mol(chain) if mol is None else Chem.CombineMols(mol, chain)
-        site_map.extend(
-            {
-                "site_id": offset + j + 1,
-                "chain": i + 1,
-                "component": component,
-                "chain_site_id": j + 1,
-            }
-            for j in range(chain.GetNumAtoms())
-        )
-        offset += chain.GetNumAtoms()
-    mol.RemoveAllConformers()
+    if not recipe.packing:
+        mol, site_map = assemble(chains, recipes)
+    before = time.monotonic()
     (out / "molecule.json").write_text(Chem.MolsToJSON([mol]))
     np.savez(out / "coordinates.npz", xyz=xyz, box=box)
     write_json(out / "site-map.json", site_map)
+    serialization_seconds = time.monotonic() - before
+    if recipe.packing:
+        write_json(
+            out / "packing-progress.json", {"stage": "completed", "attempt": attempt}
+        )
     write_json(out / "chains.json", chain_records)
     write_json(
         out / "packing-statistics.json",
@@ -249,5 +341,10 @@ def pack_chains(recipe, out, packmol):
             "seconds": time.monotonic() - started,
             "box_A": box.tolist(),
             "independent_conformers": True,
+            **(
+                {"serialization_seconds": serialization_seconds}
+                if recipe.packing
+                else {}
+            ),
         },
     )

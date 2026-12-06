@@ -150,9 +150,19 @@ class PolymerRecipe:
     md: RecipeMD = field(default_factory=RecipeMD)
     equilibration: RecipeEquilibration | None = field(default=None, kw_only=True)
     conformation: object | None = field(default=None, kw_only=True)
+    packing: object | None = field(default=None, kw_only=True)
     schema: int = 1
 
     def __post_init__(self):
+        if self.packing is not None:
+            from .recipe_packing import RecipePacking
+
+            if not isinstance(self.packing, RecipePacking):
+                raise ValueError("packing requires RecipePacking settings")
+            if self.architecture == "crosslinked":
+                raise ValueError(
+                    "Packing geometry acceptance currently requires finite molecules"
+                )
         if self.conformation is not None:
             from .recipe_conformation import RecipeConformation
 
@@ -276,6 +286,10 @@ class PolymerRecipe:
             from .recipe_conformation import RecipeConformation
 
             value["conformation"] = RecipeConformation(**value["conformation"])
+        if value.get("packing") is not None:
+            from .recipe_packing import RecipePacking
+
+            value["packing"] = RecipePacking(**value["packing"])
         if value.get("equilibration") is not None:
             value["equilibration"] = RecipeEquilibration(**value["equilibration"])
         result = cls(**value)
@@ -412,4 +426,6 @@ class PolymerRecipe:
             payload.pop("material")
         if self.conformation is None:
             payload.pop("conformation")
+        if self.packing is None:
+            payload.pop("packing")
         return payload

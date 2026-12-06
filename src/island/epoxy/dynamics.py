@@ -2,6 +2,7 @@
 
 import json
 import os
+import signal
 import subprocess
 from pathlib import Path
 
@@ -11,25 +12,34 @@ from rdkit import Chem
 from .parameters import assign_network, data_text
 
 
-def invoke(executable, args, out, log, stdin=None):
+def invoke(executable, args, out, log, stdin=None, *, timeout=None):
     if os.path.dirname(executable):
         executable = os.path.abspath(executable)
     with (out / log).open("w") as stream:
-        p = subprocess.run(
+        p = subprocess.Popen(
             [executable, *args],
-            check=False,
             cwd=out,
             stdin=stdin,
             text=True,
             stdout=stream,
             stderr=subprocess.STDOUT,
             env={**os.environ, "OMP_NUM_THREADS": "1"},
+            start_new_session=timeout is not None,
         )
+        try:
+            p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            p.wait()
+            raise
     if p.returncode:
         raise RuntimeError((out / log).read_text()[-2400:])
 
 
-def pack(monomers, counts, density, seed, packmol, out):
+def pack(monomers, counts, density, seed, packmol, out, *, timeout=None):
     mass = sum(
         n * sum(a.GetMass() for a in m.GetAtoms())
         for m, n in zip(monomers, counts, strict=True)
@@ -43,7 +53,7 @@ def pack(monomers, counts, density, seed, packmol, out):
         symbols.extend([a.GetSymbol() for a in m.GetAtoms()] * n)
     (out / "pack.in").write_text(script)
     with (out / "pack.in").open() as inp:
-        invoke(packmol, [], out, "pack.log", inp)
+        invoke(packmol, [], out, "pack.log", inp, timeout=timeout)
     if "Success!" not in (out / "pack.log").read_text():
         raise RuntimeError("Packing failed to satisfy requested tolerances")
     rows = [line.split() for line in (out / "packed.xyz").read_text().splitlines()[2:]]
