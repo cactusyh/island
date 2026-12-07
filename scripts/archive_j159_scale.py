@@ -38,6 +38,31 @@ def bundle(root, paths, target):
     return {"sha256": digest(target), "members": members}
 
 
+def cached_bundle(root, paths, target, caches, reused):
+    """Reuse compressed bytes only when every member still matches the live source."""
+    if not caches:
+        return bundle(root, paths, target)
+    paths = list(paths)
+    if any(p.is_symlink() for p in paths):
+        raise ValueError("Unexpected evidence symlink")
+    members = {str(p.relative_to(root)): digest(p) for p in paths}
+    for cache, inventory in caches:
+        record = inventory.get(target.name)
+        if record is None or record["members"] != members:
+            continue
+        source = cache / target.name
+        if source.is_symlink():
+            raise ValueError("Unexpected cached evidence symlink")
+        shutil.copyfile(source, target)
+        if digest(target) != record["sha256"]:
+            raise ValueError("Cached archive changed during reuse")
+        reused.append(
+            {"archive": target.name, "source": str(cache), "sha256": record["sha256"]}
+        )
+        return record
+    return bundle(root, paths, target)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trial", type=Path)
@@ -47,6 +72,13 @@ def main():
     parser.add_argument("--log", type=Path, action="append", default=[])
     parser.add_argument("--compression", choices=("gz", "xz"), default="gz")
     parser.add_argument("--max-member-mib", type=int)
+    parser.add_argument(
+        "--reuse-archive",
+        type=Path,
+        action="append",
+        default=[],
+        help="Reuse verified packages with exactly matching live members",
+    )
     args = parser.parse_args()
     if args.max_member_mib is not None and args.max_member_mib < 1:
         parser.error("max-member-mib must be positive")
@@ -96,6 +128,16 @@ def main():
             "checkpoints"
         ]:
             raise ValueError("Final checkpoint inventory changed")
+    caches = []
+    for cache in args.reuse_archive:
+        cache = cache.resolve()
+        verify_archive(cache)
+        caches.append((cache, load(cache / "archive-manifest.json")))
+    reused = []
+
+    def pack_bundle(root, paths, target):
+        return cached_bundle(root, paths, target, caches, reused)
+
     dest.mkdir(parents=True, exist_ok=False)
     inventory = {}
     reconstruction = {}
@@ -127,7 +169,7 @@ def main():
                         piece.write_bytes(data)
                         combined.update(data)
                         part_name = f"{directory.name}-file-{index:04d}-part-{part_index:04d}.tar.{args.compression}"
-                        inventory[part_name] = bundle(
+                        inventory[part_name] = pack_bundle(
                             scratch, [piece], dest / part_name
                         )
                         parts.append(relative)
@@ -139,13 +181,13 @@ def main():
                     "bytes": path.stat().st_size,
                     "parts": parts,
                 }
-            inventory[name] = bundle(
+            inventory[name] = pack_bundle(
                 root, [p for p in files if p not in large], dest / name
             )
     if reconstruction:
         write(dest / "reconstruction.json", reconstruction)
     metadata = "run-metadata.tar." + args.compression
-    inventory[metadata] = bundle(
+    inventory[metadata] = pack_bundle(
         root, [p for p in run.iterdir() if p.is_file()], dest / metadata
     )
     invocation_results = []
@@ -178,14 +220,14 @@ def main():
                 }
             )
         history_name = "invocations-raw.tar." + args.compression
-        inventory[history_name] = bundle(
+        inventory[history_name] = pack_bundle(
             root,
             [p for p in (root / "invocations").rglob("*") if p.is_file()],
             dest / history_name,
         )
     if args.profile:
         profile_name = "assignment-profile.tar." + args.compression
-        inventory[profile_name] = bundle(
+        inventory[profile_name] = pack_bundle(
             args.profile,
             [
                 p
@@ -205,6 +247,7 @@ def main():
         shutil.copyfile(path, dest / path.name)
     summary = {
         "source_commit": args.commit,
+        "reused_archives": reused,
         "status": result["status"],
         "through": result.get("through", "npt"),
         "seconds": result["seconds"],
