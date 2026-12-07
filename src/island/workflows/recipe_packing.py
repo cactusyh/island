@@ -10,8 +10,11 @@ class RecipePacking:
     packmol_timeout_seconds: float | None = 600
     vdw_scale: float = 0.6
     max_reported_contacts: int = 100
+    packmol_disable_movebad: bool = False
 
     def __post_init__(self):
+        if type(self.packmol_disable_movebad) is not bool:
+            raise ValueError("packmol_disable_movebad must be a boolean")
         if type(self.max_attempts) is not int or not 1 <= self.max_attempts <= 100:
             raise ValueError("max_attempts must be an integer in [1, 100]")
         if self.packmol_timeout_seconds is not None and (

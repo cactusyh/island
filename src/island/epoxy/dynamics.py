@@ -78,6 +78,7 @@ def pack(
     *,
     timeout=None,
     check_rigid_fit=False,
+    disable_movebad=False,
 ):
     mass = sum(
         n * sum(a.GetMass() for a in m.GetAtoms())
@@ -85,6 +86,8 @@ def pack(
     )
     side = (mass / (0.602214076 * density)) ** (1 / 3)
     script = f"filetype xyz\ntolerance 1.9\nseed {seed}\noutput packed.xyz\npbc {side} {side} {side}\n"
+    if disable_movebad:
+        script = "disable_movebad\n" + script
     symbols = []
     for k, (m, n) in enumerate(zip(monomers, counts, strict=True)):
         (out / f"monomer{k}.xyz").write_text(Chem.MolToXYZBlock(m))

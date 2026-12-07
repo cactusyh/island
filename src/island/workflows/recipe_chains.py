@@ -238,6 +238,7 @@ def pack_chains(recipe, out, packmol, *, chain_builder=None):
                     {
                         "timeout": recipe.packing.packmol_timeout_seconds,
                         "check_rigid_fit": True,
+                        "disable_movebad": recipe.packing.packmol_disable_movebad,
                     }
                     if recipe.packing
                     else {}
