@@ -39,10 +39,7 @@ def test_invalid_objectives_are_not_progress(value):
 
 
 @pytest.mark.skipif(
-    not all(
-        os.getenv(k)
-        for k in ("ISLAND_PACKMOL", "ISLAND_ASSIGNMENT_LAMMPS")
-    ),
+    not all(os.getenv(k) for k in ("ISLAND_PACKMOL", "ISLAND_ASSIGNMENT_LAMMPS")),
     reason="native engines required",
 )
 def test_recipe_records_disabled_relocation_and_reuses_checkpoint(tmp_path):
