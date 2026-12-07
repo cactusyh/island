@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from itertools import pairwise
 from pathlib import Path
 
@@ -64,6 +65,9 @@ def main():
     for relative, sha in result["checkpoints"].items():
         if digest(run / relative) != sha:
             raise ValueError("Final checkpoint inventory changed")
+    (minimization_reason,) = re.findall(
+        r"Stopping criterion = ([^\n]+)", (run / "nvt/screen.log").read_text()
+    )
     report = {
         "status": "passed",
         "through": "npt",
@@ -71,7 +75,9 @@ def main():
         "boundaries": boundaries,
         "endpoints": endpoints,
         "checkpoints": result["checkpoints"],
-        "minimization_force_convergence": "not_reached_in_initial_run",
+        "minimization_stopping_criterion": minimization_reason.strip(),
+        "minimization_force_tolerance_stop": minimization_reason.strip()
+        == "force tolerance",
         "equilibrium": "unmeasured",
         "ring_threading": "unmeasured",
         "physical_validation": "unmeasured",
