@@ -1,0 +1,88 @@
+"""Verify restored staged packing, including reassembly without native execution.
+
+Run with PYTHONPATH pointing to restored/frozen-source/src and its root to check
+against the actual archived package. The PE-2026 final checkpoint is moved aside
+once; accepted-batch state must recreate it byte-for-byte without PACKMOL/builds.
+"""
+
+import argparse
+import shutil
+from pathlib import Path
+from unittest.mock import patch
+
+import island
+from island.workflows import recipe_staged_packing as staged
+from island.workflows.recipe import digest, run_recipe, write_json
+from scripts.archive_j157 import verify_files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("restored", type=Path)
+    parser.add_argument("--packmol", required=True)
+    parser.add_argument("--lammps", required=True)
+    args = parser.parse_args()
+    root = args.restored.resolve()
+    source = root / "frozen-source"
+    if Path(island.__file__).resolve() != source / "src/island/__init__.py":
+        raise ValueError("Replay must import the restored frozen package")
+    manifest = staged.load(root / "manifest.json")
+    verify_files(source, manifest["provenance"]["source_files"])
+    original = staged.load(root / "results.json")
+    rows = []
+    engines = {k: getattr(args, k) for k in ("packmol", "lammps")}
+    for row in original:
+        if row["status"] != "passed":
+            raise ValueError("Replay panel expects six originally successful cases")
+        run = root / "run" / row["case"]
+        raw = staged.load(run / "recipe.json")
+        before = digest(run / "packing/checkpoint.json")
+        if before != row["packing_checkpoint_sha256"]:
+            raise ValueError("Restored checkpoint differs from campaign result")
+        result = run_recipe(raw, run, stop_after="packing", **engines)
+        if (
+            result["stage"] != "packing"
+            or digest(run / "packing/checkpoint.json") != before
+        ):
+            raise ValueError("Restored replay changed checkpoint")
+        item = {"case": row["case"], "replay": True, "checkpoint_sha256": before}
+        if row["case"] == "PE-s2026":
+            saved = run / "saved-packing"
+            if saved.exists():
+                raise FileExistsError("Use a fresh restored directory for reassembly")
+            shutil.move(run / "packing", saved)
+            with (
+                patch.object(
+                    staged,
+                    "place",
+                    side_effect=AssertionError("Native packing was rerun"),
+                ),
+                patch.object(
+                    staged,
+                    "_build_chain",
+                    side_effect=AssertionError("Accepted chains were rebuilt"),
+                ),
+            ):
+                run_recipe(raw, run, stop_after="assignment", **engines)
+            item["reassembly_identical"] = (
+                digest(run / "packing/checkpoint.json") == before
+            )
+            if not item["reassembly_identical"]:
+                raise ValueError("Journal reassembly changed the final checkpoint")
+        rows.append(item)
+    checkpoints = list((root / "run").rglob("checkpoint.json"))
+    for path in checkpoints:
+        verify_files(path.parent, staged.load(path))
+    verify_files(source, manifest["provenance"]["source_files"])
+    receipt = {
+        "status": "passed",
+        "frozen_source_verified": True,
+        "verified_checkpoints_including_saved_copy": len(checkpoints),
+        "results": rows,
+    }
+    write_json(root / "replay-receipt.json", receipt)
+    print(receipt)
+
+
+if __name__ == "__main__":
+    main()

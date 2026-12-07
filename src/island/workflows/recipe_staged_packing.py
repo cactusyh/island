@@ -225,9 +225,16 @@ def prepare(recipe, root, engine, *, chain_builder=None):
     if executable is None:
         raise FileNotFoundError(engine)
     engine = str(Path(executable).resolve())
+    payload = recipe.payload()
+    if recipe.forcefield.field_dir:
+        # Match the public runner's saved recipe so loading recipe.json after
+        # relocation does not turn a relative/absolute spelling into a mismatch.
+        payload["forcefield"]["field_dir"] = str(
+            Path(recipe.forcefield.field_dir).resolve()
+        )
     contract = {
         "schema": 1,
-        "recipe": recipe.payload(),
+        "recipe": payload,
         "engine_sha256": digest(Path(engine)),
     }
     with checkpoint(root, "binding") as (work, exists):

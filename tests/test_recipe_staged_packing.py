@@ -314,3 +314,22 @@ def test_native_output_validation_rejects_corruption(tmp_path, monkeypatch, defe
         staged.place(
             [mol, mol], prefix, np.full(3, 40.0), 2026, cfg, sys.executable, tmp_path
         )
+
+
+def test_relative_field_directory_matches_public_saved_recipe(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(staged, "place", placement)
+    cfg = recipe()
+    cfg = replace(
+        cfg,
+        forcefield=replace(
+            cfg.forcefield, name="pcff", charge=None, field_dir="./field-data"
+        ),
+    )
+    root = tmp_path / "state"
+    staged.prepare(cfg, root, sys.executable, chain_builder=builder)
+    cfg = replace(
+        cfg, forcefield=replace(cfg.forcefield, field_dir=str(tmp_path / "field-data"))
+    )
+    staged.prepare(cfg, root, sys.executable, chain_builder=builder)
+    assert staged.load(root / "progress.json")["status"] == "completed"
