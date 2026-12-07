@@ -1,0 +1,1106 @@
+FFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFF................................                                                                           [100%]
+======================================================================= FAILURES ========================================================================
+_____________________________________________ test_native_order_parameters_and_failures_match[False-CCCCCC] _____________________________________________
+
+smiles = 'CCCCCC', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87bb6ac0>, '_GasteigerCharge': -0.06538238459812357, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06538238459812357}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE objec...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[False-CCOCCO] _____________________________________________
+
+smiles = 'CCOCCO', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]OC([H])([H])C([H])([H])OC([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb878e4640>, '_GasteigerCharge': -0.04156223484634248, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.04156223484634248}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb878e45c0>...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[False-CC(C)(C)CC] ___________________________________________
+
+smiles = 'CC(C)(C)CC', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])C(C([H])([H])[H])(C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87924840>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.06018408672011135, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06018408672011135}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87924cc0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-C1CCCCC1] ____________________________________________
+
+smiles = 'C1CCCCC1', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C1([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C1([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87950940>, '_GasteigerCharge': -0.0533059727891157, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.0533059727891157}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7fe...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-c1ccccc1] ____________________________________________
+
+smiles = 'c1ccccc1', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]c1c([H])c([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dfe40>, '_GasteigerCharge': -0.062268570782092456, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.062268570782092456}, {'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dff40>, '_GasteigerC...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-c1ccncc1] ____________________________________________
+
+smiles = 'c1ccncc1', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]c1nc([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be5ec0>, '_GasteigerCharge': -0.05920938057632358, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.05920938057632358}, {'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be5140>, '_GasteigerCharge':...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[False-c1cc[nH]c1] ___________________________________________
+
+smiles = 'c1cc[nH]c1', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]c1c([H])c([H])n([H])c1[H]', 'atoms': [{'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1396840>, '_GasteigerCharge': -0.044728066131323574, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.044728066131323574}, {'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1397040>, '_GasteigerCharge'...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[False-CC(=O)NCC] ____________________________________________
+
+smiles = 'CC(=O)NCC', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]N(C(=O)C([H])([H])[H])C([H])([H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b81140>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.014821383867432406, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.014821383867432406}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87cffbc0>, 'ff_type': 'c', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, ...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_________________________________________ test_native_order_parameters_and_failures_match[False-CCOC(=O)N(C)C] __________________________________________
+
+smiles = 'CCOC(=O)N(C)C', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])N(C(=O)OC([H])([H])C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87841140>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.030461460166308456, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.030461460166308456}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb878415c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[False-CCSCC] ______________________________________________
+
+smiles = 'CCSCC', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])SC([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be50c0>, '_GasteigerCharge': -0.05618746103861676, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.05618746103861676}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87cffbc0>,...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+__________________________________________ test_native_order_parameters_and_failures_match[False-CS(=O)(=O)C] ___________________________________________
+
+smiles = 'CS(=O)(=O)C', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])S(=O)(=O)C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dfd40>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.038502576555269764, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.038502576555269764}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13deb40>, 'ff_type': 's6', 'ff_epsilon': 0.2824, 'ff_sigma': 3.532413417426445, '_GasteigerCh...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_______________________________________ test_native_order_parameters_and_failures_match[False-FC(F)(F)OC(F)(F)F] ________________________________________
+
+smiles = 'FC(F)(F)OC(F)(F)F', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': 'F..., 5, ...), '') == ({'graph': 'F..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': 'FC(F)(F)OC(F)(F)F', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ed6c0>, 'ff_type': 'f', 'ff_epsilon': 0.0832, 'ff_sigma': 3.0342228542423677, '_GasteigerCharge': -0.14357009961673142, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.14357009961673142}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ed8c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.52881061416...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-CC(Cl)Br] ____________________________________________
+
+smiles = 'CC(Cl)Br', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[...r cl,c3,br\n') == ({'graph': '[...r cl,c3,br\n')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])(Cl)Br', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87108c40>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.038709233246812406, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.038709233246812406}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87108bc0>, '_ChiralityPossible': 1, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.39770953124362...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+________________________________________ test_native_order_parameters_and_failures_match[False-C[C@H](O)C(=O)O] _________________________________________
+
+smiles = 'C[C@H](O)C(=O)O', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]OC(=O)[C@@]([H])(O[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ae940>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.028015023602686245, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.028015023602686245}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ae8c0>, '_ChiralityPossible': 1, '_CIPCode': 'S', 'ff_type': 'c3', 'ff_epsilon': 0.1078...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-C/C=C/C] _____________________________________________
+
+smiles = 'C/C=C/C', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]/C(=C(/[H])C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be5a40>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.047001923410199216, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.047001923410199216}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b81140>, 'ff_type': 'c2', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '_Ga...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[False-C[NH3+]] _____________________________________________
+
+smiles = 'C[NH3+]', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])[N+]([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dc740>, '_GasteigerCharge': 0.06338932543724711, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.06338932543724711}, {'ff_type': 'nz', 'ff_epsilon': 1.145, 'ff_sigma': 2.766775059056638, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dc940>, '_GasteigerCharge': -0...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[False-CC(=O)[O-]] ___________________________________________
+
+smiles = 'CC(=O)[O-]', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C(=O)[O-]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ed7c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.02496536893238248, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.02496536893238248}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ef3c0>, 'ff_type': 'c', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '_GasteigerCharge': 0.03827...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+________________________________________ test_native_order_parameters_and_failures_match[False-CCOP(=O)(OCC)OCC] ________________________________________
+
+smiles = 'CCOP(=O)(OCC)OCC', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])OP(=O)(OC([H])([H])C([H])([H])[H])OC([H])([H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87c490c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.040924120467263826, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.040924120467263826}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87c4b340>, 'ff_type': 'c3', 'ff_epsilon': 0....
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+________________________________________ test_native_order_parameters_and_failures_match[False-CC.CCO.c1ccccc1] _________________________________________
+
+smiles = 'CC.CCO.c1ccccc1', use_mdl = False
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])[H].[H]OC([H])([H])C([H])([H])[H].[H]c1c([H])c([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb871d8bc0>, '_GasteigerCharge': -0.06826238342059164, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06826238342059164}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_t...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[True-CCCCCC] ______________________________________________
+
+smiles = 'CCCCCC', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ec7c0>, '_GasteigerCharge': -0.06538238459812357, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06538238459812357}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE objec...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[True-CCOCCO] ______________________________________________
+
+smiles = 'CCOCCO', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]OC([H])([H])C([H])([H])OC([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87060ac0>, '_GasteigerCharge': -0.04156223484634248, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.04156223484634248}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb870617c0>...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[True-CC(C)(C)CC] ____________________________________________
+
+smiles = 'CC(C)(C)CC', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])C(C([H])([H])[H])(C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13efbc0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.06018408672011135, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06018408672011135}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13ef7c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[True-C1CCCCC1] _____________________________________________
+
+smiles = 'C1CCCCC1', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C1([H])C([H])([H])C([H])([H])C([H])([H])C([H])([H])C1([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87060640>, '_GasteigerCharge': -0.0533059727891157, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.0533059727891157}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7fe...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[True-c1ccccc1] _____________________________________________
+
+smiles = 'c1ccccc1', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]c1c([H])c([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87098740>, '_GasteigerCharge': -0.062268570782092456, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.062268570782092456}, {'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb870986c0>, '_GasteigerC...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[True-c1ccncc1] _____________________________________________
+
+smiles = 'c1ccncc1', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]c1nc([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87bb4540>, '_GasteigerCharge': -0.05920938057632358, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.05920938057632358}, {'ff_type': 'ca', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87c67dc0>, '_GasteigerCharge':...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[True-c1cc[nH]c1] ____________________________________________
+
+smiles = 'c1cc[nH]c1', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C1=C([H])N([H])C([H])=C1[H]', 'atoms': [{'ff_type': 'cc', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1396f40>, '_GasteigerCharge': -0.044728066131323574, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.044728066131323574}, {'ff_type': 'cc', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1397240>, '_GasteigerCharg...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[True-CC(=O)NCC] ____________________________________________
+
+smiles = 'CC(=O)NCC', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]N(C(=O)C([H])([H])[H])C([H])([H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b809c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.014821383867432406, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.014821383867432406}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b81140>, 'ff_type': 'c', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, ...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+__________________________________________ test_native_order_parameters_and_failures_match[True-CCOC(=O)N(C)C] __________________________________________
+
+smiles = 'CCOC(=O)N(C)C', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])N(C(=O)OC([H])([H])C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87a24140>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.030461460166308456, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.030461460166308456}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87a240c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+______________________________________________ test_native_order_parameters_and_failures_match[True-CCSCC] ______________________________________________
+
+smiles = 'CCSCC', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])SC([H])([H])C([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b809c0>, '_GasteigerCharge': -0.05618746103861676, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.05618746103861676}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87b80940>,...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[True-CS(=O)(=O)C] ___________________________________________
+
+smiles = 'CS(=O)(=O)C', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])S(=O)(=O)C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be4e40>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.038502576555269764, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.038502576555269764}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87be50c0>, 'ff_type': 's6', 'ff_epsilon': 0.2824, 'ff_sigma': 3.532413417426445, '_GasteigerCh...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+________________________________________ test_native_order_parameters_and_failures_match[True-FC(F)(F)OC(F)(F)F] ________________________________________
+
+smiles = 'FC(F)(F)OC(F)(F)F', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': 'F..., 5, ...), '') == ({'graph': 'F..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': 'FC(F)(F)OC(F)(F)F', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87a26ec0>, 'ff_type': 'f', 'ff_epsilon': 0.0832, 'ff_sigma': 3.0342228542423677, '_GasteigerCharge': -0.14357009961673142, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.14357009961673142}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb87a26c40>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': 0.52881061416...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+____________________________________________ test_native_order_parameters_and_failures_match[True-CC(Cl)Br] _____________________________________________
+
+smiles = 'CC(Cl)Br', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[...r cl,c3,br\n') == ({'graph': '[...r cl,c3,br\n')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])(Cl)Br', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb8719c6c0>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.038709233246812406, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.038709233246812406}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb8719cf40>, '_ChiralityPossible': 1, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.39770953124362...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_________________________________________ test_native_order_parameters_and_failures_match[True-C[C@H](O)C(=O)O] _________________________________________
+
+smiles = 'C[C@H](O)C(=O)O', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]OC(=O)[C@@]([H])(O[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1210440>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.028015023602686245, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.028015023602686245}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba1210340>, '_ChiralityPossible': 1, '_CIPCode': 'S', 'ff_type': 'c3', 'ff_epsilon': 0.1078...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[True-C/C=C/C] _____________________________________________
+
+smiles = 'C/C=C/C', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]/C(=C(/[H])C([H])([H])[H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb8719d940>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.047001923410199216, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.047001923410199216}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feb8719e340>, 'ff_type': 'c2', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '_Ga...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_____________________________________________ test_native_order_parameters_and_failures_match[True-C[NH3+]] _____________________________________________
+
+smiles = 'C[NH3+]', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])[N+]([H])([H])[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13cb7c0>, '_GasteigerCharge': 0.06338932543724711, '_GasteigerHCharge': 0.0, 'AtomicCharge': 0.06338932543724711}, {'ff_type': 'nz', 'ff_epsilon': 1.145, 'ff_sigma': 2.766775059056638, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13cb4c0>, '_GasteigerCharge': -0...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+___________________________________________ test_native_order_parameters_and_failures_match[True-CC(=O)[O-]] ____________________________________________
+
+smiles = 'CC(=O)[O-]', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C(=O)[O-]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dd740>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.02496536893238248, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.02496536893238248}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dd640>, 'ff_type': 'c', 'ff_epsilon': 0.0988, 'ff_sigma': 3.3152123099438304, '_GasteigerCharge': 0.03827...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+________________________________________ test_native_order_parameters_and_failures_match[True-CCOP(=O)(OCC)OCC] _________________________________________
+
+smiles = 'CCOP(=O)(OCC)OCC', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])OP(=O)(OC([H])([H])C([H])([H])[H])OC([H])([H])C([H])([H])[H]', 'atoms': [{'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13b4740>, 'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '_GasteigerCharge': -0.040924120467263826, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.040924120467263826}, {'__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13b5040>, 'ff_type': 'c3', 'ff_epsilon': 0....
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+_________________________________________ test_native_order_parameters_and_failures_match[True-CC.CCO.c1ccccc1] _________________________________________
+
+smiles = 'CC.CCO.c1ccccc1', use_mdl = True
+
+    @pytest.mark.parametrize("smiles", SMILES)
+    @pytest.mark.parametrize("use_mdl", [False, True])
+    def test_native_order_parameters_and_failures_match(smiles, use_mdl):
+        mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+        before = Chem.MolsToJSON([mol])
+        outputs = []
+        for mode in ("native", "indexed"):
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                try:
+                    result = assign_radonpy(
+                        mol, "gaff2", charge="gasteiger", topology=mode, use_mdl=use_mdl
+                    )
+                    outputs.append((snapshot(result.mol), result.site_ids, log.getvalue()))
+                except ForceFieldError as exc:
+                    outputs.append((type(exc), str(exc), log.getvalue()))
+>       assert outputs[0] == outputs[1]
+E       AssertionError: assert ({'graph': '[..., 5, ...), '') == ({'graph': '[..., 5, ...), '')
+E         
+E         At index 0 diff: {'graph': '[H]C([H])([H])C([H])([H])[H].[H]OC([H])([H])C([H])([H])[H].[H]c1c([H])c([H])c([H])c([H])c1[H]', 'atoms': [{'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE object at 0x7feba13dca40>, '_GasteigerCharge': -0.06826238342059164, '_GasteigerHCharge': 0.0, 'AtomicCharge': -0.06826238342059164}, {'ff_type': 'c3', 'ff_epsilon': 0.1078, 'ff_sigma': 3.397709531243626, '__computedProps': <rdkit.rdBase._vectNSt7__cxx1112basic_stringIcSt11char_t...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_radonpy_topology.py:71: AssertionError
+================================================================ short test summary info ================================================================
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CCCCCC] - AssertionError: assert ({'graph': '[..., 5, ......
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CCOCCO] - AssertionError: assert ({'graph': '[..., 5, ......
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CC(C)(C)CC] - AssertionError: assert ({'graph': '[..., 5,...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-C1CCCCC1] - AssertionError: assert ({'graph': '[..., 5, ....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-c1ccccc1] - AssertionError: assert ({'graph': '[..., 5, ....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-c1ccncc1] - AssertionError: assert ({'graph': '[..., 5, ....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-c1cc[nH]c1] - AssertionError: assert ({'graph': '[..., 5,...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CC(=O)NCC] - AssertionError: assert ({'graph': '[..., 5, ...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CCOC(=O)N(C)C] - AssertionError: assert ({'graph': '[...,...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CCSCC] - AssertionError: assert ({'graph': '[..., 5, ...)...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CS(=O)(=O)C] - AssertionError: assert ({'graph': '[..., 5...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-FC(F)(F)OC(F)(F)F] - AssertionError: assert ({'graph': 'F...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CC(Cl)Br] - AssertionError: assert ({'graph': '[...r cl,c...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-C[C@H](O)C(=O)O] - AssertionError: assert ({'graph': '[.....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-C/C=C/C] - AssertionError: assert ({'graph': '[..., 5, .....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-C[NH3+]] - AssertionError: assert ({'graph': '[..., 5, .....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CC(=O)[O-]] - AssertionError: assert ({'graph': '[..., 5,...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CCOP(=O)(OCC)OCC] - AssertionError: assert ({'graph': '[....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[False-CC.CCO.c1ccccc1] - AssertionError: assert ({'graph': '[.....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CCCCCC] - AssertionError: assert ({'graph': '[..., 5, ...)...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CCOCCO] - AssertionError: assert ({'graph': '[..., 5, ...)...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CC(C)(C)CC] - AssertionError: assert ({'graph': '[..., 5, ...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-C1CCCCC1] - AssertionError: assert ({'graph': '[..., 5, .....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-c1ccccc1] - AssertionError: assert ({'graph': '[..., 5, .....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-c1ccncc1] - AssertionError: assert ({'graph': '[..., 5, .....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-c1cc[nH]c1] - AssertionError: assert ({'graph': '[..., 5, ...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CC(=O)NCC] - AssertionError: assert ({'graph': '[..., 5, ....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CCOC(=O)N(C)C] - AssertionError: assert ({'graph': '[..., ...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CCSCC] - AssertionError: assert ({'graph': '[..., 5, ...),...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CS(=O)(=O)C] - AssertionError: assert ({'graph': '[..., 5,...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-FC(F)(F)OC(F)(F)F] - AssertionError: assert ({'graph': 'F....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CC(Cl)Br] - AssertionError: assert ({'graph': '[...r cl,c3...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-C[C@H](O)C(=O)O] - AssertionError: assert ({'graph': '[......
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-C/C=C/C] - AssertionError: assert ({'graph': '[..., 5, ......
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-C[NH3+]] - AssertionError: assert ({'graph': '[..., 5, ......
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CC(=O)[O-]] - AssertionError: assert ({'graph': '[..., 5, ...
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CCOP(=O)(OCC)OCC] - AssertionError: assert ({'graph': '[.....
+FAILED tests/test_radonpy_topology.py::test_native_order_parameters_and_failures_match[True-CC.CCO.c1ccccc1] - AssertionError: assert ({'graph': '[......
+38 failed, 33 passed, 32 deselected in 8.43s
