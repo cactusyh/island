@@ -30,6 +30,7 @@ class RadonPyAssignment:
     lj14_scale: float
     coulomb14_scale: float
     model: dict | None = None
+    topology_implementation: dict | None = None
 
 
 def assign_radonpy(
@@ -41,12 +42,16 @@ def assign_radonpy(
     retry_mdl: bool = True,
     db_file: str | Path | None = None,
     charge_options: dict | None = None,
+    topology: str = "auto",
 ) -> RadonPyAssignment:
     """Assign the selected RadonPy parameter library, in native units.
 
     ISLAND inputs retain stable site IDs. RDKit inputs retain atom order,
     stereo, conformers and preassigned charge properties, with zero-based IDs.
     charge_options are forwarded to RadonPy's charge calculator.
+    topology="auto" uses indexed duplicate lookup for the pinned native GAFF2
+    source; other implementations retain the upstream path. "native" disables
+    the optimization, while "indexed" requires the supported source explicitly.
     """
     from rdkit import Chem
 
@@ -82,6 +87,7 @@ def assign_radonpy(
         retry_mdl=retry_mdl,
         db_file=db_file,
         charge_options=charge_options,
+        topology=topology,
     )
 
 
@@ -95,6 +101,7 @@ def _assign(
     retry_mdl=True,
     db_file=None,
     charge_options=None,
+    topology="auto",
 ):
     if family not in FAMILIES:
         raise ValueError(f"Unknown RadonPy family {family!r}")
@@ -119,6 +126,9 @@ def _assign(
         "gaff2": gaff2.GAFF2,
         "gaff2_mod": gaff2_mod.GAFF2_mod,
     }[family](db_file=str(database))
+    from .radonpy_topology import configure
+
+    topology_implementation = configure(engine, topology)
     if not engine.ff_assign(mol, useMDL=use_mdl, retryMDL=retry_mdl):
         raise ForceFieldError(
             f"RadonPy could not assign {family} to the supplied graph"
@@ -142,4 +152,5 @@ def _assign(
         charge,
         engine.param.lj_c14,
         engine.param.c_c14,
+        topology_implementation=topology_implementation,
     )

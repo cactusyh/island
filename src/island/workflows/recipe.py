@@ -186,6 +186,7 @@ def _assign(recipe, packed, out, field_dir):
             "engine": assignment.version,
             "field_sha256": {ff.name + ".json": assignment.database_sha256},
             "charge_method": assignment.charge_method,
+            "topology_implementation": assignment.topology_implementation,
             "site_groups": {i + 1: [s] for i, s in enumerate(assignment.site_ids)},
             "lj14_scale": assignment.lj14_scale,
             "coulomb14_scale": assignment.coulomb14_scale,
