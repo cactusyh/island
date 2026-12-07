@@ -10,6 +10,7 @@ import numpy as np
 import psutil
 
 from island.workflows.recipe import digest, run_recipe, write_json
+from island.workflows.recipe_compression import site_order
 from island.workflows.recipe_reuse import reuse_packing
 from scripts.validate_j157 import provenance, source_inventory
 from scripts.validate_j159_topology import evaluate
@@ -102,6 +103,12 @@ def main():
                 out / "assignment", root / "singlepoint", engines["lammps"], 0
             ),
         )
+        order = site_order(report["site_groups"], audit["atoms"])
+        with np.load(out / "packing/coordinates.npz") as packed:
+            if not np.allclose(
+                xyz, packed["xyz"][order], rtol=0, atol=1e-7
+            ) or not np.allclose(box, packed["box"], rtol=0, atol=1e-9):
+                raise ValueError("Native export changed coordinates or periodic box")
         if (
             forces.shape != (audit["atoms"], 3)
             or not np.isfinite(forces).all()
@@ -126,6 +133,7 @@ def main():
             packing_checkpoint_sha256=packing_sha,
             assignment_checkpoint_sha256=assignment_sha,
             replay_unchanged=True,
+            mapped_coordinates_and_box_preserved=True,
             md_equilibrium="unmeasured",
         )
     except Exception as exc:  # noqa: BLE001 - preserve failed validation
