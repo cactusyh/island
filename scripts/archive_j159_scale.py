@@ -6,6 +6,7 @@ import subprocess
 import tarfile
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from scripts.archive_j157 import (
     bundle as gzip_bundle,
@@ -45,7 +46,10 @@ def main():
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--log", type=Path, action="append", default=[])
     parser.add_argument("--compression", choices=("gz", "xz"), default="gz")
+    parser.add_argument("--max-member-mib", type=int)
     args = parser.parse_args()
+    if args.max_member_mib is not None and args.max_member_mib < 1:
+        parser.error("max-member-mib must be positive")
     root, dest = args.trial.resolve(), args.destination.resolve()
     manifest, result, receipt = (
         load(root / f"{n}.json") for n in ("manifest", "results", "receipt")
@@ -94,12 +98,52 @@ def main():
             raise ValueError("Final checkpoint inventory changed")
     dest.mkdir(parents=True, exist_ok=False)
     inventory = {}
+    reconstruction = {}
     for directory in sorted(run.iterdir()):
         if directory.is_dir():
             name = directory.name + "-raw.tar." + args.compression
+            files = [p for p in directory.rglob("*") if p.is_file()]
+            limit = args.max_member_mib * 1024**2 if args.max_member_mib else None
+            large = [p for p in sorted(files) if limit and p.stat().st_size > limit]
+            for index, path in enumerate(large, 1):
+                if path.is_symlink():
+                    raise ValueError("Unexpected evidence symlink")
+                parts = []
+                original_sha = digest(path)
+                combined = sha256()
+                with (
+                    TemporaryDirectory(prefix="island-archive-") as temporary,
+                    path.open("rb") as stream,
+                ):
+                    scratch = Path(temporary)
+                    part_index = 0
+                    while data := stream.read(limit):
+                        part_index += 1
+                        relative = (
+                            f"file-parts/{directory.name}/{index}/{part_index:04d}"
+                        )
+                        piece = scratch / relative
+                        piece.parent.mkdir(parents=True, exist_ok=True)
+                        piece.write_bytes(data)
+                        combined.update(data)
+                        part_name = f"{directory.name}-file-{index:04d}-part-{part_index:04d}.tar.{args.compression}"
+                        inventory[part_name] = bundle(
+                            scratch, [piece], dest / part_name
+                        )
+                        parts.append(relative)
+                        piece.unlink()
+                if combined.hexdigest() != original_sha:
+                    raise ValueError("File changed while archiving: " + str(path))
+                reconstruction[str(path.relative_to(root))] = {
+                    "sha256": original_sha,
+                    "bytes": path.stat().st_size,
+                    "parts": parts,
+                }
             inventory[name] = bundle(
-                root, [p for p in directory.rglob("*") if p.is_file()], dest / name
+                root, [p for p in files if p not in large], dest / name
             )
+    if reconstruction:
+        write(dest / "reconstruction.json", reconstruction)
     metadata = "run-metadata.tar." + args.compression
     inventory[metadata] = bundle(
         root, [p for p in run.iterdir() if p.is_file()], dest / metadata
