@@ -481,6 +481,8 @@ class PolymerRecipe:
             payload.pop("conformation")
         if self.packing is None:
             payload.pop("packing")
+        else:
+            payload["packing"] = self.packing.payload()
         if self.compression is None:
             payload.pop("compression")
         else:

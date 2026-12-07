@@ -1,7 +1,7 @@
 """Explicit bounded packing and independent periodic-geometry acceptance."""
 
 import math
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 
 @dataclass(frozen=True)
@@ -11,8 +11,38 @@ class RecipePacking:
     vdw_scale: float = 0.6
     max_reported_contacts: int = 100
     packmol_disable_movebad: bool = False
+    strategy: str = "direct"
+    batch_chains: int = 15
+    loops_per_batch: int = 100
+    boundary_margin_A: float = 0.2
+    max_rollbacks: int = 2
+    rollback_batches: int = 1
 
     def __post_init__(self):
+        if self.strategy not in ("direct", "staged"):
+            raise ValueError("packing strategy must be direct or staged")
+        for name, low in (
+            ("batch_chains", 1),
+            ("loops_per_batch", 1),
+            ("max_rollbacks", 0),
+            ("rollback_batches", 1),
+        ):
+            if type(getattr(self, name)) is not int or getattr(self, name) < low:
+                raise ValueError(f"{name} must be an integer >= {low}")
+        if (
+            type(self.boundary_margin_A) not in (int, float)
+            or not math.isfinite(self.boundary_margin_A)
+            or self.boundary_margin_A < 0
+        ):
+            raise ValueError("boundary_margin_A must be finite and nonnegative")
+        if self.strategy == "direct" and (
+            self.batch_chains != 15
+            or self.loops_per_batch != 100
+            or self.boundary_margin_A != 0.2
+            or self.max_rollbacks != 2
+            or self.rollback_batches != 1
+        ):
+            raise ValueError("Batch settings require staged packing")
         if type(self.packmol_disable_movebad) is not bool:
             raise ValueError("packmol_disable_movebad must be a boolean")
         if type(self.max_attempts) is not int or not 1 <= self.max_attempts <= 100:
@@ -36,6 +66,20 @@ class RecipePacking:
             or self.max_reported_contacts < 0
         ):
             raise ValueError("max_reported_contacts must be a nonnegative integer")
+
+    def payload(self):
+        value = asdict(self)
+        if self.strategy == "direct":
+            for name in (
+                "strategy",
+                "batch_chains",
+                "loops_per_batch",
+                "boundary_margin_A",
+                "max_rollbacks",
+                "rollback_batches",
+            ):
+                value.pop(name)
+        return value
 
 
 class PackingGeometryError(RuntimeError):

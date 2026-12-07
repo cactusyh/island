@@ -418,9 +418,19 @@ def _run(recipe, out, lammps, packmol, stop_after):
         else:
             phase = "packing"
             write_json(out / "status.json", {"status": "running", "stage": phase})
+            staged = recipe.packing and recipe.packing.strategy == "staged"
+            if staged and not (out / phase).exists():
+                from .recipe_staged_packing import prepare
+
+                prepare(recipe, out / "packing-state", packmol)
             with checkpoint(out, phase) as (work, exists):
                 if not exists:
-                    _pack_chains(recipe, work, packmol)
+                    if staged:
+                        from .recipe_staged_packing import export
+
+                        export(out / "packing-state", work)
+                    else:
+                        _pack_chains(recipe, work, packmol)
             if stop_after == phase:
                 return _paused(out, phase)
             phase = "assignment"
