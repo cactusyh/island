@@ -1,0 +1,404 @@
+{
+  "recipe_sha256": "12fac8a85f27ac7cdd8f400d59469a3a9ac4084df2e907d6e0da1f8ae154597e",
+  "minimization": {
+    "stopping_criterion": "max iterations",
+    "force_max_initial_kcal_mol_A": 2023.7915,
+    "force_max_final_kcal_mol_A": 7.606127,
+    "force_reduced": true,
+    "force_tolerance_reached": false,
+    "log_sha256": "97428f0b3ab1f411b467cdee709b3d5d222dbf06214c631f9998e7ebb9809516"
+  },
+  "stages": [
+    {
+      "stage": "nvt",
+      "checkpoint_sha256": "45336135d4cf18d02730dde0b427609749aadf6f375489883d989b48d523a365",
+      "samples": 9,
+      "temperature_range_k": [
+        133.1420968834445,
+        299.9999999999925
+      ],
+      "potential_range_kcal_mol": [
+        13262.86758903589,
+        74486.13596826338
+      ],
+      "pressure_range_atm": [
+        -899.2212643815013,
+        1026.164789059148
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 105.4294765419082,
+      "native": {
+        "steps": 2000,
+        "time_fs": 500.0,
+        "ensemble": "nvt",
+        "temperature_k": 208.3510772075363,
+        "potential_kcal_mol": 72098.37349786882,
+        "pressure_atm": -510.216646087584,
+        "density_g_cm3": 0.1499999867984647,
+        "box_A": [
+          173.017067376034,
+          173.017067376034,
+          173.017067376034
+        ],
+        "particles": 100320,
+        "frames": 9,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0001",
+      "checkpoint_sha256": "750bea1f6cdce38d6e977b0196eb25d56cb597507dd0b644e086a62c43b4c7b1",
+      "samples": 21,
+      "temperature_range_k": [
+        208.3510772075364,
+        303.3845354309367
+      ],
+      "potential_range_kcal_mol": [
+        72098.3734978688,
+        100375.9546581657
+      ],
+      "pressure_range_atm": [
+        -510.2166460875785,
+        512.1130423650944
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 137.5723262261641,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 296.0041662229008,
+        "potential_kcal_mol": 98299.10785136562,
+        "pressure_atm": 116.6619120613108,
+        "density_g_cm3": 0.1999999823982894,
+        "box_A": [
+          157.1964380201204,
+          157.1964380201204,
+          157.1964380201204
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0001",
+        "target_density_g_cm3": 0.2
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0002",
+      "checkpoint_sha256": "f53c890f9905151bf221f02981a8014e795673f568ebd5a865e0fd89f37a5cc1",
+      "samples": 21,
+      "temperature_range_k": [
+        296.0041662229004,
+        302.2524973909258
+      ],
+      "potential_range_kcal_mol": [
+        95699.10796393699,
+        99246.32431632078
+      ],
+      "pressure_range_atm": [
+        -114.6520700477644,
+        129.3556263958922
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 128.0314421256341,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 298.7093597848327,
+        "potential_kcal_mol": 95699.10796393699,
+        "pressure_atm": 9.649137087835305,
+        "density_g_cm3": 0.2499999779978615,
+        "box_A": [
+          145.92824627957884,
+          145.92824627957884,
+          145.92824627957884
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0002",
+        "target_density_g_cm3": 0.25
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0003",
+      "checkpoint_sha256": "d98b3d6e8f95163ee2cd01eaac078fff5e1a4db78c9d7b542a48df18b0a69cfc",
+      "samples": 21,
+      "temperature_range_k": [
+        298.6257284987777,
+        301.837756121664
+      ],
+      "potential_range_kcal_mol": [
+        92710.71295224928,
+        95915.67895832092
+      ],
+      "pressure_range_atm": [
+        -111.9356623484501,
+        163.7694169844958
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 120.2725830227153,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 299.2393081221416,
+        "potential_kcal_mol": 92991.2720003813,
+        "pressure_atm": -89.19342875742961,
+        "density_g_cm3": 0.299999973597434,
+        "box_A": [
+          137.32373738050762,
+          137.32373738050762,
+          137.32373738050762
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0003",
+        "target_density_g_cm3": 0.3
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0004",
+      "checkpoint_sha256": "473ec8d1df8db094efa8ddfce076c860e6ab27a22b64b29e805419dc2689ebb7",
+      "samples": 21,
+      "temperature_range_k": [
+        297.9485474552351,
+        301.9789409555892
+      ],
+      "potential_range_kcal_mol": [
+        89889.41177153638,
+        93162.33040200897
+      ],
+      "pressure_range_atm": [
+        -77.34692763136147,
+        181.4278040489971
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 128.7779594248845,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 299.596532254898,
+        "potential_kcal_mol": 90092.4127049655,
+        "pressure_atm": 21.84657950999272,
+        "density_g_cm3": 0.3599999683169207,
+        "box_A": [
+          129.22658449565415,
+          129.22658449565415,
+          129.22658449565415
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0004",
+        "target_density_g_cm3": 0.36
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0005",
+      "checkpoint_sha256": "b1f97a5745129de8f1d831c9bb0bc148b0b7940db265f4f6b073be14fbde1982",
+      "samples": 21,
+      "temperature_range_k": [
+        297.8980584106905,
+        301.5422775310278
+      ],
+      "potential_range_kcal_mol": [
+        87793.22882335428,
+        90648.70728167424
+      ],
+      "pressure_range_atm": [
+        -74.32158454796979,
+        252.1326734817812
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 115.475017549711,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 300.5589232011819,
+        "potential_kcal_mol": 87793.22882335428,
+        "pressure_atm": 191.7842007021998,
+        "density_g_cm3": 0.4199999630364076,
+        "box_A": [
+          122.75417429710842,
+          122.75417429710842,
+          122.75417429710842
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0005",
+        "target_density_g_cm3": 0.42
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0006",
+      "checkpoint_sha256": "8f0a64fd1e52cfb9a23a1e09b47654774bedc8e5073ba7b1e29ce6e08fe15ac7",
+      "samples": 21,
+      "temperature_range_k": [
+        298.8735142073614,
+        302.0151326509671
+      ],
+      "potential_range_kcal_mol": [
+        85346.11999830315,
+        88180.68280667056
+      ],
+      "pressure_range_atm": [
+        -97.64139439107566,
+        273.9896134246998
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 136.2968687917308,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 300.3006785983557,
+        "potential_kcal_mol": 85529.36706516535,
+        "pressure_atm": 91.57499554704495,
+        "density_g_cm3": 0.4799999577558944,
+        "box_A": [
+          117.41014391420778,
+          117.41014391420778,
+          117.41014391420778
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0006",
+        "target_density_g_cm3": 0.48
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0007",
+      "checkpoint_sha256": "89c069593726d152832205c15f943704e42ee71cb3c5ea2ecb5fa6ee51668fcf",
+      "samples": 21,
+      "temperature_range_k": [
+        298.3224531776727,
+        301.4710121522187
+      ],
+      "potential_range_kcal_mol": [
+        83291.7841459501,
+        85894.6729345118
+      ],
+      "pressure_range_atm": [
+        -145.142543139031,
+        355.7314504854279
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 157.4521204840629,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 300.7061600150529,
+        "potential_kcal_mol": 83347.48816783357,
+        "pressure_atm": 355.7314504854279,
+        "density_g_cm3": 0.5399999524753827,
+        "box_A": [
+          112.88981973999813,
+          112.88981973999813,
+          112.88981973999813
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0007",
+        "target_density_g_cm3": 0.54
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "compression-0008",
+      "checkpoint_sha256": "39b1c1fc7f39b40e40d38d15519dfe90f82046fa7c9b06e62cca401c8aa50221",
+      "samples": 21,
+      "temperature_range_k": [
+        298.8513546323813,
+        301.6503310956627
+      ],
+      "potential_range_kcal_mol": [
+        81178.21278079071,
+        83751.2826465676
+      ],
+      "pressure_range_atm": [
+        64.35331627666596,
+        639.4846608718564
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 122.6471600502343,
+      "native": {
+        "steps": 5000,
+        "time_fs": 1250.0,
+        "ensemble": "nvt",
+        "temperature_k": 301.0137468682696,
+        "potential_kcal_mol": 81178.21278079071,
+        "pressure_atm": 242.698580991184,
+        "density_g_cm3": 0.599999947194868,
+        "box_A": [
+          108.99392258901126,
+          108.99392258901126,
+          108.99392258901126
+        ],
+        "particles": 100320,
+        "frames": 21,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05,
+        "stage": "compression-0008",
+        "target_density_g_cm3": 0.6
+      },
+      "geometry_status": "passed"
+    },
+    {
+      "stage": "npt",
+      "checkpoint_sha256": "9e5bd785a724cbd11b5b8bc04bdb06915003d4e99604f9c555ac8bd9b92b5a98",
+      "samples": 17,
+      "temperature_range_k": [
+        298.4733232030054,
+        301.0137468682698
+      ],
+      "potential_range_kcal_mol": [
+        81177.5550917332,
+        82146.88372697892
+      ],
+      "pressure_range_atm": [
+        -203.285314550362,
+        336.4862832557618
+      ],
+      "endpoint_max_abs_force_kcal_mol_A": 122.7354931293139,
+      "native": {
+        "steps": 4000,
+        "time_fs": 1000.0,
+        "ensemble": "npt",
+        "temperature_k": 299.5744130860333,
+        "potential_kcal_mol": 81764.43666682333,
+        "pressure_atm": -114.0454849752293,
+        "density_g_cm3": 0.6013701078534466,
+        "box_A": [
+          108.9110824518895,
+          108.9110824518895,
+          108.9110824518895
+        ],
+        "particles": 100320,
+        "frames": 17,
+        "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+        "kspace_accuracy": 1e-05
+      },
+      "geometry_status": "passed"
+    }
+  ],
+  "equilibrium": "unmeasured",
+  "ring_threading": "unmeasured",
+  "status": "passed",
+  "scope": "minimization force reduction, finite sampled MD and accepted endpoints; not equilibrium",
+  "driver_sha256": "14743dabf54e23fd2ba79a130affb9df4ad668559261a322012c034d2b8bda82"
+}
