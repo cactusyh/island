@@ -8,7 +8,35 @@ import pytest
 from test_phase_4j159 import recipe
 
 from island.workflows.recipe import checkpoint, digest, run_recipe
+from island.workflows.recipe_config import PolymerRecipe
 from island.workflows.recipe_reuse import reuse_packing
+
+
+@pytest.mark.parametrize("escape", [False, True])
+def test_incomplete_or_external_checkpoint_is_rejected(tmp_path, escape):
+    source = tmp_path / "source"
+    packed = source / "packing"
+    packed.mkdir(parents=True)
+    raw = recipe()
+    (source / "recipe.json").write_text(
+        json.dumps(PolymerRecipe.from_dict(raw).payload())
+    )
+    files = {}
+    if escape:
+        for name in (
+            "molecule.json",
+            "coordinates.npz",
+            "site-map.json",
+            "periodic-geometry.json",
+        ):
+            (packed / name).write_text("placeholder")
+            files[name] = digest(packed / name)
+        files["../recipe.json"] = digest(source / "recipe.json")
+    (packed / "checkpoint.json").write_text(json.dumps(files))
+    target = tmp_path / "target"
+    with pytest.raises(ValueError, match="Invalid packing|lacks audited"):
+        reuse_packing(source, target, raw)
+    assert not target.exists()
 
 
 @pytest.mark.skipif(
