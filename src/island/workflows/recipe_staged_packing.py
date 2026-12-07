@@ -22,6 +22,35 @@ from .recipe_chains import expand
 from .recipe_packing import PackingGeometryError, assemble, verify_rigid_placement
 
 
+class AttemptTiming:
+    """Partition one live attempt; replay never changes stored measurements."""
+
+    def __init__(self, root, name, work, first, end):
+        self.root, self.name, self.work = root, name, work
+        self.first, self.end = first, end
+        self.phase = None
+        self.started = time.monotonic()
+        self.seconds = {}
+
+    def enter(self, phase):
+        now = time.monotonic()
+        if self.phase is not None:
+            self.seconds[self.phase] = now - self.started
+        self.phase, self.started = phase, now
+        if phase is not None:
+            write_json(
+                self.root / "current.json",
+                {
+                    "status": "running",
+                    "stage": phase,
+                    "attempt": self.name,
+                    "first_chain": self.first + 1,
+                    "last_chain": self.end,
+                    "work_directory": self.work.relative_to(self.root).as_posix(),
+                },
+            )
+
+
 def load(path):
     return json.loads(path.read_text())
 
@@ -250,6 +279,16 @@ def prepare(recipe, root, engine, *, chain_builder=None):
         name = f"chain-{i + 1:05d}"
         with checkpoint(inputs, name) as (work, exists):
             if not exists:
+                write_json(
+                    root / "current.json",
+                    {
+                        "status": "running",
+                        "stage": "initial_chain_build",
+                        "chain": i + 1,
+                        "total_chains": len(recipes),
+                        "work_directory": work.relative_to(root).as_posix(),
+                    },
+                )
                 start = time.monotonic()
                 mol = builder(
                     spec, work, conformer_seed=spec.seed, random_coordinates=False
@@ -303,6 +342,8 @@ def prepare(recipe, root, engine, *, chain_builder=None):
                 else:
                     start = time.monotonic()
                     building = True
+                    timing = AttemptTiming(root, name, work, first, end)
+                    timing.enter("chain_preparation")
                     try:
                         added = []
                         for i in range(first, end):
@@ -334,7 +375,9 @@ def prepare(recipe, root, engine, *, chain_builder=None):
                             added.append(mol)
                         building = False
                         current = chains + added
+                        timing.enter("placement")
                         placed = place(current, xyz, box, seed, cfg, engine, work)
+                        timing.enter("geometry_audit")
                         audit(
                             current,
                             recipes[:end],
@@ -346,6 +389,7 @@ def prepare(recipe, root, engine, *, chain_builder=None):
                             cfg,
                             work,
                         )
+                        timing.enter("serialization")
                         np.savez(work / "coordinates.npz", xyz=placed, box=box)
                         result = {
                             "status": "accepted",
@@ -363,6 +407,10 @@ def prepare(recipe, root, engine, *, chain_builder=None):
                         }
                         if isinstance(exc, KeyboardInterrupt):
                             interrupted = exc
+                    finally:
+                        timing.enter(None)
+                    result["phase_seconds"] = timing.seconds
+                    result["seconds"] = time.monotonic() - start
                 write_json(work / "result.json", result)
         work = journals / name
         if load(work / "attempt.json") != attempt_contract:
@@ -376,6 +424,16 @@ def prepare(recipe, root, engine, *, chain_builder=None):
         }
         history.append(entry)
         number += 1
+        write_json(
+            root / "current.json",
+            {
+                "status": result["status"],
+                "attempt": name,
+                "first_chain": first + 1,
+                "last_chain": end,
+                "work_directory": work.relative_to(root).as_posix(),
+            },
+        )
         if interrupted is not None:
             raise interrupted
         if result["status"] == "accepted":
@@ -497,6 +555,7 @@ def prepare(recipe, root, engine, *, chain_builder=None):
             "rollbacks": rollbacks,
         },
     )
+    write_json(root / "current.json", {"status": "completed", "stage": "packing"})
 
 
 def export(root, out):

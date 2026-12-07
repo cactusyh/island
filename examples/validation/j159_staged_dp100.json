@@ -1,0 +1,29 @@
+{
+  "architecture": "homopolymer",
+  "polymer": {
+    "repeat_units": {
+      "A": "*CC*"
+    },
+    "dp": 100
+  },
+  "chains": 18,
+  "seed": 2026,
+  "density_g_cm3": 0.15,
+  "forcefield": {
+    "name": "gaff2",
+    "charge": "gasteiger"
+  },
+  "conformation": {
+    "method": "graph_templates"
+  },
+  "packing": {
+    "strategy": "staged",
+    "batch_chains": 3,
+    "max_attempts": 2,
+    "max_rollbacks": 2,
+    "rollback_batches": 1,
+    "loops_per_batch": 100,
+    "boundary_margin_A": 0.2,
+    "packmol_timeout_seconds": null
+  }
+}

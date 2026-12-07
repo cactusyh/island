@@ -333,3 +333,29 @@ def test_relative_field_directory_matches_public_saved_recipe(tmp_path, monkeypa
     )
     staged.prepare(cfg, root, sys.executable, chain_builder=builder)
     assert staged.load(root / "progress.json")["status"] == "completed"
+
+
+def test_live_stage_is_visible_and_failed_time_survives_resume(tmp_path, monkeypatch):
+    calls = []
+
+    def interrupted(*args):
+        current = staged.load(tmp_path / "current.json")
+        assert current["stage"] == "placement"
+        assert (tmp_path / current["work_directory"]).is_dir()
+        calls.append(current["first_chain"])
+        if len(calls) == 2:
+            raise KeyboardInterrupt()
+        return placement(*args)
+
+    monkeypatch.setattr(staged, "place", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        staged.prepare(recipe(), tmp_path, sys.executable, chain_builder=builder)
+    failed = tmp_path / "attempts/attempt-00001/result.json"
+    measured = digest(failed)
+    row = staged.load(failed)
+    assert set(row["phase_seconds"]) == {"chain_preparation", "placement"}
+    assert all(v >= 0 for v in row["phase_seconds"].values())
+    assert sum(row["phase_seconds"].values()) <= row["seconds"]
+    staged.prepare(recipe(), tmp_path, sys.executable, chain_builder=builder)
+    assert digest(failed) == measured
+    assert staged.load(tmp_path / "current.json")["status"] == "completed"

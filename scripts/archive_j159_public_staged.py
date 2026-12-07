@@ -36,9 +36,30 @@ def main():
         raise ValueError("Incomplete panel receipt or denominator")
     source = Path(manifest["provenance"]["source_root"])
     verify_files(source, manifest["provenance"]["source_files"])
-    driver = source / "scripts/validate_j159_public_staged.py"
+    driver = source / manifest.get(
+        "driver_path", "scripts/validate_j159_public_staged.py"
+    )
+    if not driver.resolve().is_relative_to(source.resolve()):
+        raise ValueError("Driver path escapes source tree")
     if digest(driver) != manifest["driver_sha256"]:
         raise ValueError("Validation driver changed")
+    verify_files(source, manifest.get("helper_sha256", {}))
+    if "recipes" in manifest:
+        for row in results:
+            case = row["case"]
+            run = root / "run" / case
+            case_receipt = load(root / f"case-receipt-{case}.json")
+            if {
+                p.relative_to(run).as_posix() for p in run.rglob("*") if p.is_file()
+            } != set(case_receipt["files"]):
+                raise ValueError("Case file inventory changed")
+            verify_files(run, case_receipt["files"])
+            verify_files(root, case_receipt["observations"])
+            if row != {
+                **load(run / "benchmark-result.json"),
+                "peak_process_tree_rss_mib": case_receipt["peak_process_tree_rss_mib"],
+            }:
+                raise ValueError("Panel result differs from case receipt")
     checkpoints = list((root / "run").rglob("checkpoint.json"))
     for path in checkpoints:
         verify_files(path.parent, load(path))
@@ -53,8 +74,11 @@ def main():
     inventory["trial-metadata.tar.gz"] = bundle(
         root, metadata, dest / "trial-metadata.tar.gz"
     )
-    source_files = [source / p for p in manifest["provenance"]["source_files"]]
-    source_files.append(driver)
+    source_files = sorted(
+        {source / p for p in manifest["provenance"]["source_files"]}
+        | {source / p for p in manifest.get("helper_sha256", {})}
+        | {driver}
+    )
     # Prefix sources to avoid colliding with trial metadata on restoration.
     with_source = root / "frozen-source"
     with_source.mkdir(exist_ok=False)
