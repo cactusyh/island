@@ -3,17 +3,36 @@
 import argparse
 import shutil
 import subprocess
+import tarfile
 from hashlib import sha256
 from pathlib import Path
 
 from scripts.archive_j157 import (
-    bundle,
+    bundle as gzip_bundle,
     digest,
     load,
     verify_archive,
     verify_files,
     write,
 )
+
+
+def bundle(root, paths, target):
+    if target.suffix != ".xz":
+        return gzip_bundle(root, paths, target)
+    members = {}
+    with tarfile.open(target, "w:xz") as tar:
+        for path in sorted(paths):
+            if path.is_symlink():
+                raise ValueError("Unexpected evidence symlink: " + str(path))
+            relative = str(path.relative_to(root))
+            members[relative] = digest(path)
+            info = tarfile.TarInfo(relative)
+            info.size = path.stat().st_size
+            info.mode = 0o644
+            with path.open("rb") as stream:
+                tar.addfile(info, stream)
+    return {"sha256": digest(target), "members": members}
 
 
 def main():
@@ -23,6 +42,7 @@ def main():
     parser.add_argument("--commit", required=True)
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--log", type=Path, action="append", default=[])
+    parser.add_argument("--compression", choices=("gz", "xz"), default="gz")
     args = parser.parse_args()
     root, dest = args.trial.resolve(), args.destination.resolve()
     manifest, result, receipt = (
@@ -74,12 +94,13 @@ def main():
     inventory = {}
     for directory in sorted(run.iterdir()):
         if directory.is_dir():
-            name = directory.name + "-raw.tar.gz"
+            name = directory.name + "-raw.tar." + args.compression
             inventory[name] = bundle(
                 root, [p for p in directory.rglob("*") if p.is_file()], dest / name
             )
-    inventory["run-metadata.tar.gz"] = bundle(
-        root, [p for p in run.iterdir() if p.is_file()], dest / "run-metadata.tar.gz"
+    metadata = "run-metadata.tar." + args.compression
+    inventory[metadata] = bundle(
+        root, [p for p in run.iterdir() if p.is_file()], dest / metadata
     )
     invocation_results = []
     if (root / "invocations").exists():
@@ -110,20 +131,22 @@ def main():
                     },
                 }
             )
-        inventory["invocations-raw.tar.gz"] = bundle(
+        history_name = "invocations-raw.tar." + args.compression
+        inventory[history_name] = bundle(
             root,
             [p for p in (root / "invocations").rglob("*") if p.is_file()],
-            dest / "invocations-raw.tar.gz",
+            dest / history_name,
         )
     if args.profile:
-        inventory["assignment-profile.tar.gz"] = bundle(
+        profile_name = "assignment-profile.tar." + args.compression
+        inventory[profile_name] = bundle(
             args.profile,
             [
                 p
                 for p in args.profile.rglob("*")
                 if p.is_file() and "__pycache__" not in p.parts
             ],
-            dest / "assignment-profile.tar.gz",
+            dest / profile_name,
         )
     for name in ("manifest", "results", "receipt"):
         shutil.copyfile(
