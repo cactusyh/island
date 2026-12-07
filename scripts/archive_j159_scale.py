@@ -81,6 +81,7 @@ def main():
     inventory["run-metadata.tar.gz"] = bundle(
         root, [p for p in run.iterdir() if p.is_file()], dest / "run-metadata.tar.gz"
     )
+    invocation_results = []
     if (root / "invocations").exists():
         for invocation in sorted((root / "invocations").iterdir()):
             history = load(invocation / "receipt.json")
@@ -93,6 +94,22 @@ def main():
                 )
             ):
                 raise ValueError("Invocation receipt changed")
+            item = load(invocation / "results.json")
+            invocation_results.append(
+                {
+                    "invocation": invocation.name,
+                    **{
+                        k: item[k]
+                        for k in (
+                            "status",
+                            "through",
+                            "seconds",
+                            "stages",
+                            "peak_process_tree_rss_mib",
+                        )
+                    },
+                }
+            )
         inventory["invocations-raw.tar.gz"] = bundle(
             root,
             [p for p in (root / "invocations").rglob("*") if p.is_file()],
@@ -122,6 +139,13 @@ def main():
         "status": result["status"],
         "through": result.get("through", "npt"),
         "seconds": result["seconds"],
+        "seconds_scope": "latest_invocation"
+        if invocation_results
+        else "complete_trial",
+        "invocations": invocation_results,
+        "invocation_seconds_total": sum(r["seconds"] for r in invocation_results)
+        if invocation_results
+        else result["seconds"],
         "stages": result["stages"],
         "peak_process_tree_rss_mib": result["peak_process_tree_rss_mib"],
         "verified_checkpoint_files": sum(len(load(p)) for p in checkpoints),
