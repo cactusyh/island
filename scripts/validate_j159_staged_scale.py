@@ -201,9 +201,9 @@ def main():
                     current,
                     box,
                     site_map=site_map,
-                    expected_density=cfg.density_g_cm3
-                    * masses[:end].sum()
-                    / masses.sum(),
+                    expected_density=float(
+                        cfg.density_g_cm3 * masses[:end].sum() / masses.sum()
+                    ),
                     vdw_scale=cfg.packing.vdw_scale,
                     max_reported_contacts=cfg.packing.max_reported_contacts,
                 )
