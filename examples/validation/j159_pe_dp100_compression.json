@@ -1,0 +1,46 @@
+{
+  "architecture": "homopolymer",
+  "polymer": {
+    "repeat_units": {
+      "A": "*CC*"
+    },
+    "dp": 100,
+    "end_groups": [
+      "*C",
+      "*C"
+    ]
+  },
+  "conformation": {
+    "method": "graph_templates"
+  },
+  "forcefield": {
+    "name": "gaff2",
+    "charge": "gasteiger"
+  },
+  "seed": 2026,
+  "chains": 2,
+  "density_g_cm3": 0.15,
+  "packing": {
+    "packmol_timeout_seconds": null
+  },
+  "compression": {
+    "density_targets_g_cm3": [
+      0.2,
+      0.25,
+      0.3,
+      0.36,
+      0.42,
+      0.48,
+      0.54,
+      0.6
+    ],
+    "steps_per_stage": 5000
+  },
+  "md": {
+    "timestep_fs": 0.25,
+    "nvt_steps": 2000,
+    "npt_steps": 4000,
+    "sample_every": 250,
+    "segment_steps": 2000
+  }
+}
