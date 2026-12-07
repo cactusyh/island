@@ -63,3 +63,5 @@ PYTHONPATH=/path/restored/frozen-source/src:/path/restored/frozen-source:. \
 该验证除六例常规恢复外，还将 PE-2026 的最终装箱目录移到 `saved-packing`，禁止构链和 PACKMOL 调用，从批次记录重新组装，再要求最终检查点 SHA256 与原结果一致。它需要一份新的恢复目录，避免覆盖之前的重组验证副本。
 
 正式归档已实际完成上述取回、恢复和重组验证：[恢复收据](evidence/phase_4j159_public_staged/restored-replay.json)记录六例重放通过及 PE-2026 完全相同的重组结果；保留 `saved-packing` 后共校验 238 个检查点，其中新增 19 个来自保留副本，不增加独立实验样本数。
+
+后续 DP100、6/18 条链固定面板已完成，12/12 最终通过（其中两例经历自然失败和回退），新增分阶段耗时、进度和资源观测；见[DP100 独立报告](j159_staged_reliability.md)。该结果不修改本页 DP20 的历史验收分母。

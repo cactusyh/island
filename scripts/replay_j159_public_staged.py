@@ -1,8 +1,8 @@
 """Verify restored staged packing, including reassembly without native execution.
 
 Run with PYTHONPATH pointing to restored/frozen-source/src and its root to check
-against the actual archived package. The PE-2026 final checkpoint is moved aside
-once; accepted-batch state must recreate it byte-for-byte without PACKMOL/builds.
+against the actual archived package. The first successful case and naturally
+recovered cases are reassembled byte-for-byte without PACKMOL or chain builds.
 """
 
 import argparse
@@ -32,7 +32,16 @@ def main():
     original = staged.load(root / "results.json")
     if [r["case"] for r in original] != manifest["cases"]:
         raise ValueError("Restored panel denominator changed")
-    selected = next((r["case"] for r in original if r["status"] == "passed"), None)
+    first = next((r["case"] for r in original if r["status"] == "passed"), None)
+    selected = {first} | {
+        r["case"]
+        for r in original
+        if r["status"] == "passed"
+        and (
+            r.get("metrics", {}).get("rollbacks")
+            or r.get("metrics", {}).get("failure_categories")
+        )
+    }
     rows = []
     engines = {k: getattr(args, k) for k in ("packmol", "lammps")}
     for row in original:
@@ -77,7 +86,7 @@ def main():
         ):
             raise ValueError("Restored replay changed checkpoint")
         item = {"case": row["case"], "replay": True, "checkpoint_sha256": before}
-        if row["case"] == selected:
+        if row["case"] in selected:
             saved = run / "saved-packing"
             if saved.exists():
                 raise FileExistsError("Use a fresh restored directory for reassembly")
