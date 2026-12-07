@@ -45,7 +45,10 @@ def main():
         or not final_force < initial_force
     ):
         raise ValueError("Initial minimization did not reduce finite maximum force")
-    for name in ["nvt", *sorted(p.name for p in root.glob("compression-*"))]:
+    stages = ["nvt", *sorted(p.name for p in root.glob("compression-*"))]
+    if (root / "npt/checkpoint.json").exists():
+        stages.append("npt")
+    for name in stages:
         stage = root / name
         checkpoint = stage / "checkpoint.json"
         verify_files(stage, json.loads(checkpoint.read_text()))
