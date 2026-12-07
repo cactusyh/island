@@ -6,7 +6,7 @@ intended to become a multiscale polymer molecular simulation framework.
 The current model entrypoint uses one explicit `model` selector in assignment,
 preflight and recipe runs. Model records retain source hashes, chemical scope,
 evidence and effective numerical settings for checkpoint continuation.
-[Current usage](docs/current_model_workflow.md) · [J155 validation](docs/phase_4j155.md) · [Development status and J155–J164 plan](docs/development_status_and_plan_2026-12-03.md)
+[Current usage](docs/current_model_workflow.md) · [Evidence storage and recovery](docs/evidence_storage.md) · [J155 validation](docs/phase_4j155.md) · [Development status and J155–J164 plan](docs/development_status_and_plan_2026-12-03.md)
 
 The unified benchmark freezes inputs, model libraries and executable sources,
 runs native RadonPy and PolyJarvis comparisons, and retains complete denominators,
