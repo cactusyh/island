@@ -41,6 +41,9 @@ def execution_binding(ff, hashes, md, *, legacy=False, compression=None):
     """Bind effective settings, preserving the solver used by historical runs."""
     model = bind_model(description(ff), hashes)
     numerics = asdict(md)
+    # Preserve historical single-thread execution identities and resumability.
+    if md.lammps_threads == 1:
+        numerics.pop("lammps_threads")
     numerics["kspace_accuracy"] = (
         md.kspace_accuracy
         if md.kspace_accuracy is not None

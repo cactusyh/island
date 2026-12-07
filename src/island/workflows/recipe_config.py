@@ -110,8 +110,10 @@ class RecipeMD:
     sample_every: int = 100
     segment_steps: int = 2000
     kspace_accuracy: float | None = None
+    lammps_threads: int = 1
 
     def __post_init__(self):
+        positive(self.lammps_threads, "lammps_threads", integer=True)
         if self.kspace_accuracy is not None and (
             type(self.kspace_accuracy) not in (int, float)
             or not isfinite(self.kspace_accuracy)
@@ -438,6 +440,8 @@ class PolymerRecipe:
 
     def payload(self):
         payload = asdict(self)
+        if self.md.lammps_threads == 1:
+            payload["md"].pop("lammps_threads")
         if self.md.kspace_accuracy is None:
             payload["md"].pop("kspace_accuracy")
         if self.material is None:

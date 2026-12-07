@@ -147,7 +147,20 @@ write_dump all custom final.dump id x y z vx vy vz fx fy fz modify sort id forma
 print "$(step:%.0f) $(temp:%.16g) $(pe:%.16g) $(press:%.16g) $(density:%.16g)" file end.txt
 """
     (out / "md.in").write_text(script)
-    invoke(lammps, ["-nonbuf", "-in", "md.in"], out, "screen.log")
+    args = ["-nonbuf", "-in", "md.in"]
+    if md.lammps_threads > 1:
+        # package omp explicitly sets the team size even when the subprocess
+        # environment defaults to one thread. Unsupported styles fall back to
+        # their unsuffixed implementation, as prescribed by LAMMPS.
+        args = ["-sf", "omp", "-pk", "omp", str(md.lammps_threads), *args]
+        (out / "resources.json").write_text(
+            json.dumps(
+                {"lammps_threads": md.lammps_threads, "argv": [str(lammps), *args]},
+                indent=2,
+            )
+            + "\n"
+        )
+    invoke(lammps, args, out, "screen.log", isolate=True)
     values = np.loadtxt(out / "end.txt")
     step, xyz, box, _, _ = last_frame(out / "final.dump")
     if (
