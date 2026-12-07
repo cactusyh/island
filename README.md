@@ -8,6 +8,11 @@ preflight and recipe runs. Model records retain source hashes, chemical scope,
 evidence and effective numerical settings for checkpoint continuation.
 [Current usage](docs/current_model_workflow.md) · [Evidence storage and recovery](docs/evidence_storage.md) · [Minimization and preparation holds](docs/j159_preparation_protocol.md) · [J155 validation](docs/phase_4j155.md) · [Development status and J155–J164 plan](docs/development_status_and_plan_2026-12-03.md)
 
+Standalone minimization diagnostics reuse an assigned box and distinguish engine
+completion from force convergence. Fixed-input CG/SD sensitivity and endpoint
+energy–force probes preserve unsuccessful outcomes and immutable checkpoints.
+[Minimization diagnostics and next steps](docs/j159_minimization_diagnostics.md)
+
 The unified benchmark freezes inputs, model libraries and executable sources,
 runs native RadonPy and PolyJarvis comparisons, and retains complete denominators,
 timeouts and source-bound results for continuation. The complete J156 run records
