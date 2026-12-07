@@ -1,0 +1,57 @@
+{
+  "threads4": {
+    "source_commit": "10af990",
+    "status": "passed",
+    "atoms": 100320,
+    "energy_component_delta_kcal_mol": [
+      6.05359673500061e-09,
+      7.821654435247183e-11,
+      3.601599019020796e-10,
+      1.0186340659856796e-10,
+      0.0,
+      8.032657206058502e-09,
+      3.665263648144901e-10,
+      -3.71164787793532e-09
+    ],
+    "max_abs_energy_delta_kcal_mol": 8.032657206058502e-09,
+    "max_abs_force_delta_kcal_mol_A": 2.0463630789890885e-12,
+    "coordinates_unchanged": true,
+    "box_unchanged": true,
+    "seconds": 3.4298854172229767
+  },
+  "driver-smoke": {
+    "source_commit": "ba58678",
+    "status": "passed",
+    "through": "compression-0001",
+    "stages": [
+      {
+        "stage": "assignment",
+        "seconds": 1.5314862318336964
+      },
+      {
+        "stage": "nvt",
+        "seconds": 0.006814923137426376
+      },
+      {
+        "stage": "replay",
+        "seconds": 0.006029840558767319
+      }
+    ],
+    "audits": [],
+    "first_checkpoint_sha256": "728fa732d4ce78f5fdd93ab4140b1db44bb476c98ed654073ecb31ca102ae954",
+    "replay_through": "nvt",
+    "completed_replay_unchanged": true,
+    "checkpoints": {
+      "nvt/checkpoint.json": "d48c6db9cd74d170964d7de23b955ef854e389a5da1cd319a3d7ef642e21bb40",
+      "compression-0001/checkpoint.json": "728fa732d4ce78f5fdd93ab4140b1db44bb476c98ed654073ecb31ca102ae954",
+      "field/checkpoint.json": "8c4a51b4bd78a139f40db997259148ad4083fefded92dcbdab5ea22e72be79fe",
+      "assignment/checkpoint.json": "601097b26072d67f3dbfbec5e4e632b41312d8efbf8519748f483ae33bbcf92a",
+      "packing/checkpoint.json": "0f6419d06789c1bb262829f0ab11e399dac16e4bfbce127a5a5aef41ca371d15"
+    },
+    "seconds": 1.554305486381054,
+    "peak_process_tree_rss_mib": {
+      "assignment": 197.08203125
+    },
+    "monitor_error": {}
+  }
+}
