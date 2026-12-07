@@ -198,12 +198,16 @@ def minimization_record(work, cfg, *, engine_completed):
         norm = float(np.linalg.norm(forces))
         record.update(
             complete=len(reasons) == 1 and len(counts) == 1,
+            particles=len(forces),
+            rms_atomic_force_kcal_mol_A=norm / float(np.sqrt(len(forces))),
+            rms_force_component_kcal_mol_A=norm / float(np.sqrt(forces.size)),
             maximum_force_component_kcal_mol_A=float(np.max(np.abs(forces))),
             maximum_atomic_force_norm_kcal_mol_A=float(
                 np.max(np.linalg.norm(forces, axis=1))
             ),
             system_force_two_norm_kcal_mol_A=norm,
-            force_tolerance_reached=norm <= cfg.force_tolerance_kcal_mol_A,
+            force_tolerance_reached=cfg.force_tolerance_kcal_mol_A > 0
+            and norm <= cfg.force_tolerance_kcal_mol_A,
             minimized_dump_sha256=digest(dump),
         )
     write_json(work / "minimization.json", record)
