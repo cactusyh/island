@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "calls": [
+    {
+      "phase": "reuse",
+      "seconds": 11.875617478042841
+    },
+    {
+      "phase": "assignment",
+      "seconds": 410.80925327539444
+    },
+    {
+      "phase": "singlepoint",
+      "seconds": 4.424603819847107
+    },
+    {
+      "phase": "replay",
+      "seconds": 0.3023441322147846
+    }
+  ],
+  "atoms": 100320,
+  "chains": 165,
+  "model": {
+    "schema": 1,
+    "id": "radonpy:gaff2",
+    "family": "gaff2",
+    "native_field": "gaff2",
+    "engine": "radonpy",
+    "profile": null,
+    "backend": null,
+    "charge_method": "gasteiger",
+    "domain": "Selected native library; the complete graph must pass assignment.",
+    "evidence": "native_source",
+    "references": [
+      "docs/reference_assignment_zh.md"
+    ],
+    "physical_validation": "system_and_state_dependent_unmeasured",
+    "default_pppm_accuracy": 1e-05,
+    "source_sha256": {
+      "gaff2.json": "a2716ac9326851578c866d56a1999bac3d98f59c1a7a5f12ab03eb1b05a38d75"
+    },
+    "identity_sha256": "6893694824ea16d2015e3faf35eee6ab70e1e7775fbc818d303b22e2a4c9ff3d"
+  },
+  "topology_implementation": {
+    "algorithm": "indexed-v1",
+    "requested": "auto",
+    "source_sha256": {
+      "gaff": "eef468a810a7857422819ade511cebbfa1e5e1aec6ae191029ad1dc7f2ab48a7",
+      "gaff2": "c79fde63a9b0f53dfbb42a35fa4f5234afd051699cd83a1ac4b552655cc33fc3"
+    },
+    "adapter_sha256": "b5df0d5b16e726026302217e3986057d594e61b63d5bb9452480578b94cf2c2a"
+  },
+  "energy_components_kcal_mol": [
+    1100764.32023417,
+    9410.189260172096,
+    23551.4775578067,
+    53286.15301093152,
+    0.0,
+    1014152.397233869,
+    4911.682876972583,
+    -4547.579705581436
+  ],
+  "max_abs_force_kcal_mol_A": 2023.791524645142,
+  "packing_checkpoint_sha256": "bef0158cf5b81e34c07877231f134808b034168a91a86bcbb42f1c6d8ce9c384",
+  "assignment_checkpoint_sha256": "633d320702a9917c69270ca6432673c97394f162862f2b8b9f433126efa2ce64",
+  "replay_unchanged": true,
+  "mapped_coordinates_and_box_preserved": true,
+  "md_equilibrium": "unmeasured",
+  "seconds": 427.5362441726029,
+  "peak_process_tree_rss_mib": {
+    "reuse": 513.33984375,
+    "assignment": 1109.16015625,
+    "singlepoint": 858.30078125,
+    "replay": 612.8359375
+  }
+}

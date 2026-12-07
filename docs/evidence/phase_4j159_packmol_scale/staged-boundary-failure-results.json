@@ -1,0 +1,38 @@
+{
+  "status": "failed",
+  "stages": [
+    {
+      "first_chain": 1,
+      "last_chain": 15,
+      "parent_checkpoint_sha256": null,
+      "seed": 2026,
+      "stage": "batch-0001",
+      "status": "passed",
+      "packmol_seconds": 0.7495869025588036,
+      "audit_seconds": 1.0323186554014683,
+      "atoms": 9120,
+      "density_g_cm3": 0.013636363636365351
+    },
+    {
+      "first_chain": 16,
+      "last_chain": 30,
+      "parent_checkpoint_sha256": "08b62d4dda9be84291ae7482c5f58691a1a37bb354991d97c6fa8e52318d13cf",
+      "seed": 2027,
+      "stage": "batch-0002",
+      "status": "passed",
+      "packmol_seconds": 3.64659196510911,
+      "audit_seconds": 1.9067379087209702,
+      "atoms": 18240,
+      "density_g_cm3": 0.027272727272731234
+    }
+  ],
+  "failed_stage": "batch-0003",
+  "error_type": "RuntimeError",
+  "diagnostic": " type           15 :            1\n  Number of molecules of type           16 :            1\n  Total number of restrictions:           16\n  Total number of atoms:        27360\n  Molecule (           1 ) will be fixed.\n  Total number of molecules:           16\n  Number of fixed molecules:            1\n  Number of free molecules:           15\n  Number of variables:           90\n  Total number of fixed atoms:        18240\n  PBC on: Constraint automatically added to non-fixed atoms:\n  -> inside box     0.00    0.00    0.00  173.02  173.02  173.02\n  Updated total number of restrictions:           17\n  Maximum internal distance of type            1 :    55.563679155493126     \n  Maximum internal distance of type            2 :    41.635368368671571     \n  Maximum internal distance of type            3 :    32.189108336293586     \n  Maximum internal distance of type            4 :    71.582476469336726     \n  Maximum internal distance of type            5 :    76.527053762561735     \n  Maximum internal distance of type            6 :    43.545137996954679     \n  Maximum internal distance of type            7 :    39.890334298753487     \n  Maximum internal distance of type            8 :    44.533366805261984     \n  Maximum internal distance of type            9 :    55.850976819233068     \n  Maximum internal distance of type           10 :    58.060644366263475     \n  Maximum internal distance of type           11 :    75.632533737146915     \n  Maximum internal distance of type           12 :    62.022283937914253     \n  Maximum internal distance of type           13 :    68.580767349861702     \n  Maximum internal distance of type           14 :    49.304183573151782     \n  Maximum internal distance of type           15 :    47.566136694036921     \n  All atoms must be within these coordinates: \n   x: [   -942.38123538454749      ,    1057.6187646154524       ] \n   y: [   -897.60000000000002      ,    1102.4000000000001       ] \n   z: [   -962.68951212033494      ,    1037.3104878796651       ] \n  If the system is larger than this, increase the sidemax parameter. \n ERROR: Fixed molecule are outside the PBC box:\n    Atom:        16725  of molecule:            1  - coordinate:            2\n     -1.7000000000000000E-005  not in [   0.0000000000000000      ,    173.01706737603399      ]\n (after translating/rotation the fixed molecule with the given orientation)\nSTOP 171\n",
+  "seconds": 8.371330607682467,
+  "peak_process_tree_rss_mib": {
+    "load": 70.1484375,
+    "batch-0001": 121.34375,
+    "batch-0002": 142.16015625
+  }
+}

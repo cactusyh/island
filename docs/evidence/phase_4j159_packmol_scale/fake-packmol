@@ -1,0 +1,14 @@
+#!/tmp/island-j158-native2026/bin/python
+import os
+import subprocess
+import time
+from pathlib import Path
+
+child = subprocess.Popen(['sleep', '120'])
+Path('child.pid').write_text(str(child.pid))
+print('Starting GENCAN loop: 1', flush=True)
+print('Function value from last GENCAN loop: f = 100', flush=True)
+print('Starting GENCAN loop: 2', flush=True)
+value = 'NaN' if os.environ.get('FAKE_BAD_NUMBER') else '101'
+print('Function value from last GENCAN loop: f = ' + value, flush=True)
+time.sleep(120)

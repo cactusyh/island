@@ -1,0 +1,367 @@
+{
+  "native": {
+    "source_commit": "29238ce",
+    "status": "objective_stagnation",
+    "error_type": "KeyboardInterrupt",
+    "diagnostic": "",
+    "packmol_seconds": 1108.0014004036784,
+    "seconds": 1108.0779827721417,
+    "peak_rss": {
+      "process_tree_rss_mib": 166.296875
+    },
+    "completed_loops": 115,
+    "best_observed_objective": 4641.1,
+    "monitor": {
+      "stop": "objective_stagnation"
+    }
+  },
+  "no-relocation": {
+    "source_commit": "29238ce",
+    "status": "failed",
+    "error_type": "KeyboardInterrupt",
+    "diagnostic": "",
+    "packmol_seconds": 3542.0942843295634,
+    "seconds": 3542.1817120835185,
+    "peak_rss": {
+      "process_tree_rss_mib": 166.41015625
+    },
+    "completed_loops": 182,
+    "best_observed_objective": 3901.8,
+    "monitor": {},
+    "operator_stop": {
+      "outcome": "censored",
+      "timestamp_utc": "2026-12-07T06:13:09.206208+00:00",
+      "reason": "Alternative fixed-prefix packing, assignment, native singlepoint and replay passed. Stop remaining exploratory whole-box diagnostic before convergence; this is not evidence of nonconvergence.",
+      "signal": "SIGINT",
+      "controller_pid": 3906795,
+      "controller_create_time": 1796620445.68,
+      "last_progress": {
+        "seconds": 3527.0832747146487,
+        "loop": 181,
+        "objective": 3901.8,
+        "best_observed_objective": 3901.8,
+        "stagnant_loops": 0,
+        "completed_loops": 182
+      },
+      "alternative_validation_results_sha256": "b2bf9635c2d88bd8a7ec02af395e7cbed799af4be2debe68969e46e66b5e49a3",
+      "wall_clock_timeout_seconds": null,
+      "predeclared_stagnation_rule_changed": false
+    }
+  },
+  "staged-type-failure": {
+    "source_commit": "07d14c9",
+    "status": "failed",
+    "stages": [],
+    "failed_stage": "batch-0001",
+    "error_type": "ValueError",
+    "diagnostic": "Expected density must be positive and finite",
+    "seconds": 1.307222355157137,
+    "peak_process_tree_rss_mib": {
+      "load": 77.2734375,
+      "batch-0001": 118.96875
+    }
+  },
+  "staged-boundary-failure": {
+    "source_commit": "b898730",
+    "status": "failed",
+    "stages": [
+      {
+        "first_chain": 1,
+        "last_chain": 15,
+        "parent_checkpoint_sha256": null,
+        "seed": 2026,
+        "stage": "batch-0001",
+        "status": "passed",
+        "packmol_seconds": 0.7495869025588036,
+        "audit_seconds": 1.0323186554014683,
+        "atoms": 9120,
+        "density_g_cm3": 0.013636363636365351
+      },
+      {
+        "first_chain": 16,
+        "last_chain": 30,
+        "parent_checkpoint_sha256": "08b62d4dda9be84291ae7482c5f58691a1a37bb354991d97c6fa8e52318d13cf",
+        "seed": 2027,
+        "stage": "batch-0002",
+        "status": "passed",
+        "packmol_seconds": 3.64659196510911,
+        "audit_seconds": 1.9067379087209702,
+        "atoms": 18240,
+        "density_g_cm3": 0.027272727272731234
+      }
+    ],
+    "failed_stage": "batch-0003",
+    "error_type": "RuntimeError",
+    "diagnostic": " type           15 :            1\n  Number of molecules of type           16 :            1\n  Total number of restrictions:           16\n  Total number of atoms:        27360\n  Molecule (           1 ) will be fixed.\n  Total number of molecules:           16\n  Number of fixed molecules:            1\n  Number of free molecules:           15\n  Number of variables:           90\n  Total number of fixed atoms:        18240\n  PBC on: Constraint automatically added to non-fixed atoms:\n  -> inside box     0.00    0.00    0.00  173.02  173.02  173.02\n  Updated total number of restrictions:           17\n  Maximum internal distance of type            1 :    55.563679155493126     \n  Maximum internal distance of type            2 :    41.635368368671571     \n  Maximum internal distance of type            3 :    32.189108336293586     \n  Maximum internal distance of type            4 :    71.582476469336726     \n  Maximum internal distance of type            5 :    76.527053762561735     \n  Maximum internal distance of type            6 :    43.545137996954679     \n  Maximum internal distance of type            7 :    39.890334298753487     \n  Maximum internal distance of type            8 :    44.533366805261984     \n  Maximum internal distance of type            9 :    55.850976819233068     \n  Maximum internal distance of type           10 :    58.060644366263475     \n  Maximum internal distance of type           11 :    75.632533737146915     \n  Maximum internal distance of type           12 :    62.022283937914253     \n  Maximum internal distance of type           13 :    68.580767349861702     \n  Maximum internal distance of type           14 :    49.304183573151782     \n  Maximum internal distance of type           15 :    47.566136694036921     \n  All atoms must be within these coordinates: \n   x: [   -942.38123538454749      ,    1057.6187646154524       ] \n   y: [   -897.60000000000002      ,    1102.4000000000001       ] \n   z: [   -962.68951212033494      ,    1037.3104878796651       ] \n  If the system is larger than this, increase the sidemax parameter. \n ERROR: Fixed molecule are outside the PBC box:\n    Atom:        16725  of molecule:            1  - coordinate:            2\n     -1.7000000000000000E-005  not in [   0.0000000000000000      ,    173.01706737603399      ]\n (after translating/rotation the fixed molecule with the given orientation)\nSTOP 171\n",
+    "seconds": 8.371330607682467,
+    "peak_process_tree_rss_mib": {
+      "load": 70.1484375,
+      "batch-0001": 121.34375,
+      "batch-0002": 142.16015625
+    }
+  },
+  "staged-final": {
+    "source_commit": "2db9607",
+    "status": "passed",
+    "stages": [
+      {
+        "first_chain": 1,
+        "last_chain": 15,
+        "parent_checkpoint_sha256": null,
+        "seed": 2026,
+        "stage": "batch-0001",
+        "status": "passed",
+        "packmol_seconds": 2.830331526696682,
+        "audit_seconds": 0.9888336397707462,
+        "atoms": 9120,
+        "density_g_cm3": 0.013636363636365351
+      },
+      {
+        "first_chain": 16,
+        "last_chain": 30,
+        "parent_checkpoint_sha256": "93ef7b9fdc9f5eee28a41177b4e93c9a0735b7bf84373176b22c6eea54c056c0",
+        "seed": 2027,
+        "stage": "batch-0002",
+        "status": "passed",
+        "packmol_seconds": 32.697658751159906,
+        "audit_seconds": 1.9011914171278477,
+        "atoms": 18240,
+        "density_g_cm3": 0.027272727272731234
+      },
+      {
+        "first_chain": 31,
+        "last_chain": 45,
+        "parent_checkpoint_sha256": "af5074961ca660c1084d72ebe6ae6159c79b31995b074fc732469fc53c6e8fee",
+        "seed": 2028,
+        "stage": "batch-0003",
+        "status": "passed",
+        "packmol_seconds": 17.78864447027445,
+        "audit_seconds": 2.7562002427875996,
+        "atoms": 27360,
+        "density_g_cm3": 0.04090909090909712
+      },
+      {
+        "first_chain": 46,
+        "last_chain": 60,
+        "parent_checkpoint_sha256": "b6f94cecbc9798b96d9805971bb7f220a8fffbfdcc27838c19984e215f28fec5",
+        "seed": 2029,
+        "stage": "batch-0004",
+        "status": "passed",
+        "packmol_seconds": 9.414290625602007,
+        "audit_seconds": 3.925055895000696,
+        "atoms": 36480,
+        "density_g_cm3": 0.054545454545463
+      },
+      {
+        "first_chain": 61,
+        "last_chain": 75,
+        "parent_checkpoint_sha256": "cae20fba9fb06e704621aec50f4187158af77699bad067435b42971ed234397f",
+        "seed": 2030,
+        "stage": "batch-0005",
+        "status": "passed",
+        "packmol_seconds": 74.8223687261343,
+        "audit_seconds": 4.682209871709347,
+        "atoms": 45600,
+        "density_g_cm3": 0.06818181818182888
+      },
+      {
+        "first_chain": 76,
+        "last_chain": 90,
+        "parent_checkpoint_sha256": "9434d7b0ee45cfb7aa647f4d295d4fc1fb3fd76f3613813e34aed45522be3ee8",
+        "seed": 2031,
+        "stage": "batch-0006",
+        "status": "passed",
+        "packmol_seconds": 151.95585226267576,
+        "audit_seconds": 5.684496805071831,
+        "atoms": 54720,
+        "density_g_cm3": 0.08181818181819477
+      },
+      {
+        "first_chain": 91,
+        "last_chain": 105,
+        "parent_checkpoint_sha256": "e4dc21974392878d8bec4e915fab8f83ce713be0605db9f327faef05cb9c24ae",
+        "seed": 2032,
+        "stage": "batch-0007",
+        "status": "passed",
+        "packmol_seconds": 255.4333310201764,
+        "audit_seconds": 6.676011644303799,
+        "atoms": 63840,
+        "density_g_cm3": 0.0954545454545114
+      },
+      {
+        "first_chain": 106,
+        "last_chain": 120,
+        "parent_checkpoint_sha256": "cb7f61ed50448f19f03198a6a65d31364d460a854181aef64d24261a2d407b28",
+        "seed": 2033,
+        "stage": "batch-0008",
+        "status": "passed",
+        "packmol_seconds": 168.12898711115122,
+        "audit_seconds": 7.624907646328211,
+        "atoms": 72960,
+        "density_g_cm3": 0.10909090909082046
+      },
+      {
+        "first_chain": 121,
+        "last_chain": 135,
+        "parent_checkpoint_sha256": "6534ee840806ff032ae0dea0a690e79713e10ea0140d515f7e20eff85ff1978c",
+        "seed": 2034,
+        "stage": "batch-0009",
+        "status": "passed",
+        "packmol_seconds": 235.72393338009715,
+        "audit_seconds": 8.545490197837353,
+        "atoms": 82080,
+        "density_g_cm3": 0.12272727272712952
+      },
+      {
+        "first_chain": 136,
+        "last_chain": 150,
+        "parent_checkpoint_sha256": "9ca0bcfba2e517da75e74eb62f3b54c5092c3d3380d6c95568841ff679b6e418",
+        "seed": 2035,
+        "stage": "batch-0010",
+        "status": "passed",
+        "packmol_seconds": 535.7511627264321,
+        "audit_seconds": 9.669304572045803,
+        "atoms": 91200,
+        "density_g_cm3": 0.13636363636343857
+      },
+      {
+        "first_chain": 151,
+        "last_chain": 165,
+        "parent_checkpoint_sha256": "863163d449c88d7e882fdd742b4d85e90b1818f883fc7bde80ad0bc331f03154",
+        "seed": 2036,
+        "stage": "batch-0011",
+        "status": "passed",
+        "packmol_seconds": 467.28430811315775,
+        "audit_seconds": 10.747740015387535,
+        "atoms": 100320,
+        "density_g_cm3": 0.14999999999974764
+      }
+    ],
+    "checkpoint_sha256": "6ce48842947624d50e943a1fc9d39d326ed97a913745ea2fe07939e92be4a058",
+    "seconds": 2029.1268974728882,
+    "peak_process_tree_rss_mib": {
+      "load": 73.4140625,
+      "batch-0001": 128.015625,
+      "batch-0002": 144.24609375,
+      "batch-0003": 244.26171875,
+      "batch-0004": 256.6796875,
+      "batch-0005": 335.796875,
+      "batch-0006": 334.97265625,
+      "batch-0007": 339.3671875,
+      "batch-0008": 383.25390625,
+      "batch-0009": 459.75,
+      "batch-0010": 528.6640625,
+      "batch-0011": 546.77734375
+    }
+  },
+  "assignment": {
+    "source_commit": "9438adf",
+    "status": "passed",
+    "calls": [
+      {
+        "phase": "reuse",
+        "seconds": 11.875617478042841
+      },
+      {
+        "phase": "assignment",
+        "seconds": 410.80925327539444
+      },
+      {
+        "phase": "singlepoint",
+        "seconds": 4.424603819847107
+      },
+      {
+        "phase": "replay",
+        "seconds": 0.3023441322147846
+      }
+    ],
+    "atoms": 100320,
+    "chains": 165,
+    "model": {
+      "schema": 1,
+      "id": "radonpy:gaff2",
+      "family": "gaff2",
+      "native_field": "gaff2",
+      "engine": "radonpy",
+      "profile": null,
+      "backend": null,
+      "charge_method": "gasteiger",
+      "domain": "Selected native library; the complete graph must pass assignment.",
+      "evidence": "native_source",
+      "references": [
+        "docs/reference_assignment_zh.md"
+      ],
+      "physical_validation": "system_and_state_dependent_unmeasured",
+      "default_pppm_accuracy": 1e-05,
+      "source_sha256": {
+        "gaff2.json": "a2716ac9326851578c866d56a1999bac3d98f59c1a7a5f12ab03eb1b05a38d75"
+      },
+      "identity_sha256": "6893694824ea16d2015e3faf35eee6ab70e1e7775fbc818d303b22e2a4c9ff3d"
+    },
+    "topology_implementation": {
+      "algorithm": "indexed-v1",
+      "requested": "auto",
+      "source_sha256": {
+        "gaff": "eef468a810a7857422819ade511cebbfa1e5e1aec6ae191029ad1dc7f2ab48a7",
+        "gaff2": "c79fde63a9b0f53dfbb42a35fa4f5234afd051699cd83a1ac4b552655cc33fc3"
+      },
+      "adapter_sha256": "b5df0d5b16e726026302217e3986057d594e61b63d5bb9452480578b94cf2c2a"
+    },
+    "energy_components_kcal_mol": [
+      1100764.32023417,
+      9410.189260172096,
+      23551.4775578067,
+      53286.15301093152,
+      0.0,
+      1014152.397233869,
+      4911.682876972583,
+      -4547.579705581436
+    ],
+    "max_abs_force_kcal_mol_A": 2023.791524645142,
+    "packing_checkpoint_sha256": "bef0158cf5b81e34c07877231f134808b034168a91a86bcbb42f1c6d8ce9c384",
+    "assignment_checkpoint_sha256": "633d320702a9917c69270ca6432673c97394f162862f2b8b9f433126efa2ce64",
+    "replay_unchanged": true,
+    "mapped_coordinates_and_box_preserved": true,
+    "md_equilibrium": "unmeasured",
+    "seconds": 427.5362441726029,
+    "peak_process_tree_rss_mib": {
+      "reuse": 513.33984375,
+      "assignment": 1109.16015625,
+      "singlepoint": 858.30078125,
+      "replay": 612.8359375
+    }
+  },
+  "monitor-stagnation": {
+    "source_commit": "29238ce",
+    "status": "objective_stagnation",
+    "error_type": "KeyboardInterrupt",
+    "diagnostic": "",
+    "packmol_seconds": 1.2614951469004154,
+    "seconds": 1.346387904137373,
+    "peak_rss": {
+      "process_tree_rss_mib": 81.35546875
+    },
+    "completed_loops": 2,
+    "best_observed_objective": 100.0,
+    "monitor": {
+      "stop": "objective_stagnation"
+    }
+  },
+  "monitor-invalid": {
+    "source_commit": "29238ce",
+    "status": "monitor_error",
+    "error_type": "KeyboardInterrupt",
+    "diagnostic": "",
+    "packmol_seconds": 1.2637607418000698,
+    "seconds": 1.3425780236721039,
+    "peak_rss": {
+      "process_tree_rss_mib": 81.23828125
+    },
+    "completed_loops": 1,
+    "best_observed_objective": 100.0,
+    "monitor": {
+      "stop": "monitor_error",
+      "diagnostic": "Invalid PACKMOL objective observation"
+    }
+  }
+}
