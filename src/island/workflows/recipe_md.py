@@ -47,7 +47,17 @@ def radonpy_input(assignment, box):
 
 
 def run_segment(
-    source, out, md, steps, ensemble, seed, lammps, *, restart=False, velocities=False
+    source,
+    out,
+    md,
+    steps,
+    ensemble,
+    seed,
+    lammps,
+    *,
+    restart=False,
+    velocities=False,
+    box_scale=None,
 ):
     """Replayable segment with persistent velocities and periodic PPPM setup."""
     for name in ("system.data", "system.params"):
@@ -86,6 +96,18 @@ def run_segment(
     thermostat = f"{ensemble} temp {md.temperature_k} {md.temperature_k} 100"
     if ensemble == "npt":
         thermostat += f" iso {md.pressure_atm} {md.pressure_atm} 1000"
+    deform = ""
+    run_command = f"run {steps} every {md.segment_steps} NULL"
+    if box_scale is not None:
+        if ensemble != "nvt" or not restart or not 0 < box_scale < 1:
+            raise ValueError(
+                "Box compression requires an NVT restart and a scale in (0, 1)"
+            )
+        axes = " ".join(f"{axis} scale {box_scale:.16g}" for axis in "xyz")
+        deform = f"fix compression all deform 1 {axes} remap x units box\n"
+        # LAMMPS reinitializes relative deformation on each `run ... every`
+        # chunk. Use one run so the specified factor is only applied once.
+        run_command = f"run {steps}"
     columns = "id mol type xu yu zu vx vy vz"
     endpoint = (
         f"write_dump all custom trajectory.lammpstrj {columns} modify append yes sort id"
@@ -107,7 +129,7 @@ reset_timestep 0
 timestep {md.timestep_fs}
 {initialize}
 fix bath all {thermostat}
-variable island_t equal temp
+{deform}variable island_t equal temp
 variable island_pe equal pe
 variable island_p equal press
 variable island_rho equal density
@@ -117,7 +139,7 @@ dump traj all custom {md.sample_every} trajectory.lammpstrj {columns}
 dump_modify traj sort id format float %.16g
 run 0
 print "$(pe:%.16g)" file start.txt
-run {steps} every {md.segment_steps} NULL
+{run_command}
 undump traj
 {endpoint}
 write_restart final.restart

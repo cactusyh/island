@@ -284,10 +284,20 @@ def run_recipe(recipe, directory, *, lammps="lmp", packmol="packmol", stop_after
     recipe = PolymerRecipe.from_dict(
         recipe.payload() if isinstance(recipe, PolymerRecipe) else recipe
     )
-    if stop_after not in (None, "packing", "assignment", "nvt", "npt", "equilibration"):
+    if stop_after not in (
+        None,
+        "packing",
+        "assignment",
+        "nvt",
+        "compression",
+        "npt",
+        "equilibration",
+    ):
         raise ValueError(
-            "stop_after must be packing, assignment, nvt, npt or equilibration"
+            "stop_after must be packing, assignment, nvt, compression, npt or equilibration"
         )
+    if stop_after == "compression" and recipe.compression is None:
+        raise ValueError("Compression stop requires compression settings")
     if stop_after == "equilibration" and recipe.equilibration is None:
         raise ValueError("Equilibration stop requires an equilibration policy")
     if recipe.architecture == "crosslinked" and stop_after == "packing":
@@ -381,7 +391,9 @@ def _run(recipe, out, lammps, packmol, stop_after):
             legacy = exists and not binding_path.exists()
             if legacy and requires_binding:
                 raise ValueError("Missing model/numerical binding in a J155 run")
-            binding = execution_binding(ff, hashes, recipe.md, legacy=legacy)
+            binding = execution_binding(
+                ff, hashes, recipe.md, legacy=legacy, compression=recipe.compression
+            )
             if binding_path.exists():
                 if json.loads(binding_path.read_text()) != binding:
                     raise ValueError(
@@ -430,6 +442,12 @@ def _run(recipe, out, lammps, packmol, stop_after):
             return _paused(out, "assignment")
         source = out / "assignment"
         outputs = []
+        audit = None
+        if recipe.compression is not None:
+            from .recipe_compression import endpoint_auditor
+            from .recipe_compression import run as compress
+
+            audit = endpoint_auditor(out, assignment_report, recipe.packing)
         equilibrium = None
         exhausted = False
         stages = [
@@ -438,6 +456,16 @@ def _run(recipe, out, lammps, packmol, stop_after):
             ("production", recipe.md.production_steps, recipe.md.production_ensemble),
         ]
         for phase, steps, ensemble in stages:
+            if phase == "npt" and audit is not None:
+                phase = "compression"
+                write_json(out / "status.json", {"status": "running", "stage": phase})
+                source, extra = compress(
+                    out, recipe, source, lammps, audit, pause=stop_after == phase
+                )
+                outputs.extend(extra)
+                if stop_after == phase:
+                    return _paused(out, source.name)
+                phase = "npt"
             if phase == "production" and recipe.equilibration is not None:
                 from .recipe_equilibration import run as equilibrate
 
@@ -467,6 +495,8 @@ def _run(recipe, out, lammps, packmol, stop_after):
                         restart=phase != "nvt",
                         velocities=endpoint is not None,
                     )
+                    if audit is not None:
+                        audit(work)
             source = out / phase
             outputs.append(json.loads((source / "result.json").read_text()))
             if stop_after == phase:
@@ -541,7 +571,8 @@ def main():
         "--backend-timeout", type=float, default=30, help="EMC timeout for --preflight"
     )
     parser.add_argument(
-        "--stop-after", choices=("packing", "assignment", "nvt", "npt", "equilibration")
+        "--stop-after",
+        choices=("packing", "assignment", "nvt", "compression", "npt", "equilibration"),
     )
     args = parser.parse_args()
     if args.preflight and args.stop_after:

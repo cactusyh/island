@@ -151,9 +151,23 @@ class PolymerRecipe:
     equilibration: RecipeEquilibration | None = field(default=None, kw_only=True)
     conformation: object | None = field(default=None, kw_only=True)
     packing: object | None = field(default=None, kw_only=True)
+    compression: object | None = field(default=None, kw_only=True)
     schema: int = 1
 
     def __post_init__(self):
+        if self.compression is not None:
+            from .recipe_compression import RecipeCompression
+
+            if not isinstance(self.compression, RecipeCompression):
+                raise ValueError("compression requires RecipeCompression settings")
+            if self.packing is None or self.architecture == "crosslinked":
+                raise ValueError(
+                    "Compression requires a finite recipe with packing audit enabled"
+                )
+            if self.compression.density_targets_g_cm3[0] <= self.density_g_cm3:
+                raise ValueError(
+                    "First compression target must exceed the initial packing density"
+                )
         if self.packing is not None:
             from .recipe_packing import RecipePacking
 
@@ -290,6 +304,10 @@ class PolymerRecipe:
             from .recipe_packing import RecipePacking
 
             value["packing"] = RecipePacking(**value["packing"])
+        if value.get("compression") is not None:
+            from .recipe_compression import RecipeCompression
+
+            value["compression"] = RecipeCompression(**value["compression"])
         if value.get("equilibration") is not None:
             value["equilibration"] = RecipeEquilibration(**value["equilibration"])
         result = cls(**value)
@@ -428,4 +446,8 @@ class PolymerRecipe:
             payload.pop("conformation")
         if self.packing is None:
             payload.pop("packing")
+        if self.compression is None:
+            payload.pop("compression")
+        else:
+            payload["compression"] = self.compression.payload()
         return payload

@@ -37,7 +37,7 @@ def assignment_options(ff, field_dir, *, directory, timeout=None):
     return options
 
 
-def execution_binding(ff, hashes, md, *, legacy=False):
+def execution_binding(ff, hashes, md, *, legacy=False, compression=None):
     """Bind effective settings, preserving the solver used by historical runs."""
     model = bind_model(description(ff), hashes)
     numerics = asdict(md)
@@ -57,6 +57,8 @@ def execution_binding(ff, hashes, md, *, legacy=False):
         scope="post_assignment_recipe_segments",
     )
     result = {"schema": 1, "model": model, "numerics": numerics}
+    if compression is not None:
+        result["compression"] = compression.payload()
     result["identity_sha256"] = sha256(
         json.dumps(result, sort_keys=True, allow_nan=False).encode()
     ).hexdigest()
