@@ -62,7 +62,7 @@ def main():
             or not np.array_equal(
                 samples[:, 0],
                 np.arange(
-                    cfg["md"]["sample_every"],
+                    0,
                     result["steps"] + 1,
                     cfg["md"]["sample_every"],
                 ),
