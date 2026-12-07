@@ -65,6 +65,11 @@ def main():
             dest / (label + "-raw.tar.gz"),
         )
         summary[label] = {"source_commit": commit, **result}
+        if (root / "operator-stop.json").exists():
+            note = load(root / "operator-stop.json")
+            if result["status"] == "passed" or note["outcome"] != "censored":
+                raise ValueError("Operator stop note conflicts with result: " + label)
+            summary[label]["operator_stop"] = note
         for name in ("manifest", "results", "receipt"):
             (dest / (label + "-" + name + ".json")).write_bytes(
                 (root / (name + ".json")).read_bytes()
