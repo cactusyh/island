@@ -138,6 +138,25 @@ def run(root, recipe, source, lammps, audit, *, pause=False):
                 )
             outputs.append(json.loads((work / "result.json").read_text()))
         source = root / name
-        if pause and not exists:
+        fresh = not exists
+        if (
+            recipe.md.preparation is not None
+            and recipe.md.preparation.compression_hold_steps
+        ):
+            from .recipe_preparation import hold
+
+            hold_name = f"compression-hold-{index:04d}"
+            fresh = fresh or not (root / hold_name / "checkpoint.json").exists()
+            source, result = hold(
+                root,
+                recipe,
+                source,
+                lammps,
+                audit,
+                hold_name,
+                recipe.md.preparation.compression_hold_steps,
+            )
+            outputs.append(result)
+        if pause and fresh:
             break
     return source, outputs

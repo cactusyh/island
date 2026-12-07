@@ -290,13 +290,18 @@ def run_recipe(recipe, directory, *, lammps="lmp", packmol="packmol", stop_after
         "packing",
         "assignment",
         "nvt",
+        "thermalization",
         "compression",
         "npt",
         "equilibration",
     ):
         raise ValueError(
-            "stop_after must be packing, assignment, nvt, compression, npt or equilibration"
+            "stop_after must be packing, assignment, nvt, thermalization, compression, npt or equilibration"
         )
+    if stop_after == "thermalization" and not (
+        recipe.md.preparation and recipe.md.preparation.initial_hold_steps
+    ):
+        raise ValueError("Thermalization stop requires an initial preparation hold")
     if stop_after == "compression" and recipe.compression is None:
         raise ValueError("Compression stop requires compression settings")
     if stop_after == "equilibration" and recipe.equilibration is None:
@@ -317,6 +322,7 @@ def _run(recipe, out, lammps, packmol, stop_after):
 
     from .recipe_md import run_segment
     from .recipe_model import execution_binding
+    from .recipe_preparation import PreparationNotReady, hold
 
     ff = recipe.forcefield
     field_dir = Path(ff.field_dir).resolve() if ff.field_dir else None
@@ -444,7 +450,7 @@ def _run(recipe, out, lammps, packmol, stop_after):
         source = out / "assignment"
         outputs = []
         audit = None
-        if recipe.compression is not None:
+        if recipe.compression is not None or recipe.md.preparation is not None:
             from .recipe_compression import endpoint_auditor
             from .recipe_compression import run as compress
 
@@ -457,7 +463,24 @@ def _run(recipe, out, lammps, packmol, stop_after):
             ("production", recipe.md.production_steps, recipe.md.production_ensemble),
         ]
         for phase, steps, ensemble in stages:
-            if phase == "npt" and audit is not None:
+            if (
+                phase == "npt"
+                and recipe.md.preparation is not None
+                and recipe.md.preparation.initial_hold_steps
+            ):
+                source, extra = hold(
+                    out,
+                    recipe,
+                    source,
+                    lammps,
+                    audit,
+                    "thermalization",
+                    recipe.md.preparation.initial_hold_steps,
+                )
+                outputs.append(extra)
+                if stop_after == "thermalization":
+                    return _paused(out, source.name)
+            if phase == "npt" and recipe.compression is not None:
                 phase = "compression"
                 write_json(out / "status.json", {"status": "running", "stage": phase})
                 source, extra = compress(
@@ -535,6 +558,19 @@ def _run(recipe, out, lammps, packmol, stop_after):
             out / "status.json", {"status": result["status"], "stage": source.name}
         )
         return result
+    except PreparationNotReady as exc:
+        result = {
+            "status": "preparation_not_ready",
+            "stage": exc.stage,
+            "assessment": exc.assessment,
+            "checkpoint": str(Path(exc.stage) / "final.restart"),
+            "equilibrated": "unmeasured",
+        }
+        write_json(out / "result.json", result)
+        write_json(
+            out / "status.json", {"status": result["status"], "stage": exc.stage}
+        )
+        return result
     except (Exception, KeyboardInterrupt) as exc:
         (out / "result.json").unlink(missing_ok=True)
         write_json(
@@ -573,7 +609,15 @@ def main():
     )
     parser.add_argument(
         "--stop-after",
-        choices=("packing", "assignment", "nvt", "compression", "npt", "equilibration"),
+        choices=(
+            "packing",
+            "assignment",
+            "nvt",
+            "thermalization",
+            "compression",
+            "npt",
+            "equilibration",
+        ),
     )
     args = parser.parse_args()
     if args.preflight and args.stop_after:

@@ -111,8 +111,21 @@ class RecipeMD:
     segment_steps: int = 2000
     kspace_accuracy: float | None = None
     lammps_threads: int = 1
+    minimization: object | None = None
+    preparation: object | None = None
 
     def __post_init__(self):
+        from .recipe_preparation import RecipeMinimization, RecipePreparation
+
+        for name, kind in (
+            ("minimization", RecipeMinimization),
+            ("preparation", RecipePreparation),
+        ):
+            value = getattr(self, name)
+            if isinstance(value, dict):
+                object.__setattr__(self, name, kind(**value))
+            elif value is not None and not isinstance(value, kind):
+                raise ValueError(name + " requires validated settings")
         positive(self.lammps_threads, "lammps_threads", integer=True)
         if self.kspace_accuracy is not None and (
             type(self.kspace_accuracy) not in (int, float)
@@ -157,6 +170,21 @@ class PolymerRecipe:
     schema: int = 1
 
     def __post_init__(self):
+        if self.architecture == "crosslinked" and (
+            self.md.minimization or self.md.preparation
+        ):
+            raise ValueError("Explicit preparation currently requires finite recipes")
+        if self.md.preparation is not None:
+            cfg = self.md.preparation
+            if self.packing is None:
+                raise ValueError("Preparation holds require packing audit")
+            if cfg.compression_hold_steps and self.compression is None:
+                raise ValueError("Compression holds require compression settings")
+            if any(
+                n % self.md.sample_every
+                for n in (cfg.initial_hold_steps, cfg.compression_hold_steps)
+            ):
+                raise ValueError("Preparation hold steps must align with sample_every")
         if self.compression is not None:
             from .recipe_compression import RecipeCompression
 
@@ -440,6 +468,9 @@ class PolymerRecipe:
 
     def payload(self):
         payload = asdict(self)
+        for name in ("minimization", "preparation"):
+            if getattr(self.md, name) is None:
+                payload["md"].pop(name)
         if self.md.lammps_threads == 1:
             payload["md"].pop("lammps_threads")
         if self.md.kspace_accuracy is None:
