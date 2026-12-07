@@ -12,7 +12,7 @@ from rdkit import Chem
 from .parameters import assign_network, data_text
 
 
-def invoke(executable, args, out, log, stdin=None, *, timeout=None):
+def invoke(executable, args, out, log, stdin=None, *, timeout=None, isolate=False):
     if os.path.dirname(executable):
         executable = os.path.abspath(executable)
     with (out / log).open("w") as stream:
@@ -24,13 +24,16 @@ def invoke(executable, args, out, log, stdin=None, *, timeout=None):
             stdout=stream,
             stderr=subprocess.STDOUT,
             env={**os.environ, "OMP_NUM_THREADS": "1"},
-            start_new_session=timeout is not None,
+            start_new_session=isolate or timeout is not None,
         )
         try:
             p.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
             try:
-                os.killpg(p.pid, signal.SIGKILL)
+                if isolate or timeout is not None:
+                    os.killpg(p.pid, signal.SIGKILL)
+                else:
+                    p.kill()
             except ProcessLookupError:
                 pass
             p.wait()
@@ -39,7 +42,43 @@ def invoke(executable, args, out, log, stdin=None, *, timeout=None):
         raise RuntimeError((out / log).read_text()[-2400:])
 
 
-def pack(monomers, counts, density, seed, packmol, out, *, timeout=None):
+class RigidPackingError(RuntimeError):
+    """A finite chain cannot fit inside the requested box by rigid placement."""
+
+
+def rigid_fit_witness(mol, side):
+    """Find a sufficient impossibility witness in linear time and memory."""
+    xyz = mol.GetConformer().GetPositions()
+    if not np.isfinite(xyz).all():
+        raise ValueError("Nonfinite packing coordinates")
+    diagonal = float(np.sqrt(3) * side)
+    # Each extreme supplies actual atom-pair distances. A lack of witnesses
+    # leaves the fit unknown. Allow for rounding in the XYZ files.
+    limit = (diagonal + 1e-5) ** 2
+    for i in np.unique(np.r_[xyz.argmin(axis=0), xyz.argmax(axis=0)]):
+        delta = xyz - xyz[i]
+        distances2 = np.einsum("ij,ij->i", delta, delta)
+        j = int(distances2.argmax())
+        if distances2[j] > limit:
+            return {
+                "chain_site_pair": [int(i) + 1, j + 1],
+                "distance_A": float(np.sqrt(distances2[j])),
+                "box_diagonal_A": diagonal,
+            }
+    return None
+
+
+def pack(
+    monomers,
+    counts,
+    density,
+    seed,
+    packmol,
+    out,
+    *,
+    timeout=None,
+    check_rigid_fit=False,
+):
     mass = sum(
         n * sum(a.GetMass() for a in m.GetAtoms())
         for m, n in zip(monomers, counts, strict=True)
@@ -52,8 +91,19 @@ def pack(monomers, counts, density, seed, packmol, out, *, timeout=None):
         script += f"structure monomer{k}.xyz\n number {n}\n inside box 0 0 0 {side} {side} {side}\nend structure\n"
         symbols.extend([a.GetSymbol() for a in m.GetAtoms()] * n)
     (out / "pack.in").write_text(script)
+    if check_rigid_fit:
+        witnesses = [
+            {"structure": i + 1, "file": f"monomer{i}.xyz", **witness}
+            for i, mol in enumerate(monomers)
+            if (witness := rigid_fit_witness(mol, side)) is not None
+        ]
+        if witnesses:
+            (out / "rigid-fit.json").write_text(json.dumps(witnesses, indent=2) + "\n")
+            raise RigidPackingError(
+                f"{len(witnesses)} structure(s) have atom pairs farther apart than the box diagonal"
+            )
     with (out / "pack.in").open() as inp:
-        invoke(packmol, [], out, "pack.log", inp, timeout=timeout)
+        invoke(packmol, [], out, "pack.log", inp, timeout=timeout, isolate=True)
     if "Success!" not in (out / "pack.log").read_text():
         raise RuntimeError("Packing failed to satisfy requested tolerances")
     rows = [line.split() for line in (out / "packed.xyz").read_text().splitlines()[2:]]

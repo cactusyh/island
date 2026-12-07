@@ -22,11 +22,13 @@ J158 已交付有限链周期几何检查和固定装箱面板。实现与面板
 ```json
 "packing": {
   "max_attempts": 4,
-  "packmol_timeout_seconds": 600,
+  "packmol_timeout_seconds": null,
   "vdw_scale": 0.6,
   "max_reported_contacts": 100
 }
 ```
+
+`null` 取消 ISLAND 对每次 PACKMOL 调用的墙钟时限。省略此字段默认每次 600 秒。装箱前会检查是否存在同链原子对的间距超过盒对角线，发现证据时保留输入与 `rigid-fit.json`，并在剩余尝试内换种子重建构象。未找到此类证据的构象继续交给 PACKMOL。此行为只作用于启用了 `packing` 的有限链 recipe。
 
 程序对最终盒子的原子图和坐标进行审计，在装箱检查点保留 `periodic-geometry.json`。接触阈值为两原子 van der Waals 半径之和的 0.6 倍。同一个有限分子实例中的 1–2 和 1–3 邻居从非键检查中排除。非零周期像中的同一链仍接受接触检查，报告保留原子对、像索引和距离。包装坐标可用 `audit_periodic_geometry(..., coordinate_mode="wrapped")` 显式检查，有歧义的半盒键和绕盒成环会报错。此实现支持有限分子和正交周期盒。穿环、压密、平衡及物性仍待独立验证。
 

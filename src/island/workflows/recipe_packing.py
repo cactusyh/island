@@ -7,19 +7,21 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class RecipePacking:
     max_attempts: int = 4
-    packmol_timeout_seconds: float = 600
+    packmol_timeout_seconds: float | None = 600
     vdw_scale: float = 0.6
     max_reported_contacts: int = 100
 
     def __post_init__(self):
         if type(self.max_attempts) is not int or not 1 <= self.max_attempts <= 100:
             raise ValueError("max_attempts must be an integer in [1, 100]")
-        if (
+        if self.packmol_timeout_seconds is not None and (
             type(self.packmol_timeout_seconds) not in (float, int)
             or not math.isfinite(self.packmol_timeout_seconds)
             or self.packmol_timeout_seconds <= 0
         ):
-            raise ValueError("packmol_timeout_seconds must be positive and finite")
+            raise ValueError(
+                "packmol_timeout_seconds must be null or positive and finite"
+            )
         if (
             type(self.vdw_scale) not in (float, int)
             or not math.isfinite(self.vdw_scale)

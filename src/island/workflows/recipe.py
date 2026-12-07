@@ -52,7 +52,9 @@ def checkpoint(root, name):
             }
             write_json(work / "checkpoint.json", files)
             work.rename(dest)
-        except Exception:
+        except (Exception, KeyboardInterrupt):
+            if not work.exists():
+                raise
             work.rename(root / f"failed-{name}-{uuid4().hex[:8]}")
             raise
 
@@ -502,12 +504,14 @@ def _run(recipe, out, lammps, packmol, stop_after):
             out / "status.json", {"status": result["status"], "stage": source.name}
         )
         return result
-    except Exception as exc:
+    except (Exception, KeyboardInterrupt) as exc:
         (out / "result.json").unlink(missing_ok=True)
         write_json(
             out / "status.json",
             {
-                "status": "failed",
+                "status": "interrupted"
+                if isinstance(exc, KeyboardInterrupt)
+                else "failed",
                 "stage": phase,
                 "error_type": type(exc).__name__,
                 "diagnostic": str(exc),

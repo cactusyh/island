@@ -156,6 +156,11 @@ def test_recipe_defaults_remain_legacy_and_opt_in_settings_roundtrip():
     with pytest.raises(ValueError):
         PolymerRecipe.from_dict(changed)
 
+    raw["packing"]["packmol_timeout_seconds"] = None
+    uncapped = PolymerRecipe.from_dict(raw)
+    assert uncapped.payload()["packing"]["packmol_timeout_seconds"] is None
+    assert PolymerRecipe.from_dict(uncapped.payload()).packing == uncapped.packing
+
 
 def test_winding_cycle_and_half_box_bond_are_not_guessed():
     ring = Chem.MolFromSmiles("[C]1[C][C][C]1")
@@ -203,10 +208,11 @@ def test_packmol_success_does_not_bypass_geometry_acceptance(tmp_path, monkeypat
         "density_g_cm3": 0.1,
         "forcefield": {"name": "gaff2", "charge": "gasteiger"},
         "conformation": {"method": "graph_templates"},
-        "packing": {"max_attempts": 2},
+        "packing": {"max_attempts": 2, "packmol_timeout_seconds": None},
     }
 
     def false_success(chains, counts, density, seed, executable, out, **kwargs):
+        assert kwargs["timeout"] is None
         (out / "pack.log").write_text("Success!")
         xyz = np.concatenate([chains[0].GetConformer().GetPositions()] * 2)
         mass = sum(a.GetMass() for m in chains for a in m.GetAtoms())
@@ -226,6 +232,44 @@ def test_packmol_success_does_not_bypass_geometry_acceptance(tmp_path, monkeypat
         )
         assert r["contact_counts"]["intermolecular"] > 0
     assert not (tmp_path / "coordinates.npz").exists()
+
+
+def test_impossible_rigid_fit_retries_without_starting_packmol(tmp_path):
+    import json
+
+    from island.epoxy.dynamics import RigidPackingError
+    from island.workflows.recipe_chains import pack_chains
+
+    cfg = PolymerRecipe.from_dict(
+        {
+            "architecture": "molecule",
+            "polymer": {"smiles": "CC"},
+            "forcefield": {"name": "gaff2", "charge": "gasteiger"},
+            "packing": {"max_attempts": 2, "packmol_timeout_seconds": None},
+        }
+    )
+
+    def stretched(_cfg, out, **_kwargs):
+        mol = Chem.AddHs(Chem.MolFromSmiles("CC"))
+        xyz = Chem.Conformer(mol.GetNumAtoms())
+        xyz.SetAtomPosition(1, (40, 0, 0))
+        mol.AddConformer(xyz)
+        (out / "chain.json").write_text("{}")
+        return mol
+
+    with pytest.raises(RigidPackingError, match="box diagonal"):
+        pack_chains(cfg, tmp_path, "/nonexistent/packmol", chain_builder=stretched)
+    attempts = json.loads((tmp_path / "packing-attempts.json").read_text())
+    assert len(attempts) == 2
+    assert attempts[0]["conformer_seeds"] != attempts[1]["conformer_seeds"]
+    for row in attempts:
+        stage = tmp_path / row["directory"]
+        assert row["category"] == "rigid_box_infeasible"
+        assert row["packmol_seconds"] == 0
+        assert not (stage / "pack.log").exists()
+        assert (stage / "pack.in").exists()
+        (witness,) = json.loads((stage / "rigid-fit.json").read_text())
+        assert witness["distance_A"] == 40 > witness["box_diagonal_A"]
 
 
 def test_packing_timeout_terminates_process_group(tmp_path):

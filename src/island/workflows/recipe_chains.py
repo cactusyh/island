@@ -141,7 +141,7 @@ def expand(recipe):
 def pack_chains(recipe, out, packmol, *, chain_builder=None):
     from rdkit import Chem
 
-    from island.epoxy.dynamics import pack
+    from island.epoxy.dynamics import RigidPackingError, pack
 
     from .recipe import _build_chain, write_json
     from .recipe_packing import PackingGeometryError, assemble, verify_rigid_placement
@@ -235,7 +235,10 @@ def pack_chains(recipe, out, packmol, *, chain_builder=None):
                 packmol,
                 trial,
                 **(
-                    {"timeout": recipe.packing.packmol_timeout_seconds}
+                    {
+                        "timeout": recipe.packing.packmol_timeout_seconds,
+                        "check_rigid_fit": True,
+                    }
                     if recipe.packing
                     else {}
                 ),
@@ -279,22 +282,38 @@ def pack_chains(recipe, out, packmol, *, chain_builder=None):
                         "Periodic packing geometry failed: "
                         + ", ".join(report["reasons"])
                     )
-        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
-            record["status"] = "failed"
+        except (
+            RuntimeError,
+            ValueError,
+            OSError,
+            subprocess.TimeoutExpired,
+            KeyboardInterrupt,
+        ) as exc:
+            record["status"] = (
+                "interrupted" if isinstance(exc, KeyboardInterrupt) else "failed"
+            )
             record["error_type"], record["error"] = type(exc).__name__, str(exc)
             record.setdefault("packmol_seconds", time.monotonic() - before)
             if isinstance(exc, subprocess.TimeoutExpired):
                 record["category"] = "packing_timeout"
+            elif isinstance(exc, RigidPackingError):
+                record.update(category="rigid_box_infeasible", packmol_seconds=0.0)
+            elif isinstance(exc, KeyboardInterrupt):
+                record["category"] = "packing_interrupted"
             attempts.append(record)
             log = trial / "pack.log"
             text = log.read_text() if log.exists() else ""
             retryable = isinstance(
-                exc, (PackingGeometryError, subprocess.TimeoutExpired)
-            ) or any(
-                s in text
-                for s in (
-                    "unable to put the molecules",
-                    "ENDED WITHOUT PERFECT PACKING",
+                exc,
+                (PackingGeometryError, RigidPackingError, subprocess.TimeoutExpired),
+            ) or (
+                isinstance(exc, RuntimeError)
+                and any(
+                    s in text
+                    for s in (
+                        "unable to put the molecules",
+                        "ENDED WITHOUT PERFECT PACKING",
+                    )
                 )
             )
             record.setdefault(
