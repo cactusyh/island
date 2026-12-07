@@ -1,0 +1,185 @@
+{
+  "source_commit": "ba58678",
+  "status": "passed",
+  "through": "compression-0002",
+  "seconds": 357.8501551672816,
+  "seconds_scope": "latest_invocation",
+  "invocations": [
+    {
+      "invocation": "0001",
+      "status": "passed",
+      "through": "compression-0001",
+      "seconds": 1171.1858204565942,
+      "stages": [
+        {
+          "stage": "reuse",
+          "seconds": 11.415955115109682
+        },
+        {
+          "stage": "assignment",
+          "seconds": 402.8187918178737
+        },
+        {
+          "stage": "nvt",
+          "seconds": 428.87898499518633
+        },
+        {
+          "stage": "compression-0001",
+          "seconds": 326.5874274894595
+        },
+        {
+          "stage": "replay",
+          "seconds": 0.5993255749344826
+        }
+      ],
+      "peak_process_tree_rss_mib": {
+        "reuse": 522.12109375,
+        "assignment": 1151.25,
+        "nvt": 1001.87890625,
+        "compression-0001": 936.87890625,
+        "replay": 589.73046875
+      }
+    },
+    {
+      "invocation": "0002",
+      "status": "passed",
+      "through": "compression-0001",
+      "seconds": 5.512398153543472,
+      "stages": [
+        {
+          "stage": "assignment",
+          "seconds": 2.3009143881499767
+        },
+        {
+          "stage": "nvt",
+          "seconds": 0.7944217287003994
+        },
+        {
+          "stage": "replay",
+          "seconds": 0.81969203799963
+        }
+      ],
+      "peak_process_tree_rss_mib": {
+        "assignment": 198.1953125,
+        "nvt": 491.375,
+        "replay": 323.375
+      }
+    },
+    {
+      "invocation": "0003",
+      "status": "passed",
+      "through": "compression-0002",
+      "seconds": 357.8501551672816,
+      "stages": [
+        {
+          "stage": "assignment",
+          "seconds": 3.6420264206826687
+        },
+        {
+          "stage": "nvt",
+          "seconds": 0.7433023266494274
+        },
+        {
+          "stage": "compression-0002",
+          "seconds": 350.7969766333699
+        },
+        {
+          "stage": "replay",
+          "seconds": 0.6828517466783524
+        }
+      ],
+      "peak_process_tree_rss_mib": {
+        "assignment": 198.484375,
+        "nvt": 494.47265625,
+        "compression-0002": 672.8515625,
+        "replay": 300.8046875
+      }
+    }
+  ],
+  "invocation_seconds_total": 1534.5483737774193,
+  "stages": [
+    {
+      "stage": "assignment",
+      "seconds": 3.6420264206826687
+    },
+    {
+      "stage": "nvt",
+      "seconds": 0.7433023266494274
+    },
+    {
+      "stage": "compression-0002",
+      "seconds": 350.7969766333699
+    },
+    {
+      "stage": "replay",
+      "seconds": 0.6828517466783524
+    }
+  ],
+  "peak_process_tree_rss_mib": {
+    "assignment": 198.484375,
+    "nvt": 494.47265625,
+    "compression-0002": 672.8515625,
+    "replay": 300.8046875
+  },
+  "verified_checkpoint_files": 816,
+  "endpoints": {
+    "compression-0001": {
+      "steps": 5000,
+      "time_fs": 1250.0,
+      "ensemble": "nvt",
+      "temperature_k": 296.0041662229008,
+      "potential_kcal_mol": 98299.10785136562,
+      "pressure_atm": 116.6619120613108,
+      "density_g_cm3": 0.1999999823982894,
+      "box_A": [
+        157.1964380201204,
+        157.1964380201204,
+        157.1964380201204
+      ],
+      "particles": 100320,
+      "frames": 21,
+      "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+      "kspace_accuracy": 1e-05,
+      "stage": "compression-0001",
+      "target_density_g_cm3": 0.2
+    },
+    "compression-0002": {
+      "steps": 5000,
+      "time_fs": 1250.0,
+      "ensemble": "nvt",
+      "temperature_k": 298.7093597848327,
+      "potential_kcal_mol": 95699.10796393699,
+      "pressure_atm": 9.649137087835305,
+      "density_g_cm3": 0.2499999779978615,
+      "box_A": [
+        145.92824627957884,
+        145.92824627957884,
+        145.92824627957884
+      ],
+      "particles": 100320,
+      "frames": 21,
+      "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+      "kspace_accuracy": 1e-05,
+      "stage": "compression-0002",
+      "target_density_g_cm3": 0.25
+    },
+    "nvt": {
+      "steps": 2000,
+      "time_fs": 500.0,
+      "ensemble": "nvt",
+      "temperature_k": 208.3510772075363,
+      "potential_kcal_mol": 72098.37349786882,
+      "pressure_atm": -510.216646087584,
+      "density_g_cm3": 0.1499999867984647,
+      "box_A": [
+        173.017067376034,
+        173.017067376034,
+        173.017067376034
+      ],
+      "particles": 100320,
+      "frames": 9,
+      "execution_identity_sha256": "20be206015d5fd44b57740051c055a9e3a6382c7b2dd543493e0658d98ff1c3e",
+      "kspace_accuracy": 1e-05
+    }
+  }
+}
