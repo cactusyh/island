@@ -15,6 +15,8 @@ python -m island.forcefields.models doctor gaff2 --charge gasteiger \
 
 有限链可显式选择 `conformation.method: graph_templates`，并在 `polymer.stereoregularity` 中声明混合重复单元的多中心 CIP 模式。见 [J157 补完验收](phase_4j157_completion.md)和[字段与示例](j157_stereoregularity.md)。这类初始构象仍需后续装箱、最小化和平衡。
 
+有限链的初始最小化可显式设置预算和力门槛，压密前后可加入恒密度保温及温度窗口检查。旧配方默认行为保持兼容，温度检查通过不代表统计平稳或物性合格。见[制备协议与暂停恢复](j159_preparation_protocol.md)。
+
 四类力场使用同一套 `forcefield` 配置。
 
 | 选择 | JSON 配置示例 |

@@ -21,7 +21,7 @@ def main():
     parser.add_argument("trial", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--commit", required=True)
-    parser.add_argument("--driver-path", default="scripts/validate_j160_preparation.py")
+    parser.add_argument("--driver-path")
     parser.add_argument("--log", type=Path, action="append", default=[])
     args = parser.parse_args()
     root, dest = args.trial.resolve(), args.destination.resolve()
@@ -41,11 +41,29 @@ def main():
         raise ValueError("Incomplete trial receipt")
     source = Path(manifest["provenance"]["source_root"])
     verify_files(source, manifest["provenance"]["source_files"])
-    frozen = subprocess.check_output(
-        ["git", "show", f"{args.commit}:{args.driver_path}"],
-        cwd=source,
+    candidates = (
+        [args.driver_path]
+        if args.driver_path
+        else [
+            "scripts/validate_j159_preparation.py",
+            "scripts/validate_j160_preparation.py",
+        ]
     )
-    if sha256(frozen).hexdigest() != manifest["driver_sha256"]:
+    matched = False
+    for path in candidates:
+        frozen = subprocess.run(
+            ["git", "show", f"{args.commit}:{path}"],
+            cwd=source,
+            capture_output=True,
+            check=False,
+        )
+        if (
+            frozen.returncode == 0
+            and sha256(frozen.stdout).hexdigest() == manifest["driver_sha256"]
+        ):
+            matched = True
+            break
+    if not matched:
         raise ValueError("Frozen validation driver differs")
     verify_files(source / "scripts", manifest["helper_sha256"])
     run = root / "run"

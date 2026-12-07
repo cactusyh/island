@@ -243,3 +243,21 @@ def test_compression_hold_can_stop_the_next_ramp(tmp_path):
     saved = digest(out / "compression-hold-0001/checkpoint.json")
     assert run_recipe(raw, out, stop_after="npt", **engines()) == result
     assert digest(out / "compression-hold-0001/checkpoint.json") == saved
+
+
+@native
+def test_native_sd_can_pass_explicit_force_gate(tmp_path):
+    raw = recipe()
+    raw["md"]["minimization"] = {
+        "style": "sd",
+        "max_iterations": 2,
+        "force_tolerance_kcal_mol_A": 1e9,
+        "require_force_convergence": True,
+    }
+    out = tmp_path / "sd-contract"
+    assert run_recipe(raw, out, stop_after="nvt", **engines())["stage"] == "nvt"
+    report = json.loads((out / "nvt/minimization.json").read_text())
+    assert report["settings"]["style"] == "sd"
+    assert report["force_tolerance_reached"] and report["engine_completed"]
+    # Deliberately loose threshold exercises the positive control, not relaxation quality.
+    assert (out / "nvt/trajectory.lammpstrj").exists()
