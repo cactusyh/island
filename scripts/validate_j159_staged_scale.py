@@ -44,9 +44,12 @@ def main():
     parser.add_argument("--packmol", required=True, type=Path)
     parser.add_argument("--batch-chains", type=int, default=15)
     parser.add_argument("--loops-per-batch", type=int, default=100)
+    parser.add_argument("--boundary-margin", type=float, default=0.2)
     args = parser.parse_args()
     if min(args.batch_chains, args.loops_per_batch) < 1:
         parser.error("batch and loop counts must be positive")
+    if not np.isfinite(args.boundary_margin) or args.boundary_margin < 0:
+        parser.error("boundary margin must be finite and nonnegative")
     source, root, engine = (
         args.source.resolve(),
         args.output.resolve(),
@@ -68,6 +71,7 @@ def main():
         "method": "experimental_fixed_prefix_batches",
         "batch_chains": args.batch_chains,
         "loops_per_batch": args.loops_per_batch,
+        "boundary_margin_A": args.boundary_margin,
         "timeout_seconds": None,
         "provenance": binding,
         "source": str(source),
@@ -135,6 +139,9 @@ def main():
             if line.startswith("pbc ")
         )
         box = np.array(pbc, float)
+        margin = args.boundary_margin
+        if np.any(box <= 2 * margin):
+            raise ValueError("Boundary margin consumes the packing region")
         masses = np.array([sum(a.GetMass() for a in m.GetAtoms()) for m in chains])
         recipes = expand(cfg)
         xyz = np.empty((0, 3))
@@ -164,8 +171,8 @@ def main():
                     name = f"monomer{i}.xyz"
                     shutil.copyfile(previous / name, work / name)
                     script += (
-                        f"structure {name}\n number 1\n inside box 0 0 0 "
-                        + " ".join(pbc)
+                        f"structure {name}\n number 1\n inside box {margin} {margin} {margin} "
+                        + " ".join(str(v - margin) for v in box)
                         + "\nend structure\n"
                     )
                 (work / "pack.in").write_text(script)
