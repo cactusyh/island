@@ -563,7 +563,7 @@ def _run(recipe, out, lammps, packmol, stop_after):
             "status": "preparation_not_ready",
             "stage": exc.stage,
             "assessment": exc.assessment,
-            "checkpoint": str(out / exc.stage / "final.restart"),
+            "checkpoint": str(Path(exc.stage) / "final.restart"),
             "equilibrated": "unmeasured",
         }
         write_json(out / "result.json", result)

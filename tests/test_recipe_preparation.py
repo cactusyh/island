@@ -209,6 +209,10 @@ def test_native_failed_temperature_gate_retains_completed_hold(tmp_path):
     saved = digest(out / "thermalization/checkpoint.json")
     assert run_recipe(raw, out, **engines()) == result
     assert digest(out / "thermalization/checkpoint.json") == saved
+    assert result["checkpoint"] == "thermalization/final.restart"
+    relocated = tmp_path / "relocated-cold"
+    out.rename(relocated)
+    assert run_recipe(raw, relocated, **engines()) == result
 
 
 @native
