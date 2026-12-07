@@ -2,6 +2,8 @@
 
 import argparse
 import shutil
+import subprocess
+from hashlib import sha256
 from pathlib import Path
 
 from scripts.archive_j157 import (
@@ -35,19 +37,33 @@ def main():
         raise ValueError("Incomplete or mismatched trial receipt")
     source = Path(manifest["provenance"]["source_root"])
     verify_files(source, manifest["provenance"]["source_files"])
-    if digest(source / "scripts/validate_j159_scale.py") != manifest["driver_sha256"]:
-        raise ValueError("Scale driver changed")
+    driver = manifest.get("driver_path", "scripts/validate_j159_scale.py")
+    frozen = subprocess.run(
+        ["git", "show", f"{args.commit}:{driver}"],
+        cwd=source,
+        check=True,
+        capture_output=True,
+    ).stdout
+    if sha256(frozen).hexdigest() != manifest["driver_sha256"]:
+        raise ValueError("Scale driver does not match frozen commit")
     run = root / "run"
     checkpoints = sorted(run.glob("*/checkpoint.json"))
     for path in checkpoints:
         verify_files(path.parent, load(path))
     if result["status"] == "passed":
-        expected = {"packing", "field", "assignment", "nvt", "npt"} | {
-            f"compression-{i:04d}"
-            for i in range(
-                1, len(manifest["recipe"]["compression"]["density_targets_g_cm3"]) + 1
-            )
+        through = result.get("through", "npt")
+        count = (
+            len(manifest["recipe"]["compression"]["density_targets_g_cm3"])
+            if through == "npt"
+            else 0
+            if through == "nvt"
+            else int(through.rsplit("-", 1)[1])
+        )
+        expected = {"packing", "field", "assignment", "nvt"} | {
+            f"compression-{i:04d}" for i in range(1, count + 1)
         }
+        if through == "npt":
+            expected.add("npt")
         if {p.parent.name for p in checkpoints} != expected:
             raise ValueError("Successful trial lacks the complete stage set")
         if {str(p.relative_to(run)): digest(p) for p in checkpoints} != result[
@@ -65,6 +81,23 @@ def main():
     inventory["run-metadata.tar.gz"] = bundle(
         root, [p for p in run.iterdir() if p.is_file()], dest / "run-metadata.tar.gz"
     )
+    if (root / "invocations").exists():
+        for invocation in sorted((root / "invocations").iterdir()):
+            history = load(invocation / "receipt.json")
+            if not history["source_verified_after_run"] or any(
+                history[name + "_sha256"] != digest(invocation / filename)
+                for name, filename in (
+                    ("results", "results.json"),
+                    ("request", "request.json"),
+                    ("resources", "resources.jsonl"),
+                )
+            ):
+                raise ValueError("Invocation receipt changed")
+        inventory["invocations-raw.tar.gz"] = bundle(
+            root,
+            [p for p in (root / "invocations").rglob("*") if p.is_file()],
+            dest / "invocations-raw.tar.gz",
+        )
     if args.profile:
         inventory["assignment-profile.tar.gz"] = bundle(
             args.profile,
@@ -87,6 +120,7 @@ def main():
     summary = {
         "source_commit": args.commit,
         "status": result["status"],
+        "through": result.get("through", "npt"),
         "seconds": result["seconds"],
         "stages": result["stages"],
         "peak_process_tree_rss_mib": result["peak_process_tree_rss_mib"],
