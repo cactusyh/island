@@ -390,5 +390,5 @@ def assign_emc(
         omitted,
         nchains,
         density,
-        auto_depth,
+        automatic_ring_depth=auto_depth,
     )

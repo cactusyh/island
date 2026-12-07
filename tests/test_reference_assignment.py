@@ -481,5 +481,6 @@ def test_emc_macrocycle_depth(tmp_path):
         "*CC(*)C(=O)OC1CCCCCCCCCCC1", "pcff", dp=4, nchains=2, density=0.9
     )
     assert result.automatic_ring_depth
+    assert result.model is None
     if lmp := os.environ.get("ISLAND_ASSIGNMENT_LAMMPS"):
         single_point(lmp, tmp_path, result.data, result.parameters)
