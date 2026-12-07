@@ -93,6 +93,9 @@ def run_segment(
         if restart or velocities
         else "min_style cg\nmin_modify dmax 0.08\nminimize 1e-7 1e-5 2000 10000"
     )
+    explicit_minimization = md.minimization is not None and not (restart or velocities)
+    if explicit_minimization:
+        minimize = md.minimization.commands()
     thermostat = f"{ensemble} temp {md.temperature_k} {md.temperature_k} 100"
     if ensemble == "npt":
         thermostat += f" iso {md.pressure_atm} {md.pressure_atm} 1000"
@@ -160,7 +163,36 @@ print "$(step:%.0f) $(temp:%.16g) $(pe:%.16g) $(press:%.16g) $(density:%.16g)" f
             )
             + "\n"
         )
-    invoke(lammps, args, out, "screen.log", isolate=True)
+    from .recipe_preparation import minimization_record
+
+    try:
+        invoke(lammps, args, out, "screen.log", isolate=True)
+    except (Exception, KeyboardInterrupt):
+        if explicit_minimization:
+            try:
+                minimization_record(out, md.minimization, engine_completed=False)
+            except Exception as report_error:  # noqa: BLE001 - preserve engine failure
+                (out / "minimization.json").write_text(
+                    json.dumps(
+                        {
+                            "complete": False,
+                            "engine_completed": False,
+                            "diagnostic": str(report_error),
+                        },
+                        indent=2,
+                    )
+                    + "\n"
+                )
+        raise
+    if explicit_minimization:
+        report = minimization_record(out, md.minimization, engine_completed=True)
+        if not report["complete"] or (
+            md.minimization.require_force_convergence
+            and not report["force_tolerance_reached"]
+        ):
+            raise ValueError(
+                "Explicit minimization did not meet its completion contract"
+            )
     values = np.loadtxt(out / "end.txt")
     step, xyz, box, _, _ = last_frame(out / "final.dump")
     if (
