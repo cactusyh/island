@@ -45,6 +45,11 @@ def test_force_norms_have_explicit_atom_and_component_normalization(
         {"kspace_accuracy": 0},
         {"threads": True},
         {"sample_every": 0},
+        {"coulomb_table_bits": True},
+        {"coulomb_table_bits": 7},
+        {"coulomb_table_bits": 17},
+        {"coulomb_table_bits": 12.0},
+        {"kspace_differentiation": "not-a-method"},
     ],
 )
 def test_invalid_diagnostic_numerics(tmp_path, options):
@@ -118,6 +123,44 @@ def test_native_diagnostic_relocation_reuse_and_strict_gate(tmp_path, monkeypatc
         "force_tolerance_reached"
     ]
     assert not (failed / "minimized.data").exists()
+    numerical = tmp_path / "numerical"
+    numerical_options = {"coulomb_table_bits": 0, "kspace_differentiation": "ad"}
+    changed = run_minimization(
+        source / "assignment",
+        numerical,
+        cfg,
+        lammps=engines["lammps"],
+        **numerical_options,
+    )
+    assert changed["engine_completed"]
+    binding = json.loads((numerical / "binding/binding.json").read_text())
+    assert binding["numerical_overrides"] == numerical_options
+    assert "numerical_overrides" not in json.loads(
+        (moved / "binding/binding.json").read_text()
+    )
+    with monkeypatch.context() as local:
+        local.setattr(
+            diagnostic, "invoke", lambda *a, **kw: pytest.fail("Native rerun")
+        )
+        assert (
+            run_minimization(
+                source / "assignment",
+                numerical,
+                cfg,
+                lammps=engines["lammps"],
+                **numerical_options,
+            )
+            == changed
+        )
+        for override in ({"coulomb_table_bits": 12}, {"kspace_differentiation": "ik"}):
+            with pytest.raises(ValueError, match="binding changed"):
+                run_minimization(
+                    source / "assignment",
+                    numerical,
+                    cfg,
+                    lammps=engines["lammps"],
+                    **(numerical_options | override),
+                )
     saved_binding = tmp_path / "saved-binding"
     shutil.move(moved / "binding", saved_binding)
     with pytest.raises(ValueError, match="Unbound"):

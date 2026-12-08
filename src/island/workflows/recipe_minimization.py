@@ -32,6 +32,8 @@ def run_minimization(
     kspace_accuracy=1e-5,
     threads=1,
     sample_every=50,
+    coulomb_table_bits=None,
+    kspace_differentiation=None,
 ):
     """Return diagnostics; a completed unconverged solver stays unconverged.
 
@@ -53,6 +55,16 @@ def run_minimization(
     for name, value in (("threads", threads), ("sample_every", sample_every)):
         if type(value) is not int or value < 1:
             raise ValueError(f"{name} must be a positive integer")
+    if coulomb_table_bits is not None and (
+        type(coulomb_table_bits) is not int
+        or coulomb_table_bits not in (0, *range(8, 17))
+    ):
+        raise ValueError("coulomb_table_bits must be 0 or an integer from 8 to 16")
+    if kspace_differentiation is not None and kspace_differentiation not in (
+        "ik",
+        "ad",
+    ):
+        raise ValueError("kspace_differentiation must be ik or ad")
     if not (source / "checkpoint.json").is_file():
         raise ValueError("A complete assignment checkpoint is required")
     with checkpoint(source.parent, source.name):
@@ -66,6 +78,16 @@ def run_minimization(
         raise ValueError(
             "Diagnostic currently requires a long-range Coulomb pair style"
         )
+    numerical_overrides = {}
+    numerical_commands = []
+    if coulomb_table_bits is not None:
+        if not re.search(r"(?m)^pair_style\s+lj/cut/coul/long\s", params):
+            raise ValueError("Coulomb table diagnostic requires lj/cut/coul/long")
+        numerical_overrides["coulomb_table_bits"] = coulomb_table_bits
+        numerical_commands.append(f"pair_modify table {coulomb_table_bits}")
+    if kspace_differentiation is not None:
+        numerical_overrides["kspace_differentiation"] = kspace_differentiation
+        numerical_commands.append(f"kspace_modify diff {kspace_differentiation}")
     binding = {
         "schema": 1,
         "source_checkpoint_sha256": digest(source / "checkpoint.json"),
@@ -80,6 +102,9 @@ def run_minimization(
         "engine_sha256": digest(executable),
         "scope": "minimization_only; equilibrium and physical validation unmeasured",
     }
+    # Keep legacy bindings byte-compatible when neither override is requested.
+    if numerical_overrides:
+        binding["numerical_overrides"] = numerical_overrides
     if (
         out.exists()
         and not (out / "binding").exists()
@@ -108,6 +133,7 @@ boundary p p p
 read_data system.data
 include system.params
 kspace_style pppm {kspace_accuracy:.16g}
+{chr(10).join(numerical_commands)}
 neighbor 2 bin
 neigh_modify every 1 delay 0 check yes
 thermo {sample_every}
@@ -193,6 +219,8 @@ def main():
     parser.add_argument("--lammps", required=True)
     parser.add_argument("--kspace-accuracy", type=float, default=1e-5)
     parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--coulomb-table-bits", type=int)
+    parser.add_argument("--kspace-differentiation", choices=("ik", "ad"))
     args = parser.parse_args()
     result = run_minimization(
         args.assignment,
@@ -201,6 +229,8 @@ def main():
         lammps=args.lammps,
         kspace_accuracy=args.kspace_accuracy,
         threads=args.threads,
+        coulomb_table_bits=args.coulomb_table_bits,
+        kspace_differentiation=args.kspace_differentiation,
     )
     print(json.dumps(result, indent=2))
     if result["status"] != "force_converged":
