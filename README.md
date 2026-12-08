@@ -11,7 +11,7 @@ evidence and effective numerical settings for checkpoint continuation.
 Standalone minimization diagnostics reuse an assigned box and distinguish engine
 completion from force convergence. Fixed-input CG/SD sensitivity and endpoint
 energy–force probes preserve unsuccessful outcomes and immutable checkpoints.
-[Minimization diagnostics and next steps](docs/j159_minimization_diagnostics.md) · [Coulomb consistency controls and results](docs/j159_coulomb_consistency.md)
+[Minimization diagnostics and next steps](docs/j159_minimization_diagnostics.md) · [Coulomb consistency controls and results](docs/j159_coulomb_consistency.md) · [Line-search diagnostics](docs/j159_linesearch_diagnostics.md)
 
 The unified benchmark freezes inputs, model libraries and executable sources,
 runs native RadonPy and PolyJarvis comparisons, and retains complete denominators,

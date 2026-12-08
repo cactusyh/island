@@ -50,6 +50,7 @@ def test_force_norms_have_explicit_atom_and_component_normalization(
         {"coulomb_table_bits": 17},
         {"coulomb_table_bits": 12.0},
         {"kspace_differentiation": "not-a-method"},
+        {"line_search": "not-a-method"},
     ],
 )
 def test_invalid_diagnostic_numerics(tmp_path, options):
@@ -138,6 +139,28 @@ def test_native_diagnostic_relocation_reuse_and_strict_gate(tmp_path, monkeypatc
     assert "numerical_overrides" not in json.loads(
         (moved / "binding/binding.json").read_text()
     )
+    continuation = tmp_path / "continuation"
+    continuation_options = {
+        **numerical_options,
+        "line_search": "backtrack",
+        "start_from": numerical,
+    }
+    continued = run_minimization(
+        source / "assignment",
+        continuation,
+        cfg,
+        lammps=engines["lammps"],
+        **continuation_options,
+    )
+    assert digest(continuation / "minimization/system.data") == digest(
+        numerical / "minimization/minimized.data"
+    )
+    assert continued["initial_force_two_norm_kcal_mol_A"] == pytest.approx(
+        changed["minimization"]["system_force_two_norm_kcal_mol_A"], rel=1e-9
+    )
+    assert "restart_from" in json.loads(
+        (continuation / "binding/binding.json").read_text()
+    )
     with monkeypatch.context() as local:
         local.setattr(
             diagnostic, "invoke", lambda *a, **kw: pytest.fail("Native rerun")
@@ -152,6 +175,24 @@ def test_native_diagnostic_relocation_reuse_and_strict_gate(tmp_path, monkeypatc
             )
             == changed
         )
+        assert (
+            run_minimization(
+                source / "assignment",
+                continuation,
+                cfg,
+                lammps=engines["lammps"],
+                **continuation_options,
+            )
+            == continued
+        )
+        with pytest.raises(ValueError, match="binding changed"):
+            run_minimization(
+                source / "assignment",
+                continuation,
+                cfg,
+                lammps=engines["lammps"],
+                **(continuation_options | {"start_from": moved}),
+            )
         for override in ({"coulomb_table_bits": 12}, {"kspace_differentiation": "ik"}):
             with pytest.raises(ValueError, match="binding changed"):
                 run_minimization(

@@ -34,6 +34,8 @@ def run_minimization(
     sample_every=50,
     coulomb_table_bits=None,
     kspace_differentiation=None,
+    line_search=None,
+    start_from=None,
 ):
     """Return diagnostics; a completed unconverged solver stays unconverged.
 
@@ -65,6 +67,12 @@ def run_minimization(
         "ad",
     ):
         raise ValueError("kspace_differentiation must be ik or ad")
+    if line_search is not None and line_search not in (
+        "quadratic",
+        "backtrack",
+        "forcezero",
+    ):
+        raise ValueError("line_search must be quadratic, backtrack or forcezero")
     if not (source / "checkpoint.json").is_file():
         raise ValueError("A complete assignment checkpoint is required")
     with checkpoint(source.parent, source.name):
@@ -88,6 +96,9 @@ def run_minimization(
     if kspace_differentiation is not None:
         numerical_overrides["kspace_differentiation"] = kspace_differentiation
         numerical_commands.append(f"kspace_modify diff {kspace_differentiation}")
+    if line_search is not None:
+        numerical_overrides["line_search"] = line_search
+    inputs = {name: source / name for name in ("system.data", "system.params")}
     binding = {
         "schema": 1,
         "source_checkpoint_sha256": digest(source / "checkpoint.json"),
@@ -102,6 +113,33 @@ def run_minimization(
         "engine_sha256": digest(executable),
         "scope": "minimization_only; equilibrium and physical validation unmeasured",
     }
+    if start_from is not None:
+        parent = Path(start_from).resolve()
+        if out.is_relative_to(parent):
+            raise ValueError("Restart output must be outside its parent diagnostic")
+        for stage in ("binding", "minimization"):
+            if not (parent / stage / "checkpoint.json").is_file():
+                raise ValueError("Restart requires completed diagnostic checkpoints")
+            with checkpoint(parent, stage):
+                pass
+        previous = json.loads((parent / "binding/binding.json").read_text())
+        result = json.loads((parent / "minimization/result.json").read_text())
+        if (
+            previous["source_checkpoint_sha256"] != binding["source_checkpoint_sha256"]
+            or previous["source_execution"] != binding["source_execution"]
+            or result["binding_sha256"] != digest(parent / "binding/checkpoint.json")
+            or digest(parent / "minimization/system.params")
+            != digest(source / "system.params")
+        ):
+            raise ValueError(
+                "Restart diagnostic belongs to a different source assignment"
+            )
+        inputs["system.data"] = parent / "minimization/minimized.data"
+        binding["input_sha256"] = {name: digest(path) for name, path in inputs.items()}
+        binding["restart_from"] = {
+            "binding_sha256": digest(parent / "binding/checkpoint.json"),
+            "minimization_sha256": digest(parent / "minimization/checkpoint.json"),
+        }
     # Keep legacy bindings byte-compatible when neither override is requested.
     if numerical_overrides:
         binding["numerical_overrides"] = numerical_overrides
@@ -123,10 +161,15 @@ def run_minimization(
         with checkpoint(out, "minimization") as (work, exists):
             if not exists:
                 for name, sha in binding["input_sha256"].items():
-                    shutil.copyfile(source / name, work / name)
+                    shutil.copyfile(inputs[name], work / name)
                     if digest(work / name) != sha:
                         raise ValueError("Source changed while copying")
                 columns = "id x y z vx vy vz fx fy fz"
+                minimize = settings.commands()
+                if line_search is not None:
+                    minimize = minimize.replace(
+                        "\nminimize ", f"\nmin_modify line {line_search}\nminimize ", 1
+                    )
                 script = f"""units real
 atom_style full
 boundary p p p
@@ -142,7 +185,7 @@ thermo_modify lost error flush yes format float %.16g
 run 0
 write_dump all custom initial.dump {columns} modify sort id format float %.16g
 print "$(pe:%.16g) $(fnorm:%.16g) $(fmax:%.16g)" file initial.txt
-{settings.commands()}
+{minimize}
 print "$(pe:%.16g) $(fnorm:%.16g) $(fmax:%.16g)" file final.txt
 write_data minimized.data nocoeff
 """
@@ -221,6 +264,10 @@ def main():
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--coulomb-table-bits", type=int)
     parser.add_argument("--kspace-differentiation", choices=("ik", "ad"))
+    parser.add_argument(
+        "--line-search", choices=("quadratic", "backtrack", "forcezero")
+    )
+    parser.add_argument("--start-from", type=Path)
     args = parser.parse_args()
     result = run_minimization(
         args.assignment,
@@ -231,6 +278,8 @@ def main():
         threads=args.threads,
         coulomb_table_bits=args.coulomb_table_bits,
         kspace_differentiation=args.kspace_differentiation,
+        line_search=args.line_search,
+        start_from=args.start_from,
     )
     print(json.dumps(result, indent=2))
     if result["status"] != "force_converged":
