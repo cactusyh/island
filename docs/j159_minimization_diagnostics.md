@@ -1,5 +1,7 @@
 # J159：固定初始盒的最小化收敛诊断
 
+后续更新（2026-12-08）：已完成库仑表、PPPM 精度及求导方式的 108 次单点对照，以及六例配对最小化。关闭库仑表改善方向导数一致性，仍无案例达到原力门槛，见[后续诊断与证据](j159_coulomb_consistency.md)。下文保留首轮面板的原始结果与当时规划。
+
 本轮针对既有 PE 制备样本的最小化未收敛问题，复用原始 assignment 的坐标、盒、拓扑、电荷和系数，不重新装箱、不重新赋参、不创建热速度、不执行 MD。历史三个样本分别因线搜索步长为零、线搜索步长为零、迭代预算耗尽而停止；原始结果保持不变。
 
 新增独立入口 `island.workflows.recipe_minimization.run_minimization`，以及同名 `python -m` 命令。输入是已校验的 assignment 检查点和 `RecipeMinimization`；显式的 PPPM 精度、线程数、算法与预算保存在独立绑定中，不覆盖源 recipe 的 MD 设置。完成后返回 `force_converged` 或 `force_not_converged`，原生失败保留 `failed-minimization-*`。CLI 对完整但未达力门槛的结果返回 2，达到力门槛返回 0；原生错误和严格门槛拒绝会抛出异常。该输出不是生产 MD 的新准入许可。
